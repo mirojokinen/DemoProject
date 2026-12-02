@@ -198,7 +198,7 @@
           <div class="stat"><div class="label">Habitat signals</div><strong>6</strong><small>Seasonal observations</small></div>
         </div>
         <div class="dash-grid">
-          <div class="card"><h3>Recent observations</h3><p>Each item shows its source and current status. In a real instance, the community would set the review process.</p><div class="add-form" id="addForm"><div class="field"><label for="reportText">What did you notice?</label><input type="text" id="reportText" placeholder="e.g. The boardwalk is temporarily closed" maxlength="110"></div><div class="field"><label for="reportTopic">Topic</label><select id="reportTopic"><option>Access & inclusion</option><option>Nature & seasons</option><option>Visitor pressure</option><option>Local livelihoods</option><option>Community priority</option></select></div><div style="display:flex;gap:8px"><button class="btn small" id="submitReport">Add sample report</button><button class="btn ghost small" id="cancelReport">Cancel</button></div></div><div class="reports" id="reportsList"></div></div>
+          <div class="card"><h3>Recent observations</h3><p>Each item shows its source and current status. In a real instance, the community would set the review process.</p><div class="add-form" id="addForm"><div class="field"><label for="reportText">What did you notice?</label><input type="text" id="reportText" placeholder="e.g. The boardwalk is temporarily closed" maxlength="110"></div><div class="field"><label for="reportTopic">Topic</label><select id="reportTopic"><option value="access">Access & inclusion</option><option value="nature">Nature & seasons</option><option value="pressure">Visitor pressure</option><option value="livelihoods">Local livelihoods</option><option value="culture">Culture & local protocols</option><option value="custom">Community priority</option></select></div><div style="display:flex;gap:8px"><button class="btn small" id="submitReport">Add sample report</button><button class="btn ghost small" id="cancelReport">Cancel</button></div></div><div class="reports" id="reportsList"></div></div>
           <aside class="card"><h3>Locally chosen priorities</h3><p>Modules are selected by this sample community, not assigned a universal score.</p><div id="prioritySignals"></div><div style="background:#f5f7f1;border-radius:10px;padding:12px;margin-top:8px"><strong style="font-size:12px">How this avoids a single “green” label</strong><p style="font-size:12px;margin-top:5px">Show evidence, dates, disagreement and follow-up. Let visitors see the context rather than a badge.</p></div></aside>
         </div>
         <div class="disclaimer">Demo controls only simulate local setup and moderation. No accounts, server, or real data collection are connected.</div>
@@ -293,12 +293,16 @@
         label.querySelector("strong").textContent = details.label;
         label.querySelector("small").textContent = details.help;
       });
+      document.querySelectorAll("#reportTopic option").forEach(option => {
+        const details = moduleDetails(option.value);
+        if (details) option.textContent = details.label;
+      });
     }
     const sampleReports = [
-      {text:"North marsh path is unusually muddy after the rain", topic:"Access & inclusion", when:"Today · visitor observation", status:"New"},
-      {text:"More bird activity near the east inlet", topic:"Nature & seasons", when:"Yesterday · local naturalist", status:"Reviewing"},
-      {text:"Accessible toilet closed for maintenance", topic:"Access & inclusion", when:"2 days ago · community member", status:"New"},
-      {text:"Overflow parking near the dunes on Saturday", topic:"Visitor pressure", when:"4 days ago · resident", status:"Addressed"}
+      {text:"A popular route is unusually muddy after rain", topicKey:"access", when:"Today · visitor observation", status:"New"},
+      {text:"More activity reported near a sensitive green space", topicKey:"nature", when:"Yesterday · community observer", status:"Reviewing"},
+      {text:"Accessible public toilet closed for maintenance", topicKey:"access", when:"2 days ago · community member", status:"New"},
+      {text:"Overflow parking reported during a busy weekend", topicKey:"pressure", when:"4 days ago · resident", status:"Addressed"}
     ];
     let reports = [...sampleReports];
     const STORAGE_KEY = "common-ground-demo-v1";
@@ -328,8 +332,13 @@
         if (typeof saved.advice === "string") document.getElementById("localAdvice").value = saved.advice.slice(0, 1000);
         document.getElementById("shareToggle").checked = saved.share === true;
         if (Array.isArray(saved.reports)) {
-          reports = saved.reports.slice(0, 100).filter(r => r && typeof r.text === "string" && typeof r.topic === "string" && ["New", "Reviewing", "Addressed"].includes(r.status)).map(r => ({
-            text: r.text.slice(0, 110), topic: r.topic.slice(0, 60), when: typeof r.when === "string" ? r.when.slice(0, 80) : "Saved demo observation", status: r.status
+          const legacyTopics = {"Nature & seasons":"nature", "Access & inclusion":"access", "Visitor pressure":"pressure", "Local livelihoods":"livelihoods", "Community priority":"custom"};
+          const topicKeys = ["nature", "access", "livelihoods", "pressure", "culture", "custom"];
+          reports = saved.reports.slice(0, 100).filter(r => r && typeof r.text === "string" && (typeof r.topicKey === "string" || typeof r.topic === "string") && ["New", "Reviewing", "Addressed"].includes(r.status)).map(r => ({
+            text: r.text.slice(0, 110),
+            topicKey: topicKeys.includes(r.topicKey) ? r.topicKey : legacyTopics[r.topic] || "custom",
+            when: typeof r.when === "string" ? r.when.slice(0, 80) : "Saved demo observation",
+            status: r.status
           }));
         }
       } catch {
@@ -387,7 +396,7 @@
     function toast(message) { const el=document.getElementById("toast"); el.textContent=message; el.classList.add("show"); clearTimeout(window.toastTimer); window.toastTimer=setTimeout(()=>el.classList.remove("show"),2600); }
     function renderReports() {
       const list=document.getElementById("reportsList");
-      list.innerHTML=reports.map((r,i)=>`<article class="report"><div><div class="report-title">${escapeHtml(r.text)}</div><div class="report-meta">${escapeHtml(r.topic)} · ${escapeHtml(r.when)}</div></div><div class="report-actions"><span class="status ${r.status==='New'?'new':r.status==='Reviewing'?'review':'done'}">${r.status}</span>${r.status!=='Addressed'?`<button class="btn ghost small" data-action="${i}">${r.status==='New'?'Review':'Mark addressed'}</button>`:''}</div></article>`).join("");
+      list.innerHTML=reports.map((r,i)=>`<article class="report"><div><div class="report-title">${escapeHtml(r.text)}</div><div class="report-meta">${escapeHtml(moduleDetails(r.topicKey)?.label || r.topic || "Community priority")} · ${escapeHtml(r.when)}</div></div><div class="report-actions"><span class="status ${r.status==='New'?'new':r.status==='Reviewing'?'review':'done'}">${r.status}</span>${r.status!=='Addressed'?`<button class="btn ghost small" data-action="${i}">${r.status==='New'?'Review':'Mark addressed'}</button>`:''}</div></article>`).join("");
       list.querySelectorAll("[data-action]").forEach(btn=>btn.addEventListener("click",()=>{const r=reports[Number(btn.dataset.action)]; r.status=r.status==='New'?'Reviewing':'Addressed'; renderReports(); persistDemoState(); toast(r.status==='Addressed'?"Marked addressed in this local demo.":"Moved to community review.");}));
       const pending=reports.filter(r=>r.status==='New'||r.status==='Reviewing').length;
       document.getElementById("reportCount").textContent=String(12+reports.length-sampleReports.length);
@@ -402,7 +411,7 @@
     document.getElementById("submitReport").addEventListener("click",()=>{
       const text=document.getElementById("reportText").value.trim();
       if(!text){document.getElementById("reportText").focus();return;}
-      reports.unshift({text,topic:document.getElementById("reportTopic").value,when:"Just now · demo contribution",status:"New"});
+      reports.unshift({text,topicKey:document.getElementById("reportTopic").value,when:"Just now · demo contribution",status:"New"});
       document.getElementById("reportText").value=""; form.classList.remove("open"); renderReports(); persistDemoState(); toast("Sample observation added to this browser only.");
     });
     document.getElementById("copySummary").addEventListener("click",async()=>{
