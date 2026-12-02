@@ -142,7 +142,7 @@
     <div class="eyebrow">A local tool. A shared commons.</div>
     <h1>Tourism, shaped by the people who live there.</h1>
     <p class="lede">A plug-and-play commons for communities to <strong>choose what matters, share useful guidance with visitors, and keep track of local signals</strong> — with no single sustainability score defining every place.</p>
-    <div class="notice"><span class="notice-dot"></span><span>Prototype with fictional sample data. Changes stay in this browser and are not submitted anywhere.</span></div>
+    <div class="notice"><span class="notice-dot"></span><span>Prototype with fictional sample data. Edits are saved in this browser only; nothing is sent to a server.</span></div>
     <section class="workspace" aria-label="Community tourism commons demo">
       <div class="workspace-head">
         <div><div class="workspace-name" id="workspaceTitle">Alder Bay community space</div><div class="workspace-sub">Your local instance · sample community</div></div>
@@ -171,7 +171,7 @@
             </div></div>
             <div class="field"><label for="localAdvice">A local priority or visitor message</label><textarea id="localAdvice">Please stay on the marked path during nesting season. The north marsh is a resting area for migratory birds.</textarea><div class="small-help">The community writes this in its own words and updates it when conditions change.</div></div>
             <label class="module" style="max-width:560px"><input type="checkbox" id="shareToggle"><span><strong>Offer selected modules for others to reuse</strong><small>Sharing is optional. This demo keeps everything in your browser.</small></span></label>
-            <div class="setup-actions"><button class="btn" id="updatePreview">Update local preview</button><span class="saved-note" id="savedNote">Edits are local to this demo.</span></div>
+            <div class="setup-actions"><button class="btn" id="updatePreview">Update local preview</button><button class="btn ghost small" id="resetDemo">Reset sample</button><span class="saved-note" id="savedNote">Saved in this browser only.</span></div>
           </div>
           <aside class="preview-card" aria-label="Preview of community page">
             <div class="preview-art"><span id="previewName">Alder Bay</span></div>
@@ -224,6 +224,54 @@
       {text:"Overflow parking near the dunes on Saturday", topic:"Visitor pressure", when:"4 days ago · resident", status:"Addressed"}
     ];
     let reports = [...sampleReports];
+    const STORAGE_KEY = "common-ground-demo-v1";
+    const starterModules = ["nature", "access", "livelihoods", "pressure"];
+    function persistDemoState() {
+      const savedNote = document.getElementById("savedNote");
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          name: document.getElementById("communityName").value,
+          type: document.getElementById("placeType").value,
+          modules: selectedModules(),
+          advice: document.getElementById("localAdvice").value,
+          share: document.getElementById("shareToggle").checked,
+          reports
+        }));
+        if (savedNote) savedNote.textContent = "Saved in this browser only.";
+      } catch {
+        if (savedNote) savedNote.textContent = "Could not save in this browser.";
+      }
+    }
+    function restoreDemoState() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+        if (!saved || typeof saved !== "object") return;
+        if (typeof saved.name === "string") document.getElementById("communityName").value = saved.name.slice(0, 48);
+        if (typeLabels[saved.type]) document.getElementById("placeType").value = saved.type;
+        if (Array.isArray(saved.modules)) document.querySelectorAll("[data-module]").forEach(el => { el.checked = saved.modules.includes(el.dataset.module); });
+        if (typeof saved.advice === "string") document.getElementById("localAdvice").value = saved.advice.slice(0, 1000);
+        document.getElementById("shareToggle").checked = saved.share === true;
+        if (Array.isArray(saved.reports)) {
+          reports = saved.reports.slice(0, 100).filter(r => r && typeof r.text === "string" && typeof r.topic === "string" && ["New", "Reviewing", "Addressed"].includes(r.status)).map(r => ({
+            text: r.text.slice(0, 110), topic: r.topic.slice(0, 60), when: typeof r.when === "string" ? r.when.slice(0, 80) : "Saved demo observation", status: r.status
+          }));
+        }
+      } catch {
+        localStorage.removeItem(STORAGE_KEY);
+      }
+    }
+    function resetDemo() {
+      localStorage.removeItem(STORAGE_KEY);
+      document.getElementById("communityName").value = "Alder Bay";
+      document.getElementById("placeType").value = "coastal";
+      document.querySelectorAll("[data-module]").forEach(el => { el.checked = starterModules.includes(el.dataset.module); });
+      document.getElementById("localAdvice").value = "Please stay on the marked path during nesting season. The north marsh is a resting area for migratory birds.";
+      document.getElementById("shareToggle").checked = false;
+      reports = [...sampleReports];
+      applyPreview(true);
+      renderReports();
+      toast("Starter example restored.");
+    }
     const activeTab = id => {
       document.querySelectorAll(".tab").forEach(t => t.setAttribute("aria-selected", String(t.id === "tab-"+id)));
       document.querySelectorAll(".view").forEach(v => v.classList.toggle("active", v.id === "view-"+id));
@@ -236,7 +284,7 @@
       document.getElementById("travellerModules").innerHTML = selected.length ? selected.map(k=>`<div class="guide-item"><div class="guide-icon">${moduleInfo[k].icon}</div><div><strong>${moduleInfo[k].label}</strong><span>${moduleInfo[k].text}</span></div></div>`).join("") : '<div class="empty-note">This community has not published any information modules yet.</div>';
       document.getElementById("prioritySignals").innerHTML = selected.map(k=>`<div class="signal"><span class="signal-mark" style="background:${k==='access'?'#6c86bf':k==='nature'?'#79a26b':'#d99a58'}"></span><div><strong>${moduleInfo[k].label}</strong><span>Enabled locally · community can update this module</span></div></div>`).join("") || '<div class="empty-note">Choose a module in Set up locally to see priorities here.</div>';
     }
-    function applyPreview() {
+    function applyPreview(quiet = false) {
       const name = document.getElementById("communityName").value.trim() || "Your community";
       const type = document.getElementById("placeType").value;
       document.getElementById("workspaceTitle").textContent = name + " community space";
@@ -247,17 +295,19 @@
       document.querySelector(".byline").textContent = "Shared by the " + name + " community · Updated for this sample demo";
       document.getElementById("shareState").textContent = document.getElementById("shareToggle").checked ? "Template sharing on" : "Sharing off · local copy";
       renderModules();
-      document.getElementById("savedNote").textContent = "Preview updated in this browser.";
-      toast("Local preview updated. Nothing was published.");
+      persistDemoState();
+      if (!quiet) toast("Local preview updated. Nothing was published.");
     }
-    document.getElementById("updatePreview").addEventListener("click", applyPreview);
-    document.querySelectorAll("[data-module]").forEach(el => el.addEventListener("change", renderModules));
-    document.getElementById("communityName").addEventListener("input", e => {document.getElementById("previewName").textContent=e.target.value || "Your community"; document.getElementById("workspaceTitle").textContent=(e.target.value||"Your community")+" community space";});
+    document.getElementById("updatePreview").addEventListener("click", () => applyPreview());
+    document.getElementById("resetDemo").addEventListener("click", resetDemo);
+    document.querySelectorAll("[data-module]").forEach(el => el.addEventListener("change", () => { renderModules(); persistDemoState(); }));
+    document.getElementById("localAdvice").addEventListener("input", persistDemoState);
+    document.getElementById("communityName").addEventListener("input", e => {document.getElementById("previewName").textContent=e.target.value || "Your community"; document.getElementById("workspaceTitle").textContent=(e.target.value||"Your community")+" community space"; persistDemoState();});
     function toast(message) { const el=document.getElementById("toast"); el.textContent=message; el.classList.add("show"); clearTimeout(window.toastTimer); window.toastTimer=setTimeout(()=>el.classList.remove("show"),2600); }
     function renderReports() {
       const list=document.getElementById("reportsList");
       list.innerHTML=reports.map((r,i)=>`<article class="report"><div><div class="report-title">${escapeHtml(r.text)}</div><div class="report-meta">${escapeHtml(r.topic)} · ${escapeHtml(r.when)}</div></div><div class="report-actions"><span class="status ${r.status==='New'?'new':r.status==='Reviewing'?'review':'done'}">${r.status}</span>${r.status!=='Addressed'?`<button class="btn ghost small" data-action="${i}">${r.status==='New'?'Review':'Mark addressed'}</button>`:''}</div></article>`).join("");
-      list.querySelectorAll("[data-action]").forEach(btn=>btn.addEventListener("click",()=>{const r=reports[Number(btn.dataset.action)]; r.status=r.status==='New'?'Reviewing':'Addressed'; renderReports(); toast(r.status==='Addressed'?"Marked addressed in this local demo.":"Moved to community review.");}));
+      list.querySelectorAll("[data-action]").forEach(btn=>btn.addEventListener("click",()=>{const r=reports[Number(btn.dataset.action)]; r.status=r.status==='New'?'Reviewing':'Addressed'; renderReports(); persistDemoState(); toast(r.status==='Addressed'?"Marked addressed in this local demo.":"Moved to community review.");}));
       const pending=reports.filter(r=>r.status==='New'||r.status==='Reviewing').length;
       document.getElementById("reportCount").textContent=String(12+reports.length-sampleReports.length);
       document.getElementById("reviewCount").textContent=String(pending);
@@ -272,16 +322,16 @@
       const text=document.getElementById("reportText").value.trim();
       if(!text){document.getElementById("reportText").focus();return;}
       reports.unshift({text,topic:document.getElementById("reportTopic").value,when:"Just now · demo contribution",status:"New"});
-      document.getElementById("reportText").value=""; form.classList.remove("open"); renderReports(); toast("Sample observation added to this browser only.");
+      document.getElementById("reportText").value=""; form.classList.remove("open"); renderReports(); persistDemoState(); toast("Sample observation added to this browser only.");
     });
     document.getElementById("copySummary").addEventListener("click",async()=>{
       const summary="Common Ground: an open-source, locally governed tourism toolkit. Communities choose and adapt modules, publish practical guidance for travellers, and monitor locally chosen priorities. Sharing is optional; reports show their source and follow-up.";
       try { await navigator.clipboard.writeText(summary); toast("Concept summary copied."); } catch { toast(summary); }
     });
-    document.getElementById("placeType").addEventListener("change",e=>{document.getElementById("previewType").textContent=typeLabels[e.target.value]+" template";});
-    document.getElementById("shareToggle").addEventListener("change",e=>{document.getElementById("shareState").textContent=e.target.checked?"Template sharing on":"Sharing off · local copy";});
+    document.getElementById("placeType").addEventListener("change",e=>{document.getElementById("previewType").textContent=typeLabels[e.target.value]+" template"; persistDemoState();});
+    document.getElementById("shareToggle").addEventListener("change",e=>{document.getElementById("shareState").textContent=e.target.checked?"Template sharing on":"Sharing off · local copy"; persistDemoState();});
     document.getElementById("travellerIntro").textContent="A community-defined guide to local places, practical conditions and visitor guidance. Use it to decide what fits your visit and how to show care for the places people and wildlife depend on.";
-    renderModules(); renderReports();
+    restoreDemoState(); applyPreview(true); renderReports();
   </script>
 </body>
 </html>
