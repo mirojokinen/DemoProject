@@ -194,8 +194,8 @@
         <div class="stat-grid">
           <div class="stat"><div class="label">Reports this month</div><strong id="reportCount">12</strong><small>Community-selected count</small></div>
           <div class="stat"><div class="label">Awaiting review</div><strong id="reviewCount">3</strong><small>Needs a local response</small></div>
-          <div class="stat"><div class="label">Access updates</div><strong>4</strong><small>Last updated 5 days ago</small></div>
-          <div class="stat"><div class="label">Habitat signals</div><strong>6</strong><small>Seasonal observations</small></div>
+          <div class="stat"><div class="label">Selected modules</div><strong id="activeModuleCount">4</strong><small>Chosen by this community</small></div>
+          <div class="stat"><div class="label">Addressed reports</div><strong id="addressedCount">1</strong><small>Community follow-up</small></div>
         </div>
         <div class="dash-grid">
           <div class="card"><h3>Recent observations</h3><p>Each item shows its source and current status. In a real instance, the community would set the review process.</p><div class="add-form" id="addForm"><div class="field"><label for="reportText">What did you notice?</label><input type="text" id="reportText" placeholder="e.g. The boardwalk is temporarily closed" maxlength="110"></div><div class="field"><label for="reportTopic">Topic</label><select id="reportTopic"><option value="access">Access & inclusion</option><option value="nature">Nature & seasons</option><option value="pressure">Visitor pressure</option><option value="livelihoods">Local livelihoods</option><option value="culture">Culture & local protocols</option><option value="custom">Community priority</option></select></div><div style="display:flex;gap:8px"><button class="btn small" id="submitReport">Add sample report</button><button class="btn ghost small" id="cancelReport">Cancel</button></div></div><div class="reports" id="reportsList"></div></div>
@@ -340,7 +340,11 @@
           const legacyTopics = {"Nature & seasons":"nature", "Access & inclusion":"access", "Visitor pressure":"pressure", "Local livelihoods":"livelihoods", "Community priority":"custom"};
           const topicKeys = ["nature", "access", "livelihoods", "pressure", "culture", "custom"];
           reports = saved.reports.slice(0, 100).filter(r => r && typeof r.text === "string" && (typeof r.topicKey === "string" || typeof r.topic === "string") && ["New", "Reviewing", "Addressed"].includes(r.status)).map(r => ({
-            text: r.text.slice(0, 110),
+            text: ({
+              "North marsh path is unusually muddy after the rain":"A popular route is unusually muddy after rain",
+              "More bird activity near the east inlet":"More activity reported near a sensitive green space",
+              "Overflow parking near the dunes on Saturday":"Overflow parking reported during a busy weekend"
+            })[r.text] || r.text.slice(0, 110),
             topicKey: topicKeys.includes(r.topicKey) ? r.topicKey : legacyTopics[r.topic] || "custom",
             when: typeof r.when === "string" ? r.when.slice(0, 80) : "Saved demo observation",
             status: r.status
@@ -372,6 +376,7 @@
     function selectedModules() { return [...document.querySelectorAll("[data-module]:checked")].map(el => el.dataset.module); }
     function renderModules() {
       const selected = selectedModules();
+      document.getElementById("activeModuleCount").textContent = String(selected.length);
       document.getElementById("previewTags").innerHTML = selected.length ? selected.map(k=>`<span class="tag">${moduleDetails(k).label}</span>`).join("") : '<span class="tag">No modules selected</span>';
       document.getElementById("travellerModules").innerHTML = selected.length ? selected.map(k=>`<div class="guide-item"><div class="guide-icon">${moduleInfo[k].icon}</div><div><strong>${moduleDetails(k).label}</strong><span>${moduleDetails(k).text}</span></div></div>`).join("") : '<div class="empty-note">This community has not published any information modules yet.</div>';
       document.getElementById("prioritySignals").innerHTML = selected.map(k=>`<div class="signal"><span class="signal-mark" style="background:${k==='access'?'#6c86bf':k==='nature'?'#79a26b':'#d99a58'}"></span><div><strong>${moduleDetails(k).label}</strong><span>Enabled locally · community can update this module</span></div></div>`).join("") || '<div class="empty-note">Choose a module in Set up locally to see priorities here.</div>';
@@ -406,6 +411,7 @@
       const pending=reports.filter(r=>r.status==='New'||r.status==='Reviewing').length;
       document.getElementById("reportCount").textContent=String(12+reports.length-sampleReports.length);
       document.getElementById("reviewCount").textContent=String(pending);
+      document.getElementById("addressedCount").textContent=String(reports.filter(r=>r.status==='Addressed').length);
     }
     function escapeHtml(s) { return String(s).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
     const form=document.getElementById("addForm");
