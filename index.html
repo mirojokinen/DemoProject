@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f5ef">
+  <meta name="description" content="A demo of a community-led tourism commons: local setup, traveller guidance and community monitoring.">
+  <title>Common Ground — Community Tourism Commons</title>
+  <style>
+    :root {
+      --ink: #1d2b24;
+      --muted: #64736a;
+      --line: #dfe4dc;
+      --paper: #f6f5ef;
+      --surface: #fffefa;
+      --forest: #244b3a;
+      --forest-2: #34715a;
+      --lime: #dce99a;
+      --orange: #e8895b;
+      --sky: #e7f0ed;
+      --gold: #f2d478;
+      --shadow: 0 16px 42px rgba(34, 54, 43, .08);
+      --radius: 18px;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; color: var(--ink); background: var(--paper); font: 16px/1.5 Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    button, input, select, textarea { font: inherit; }
+    button { cursor: pointer; }
+    .topbar { height: 72px; display:flex; align-items:center; justify-content:space-between; padding: 0 max(24px, calc((100vw - 1200px)/2)); border-bottom:1px solid var(--line); background:rgba(255,254,250,.78); }
+    .brand { display:flex; align-items:center; gap:11px; font-weight:750; letter-spacing:-.03em; }
+    .brand-mark { width:34px; height:34px; border-radius:11px 11px 11px 4px; background:var(--forest); color:var(--lime); display:grid; place-items:center; font-size:17px; font-family:Georgia,serif; }
+    .brand small { display:block; font-size:11px; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); font-weight:700; margin-top:-3px; }
+    .prototype-chip { border:1px solid #d6dfd5; border-radius:99px; padding:6px 11px; color:#4e6858; font-size:12px; font-weight:700; background:#f7faf4; }
+    main { max-width:1200px; margin:0 auto; padding:42px 24px 64px; }
+    .eyebrow { text-transform:uppercase; letter-spacing:.16em; font-size:11px; color:var(--forest-2); font-weight:800; }
+    h1 { font: 500 clamp(36px,5vw,58px)/1.02 Georgia, "Times New Roman", serif; letter-spacing:-.04em; max-width:760px; margin:12px 0 14px; }
+    .lede { color:#57675d; max-width:720px; margin:0; font-size:17px; }
+    .lede strong { color:var(--ink); font-weight:650; }
+    .notice { margin:26px 0 22px; background:#eff3e7; border:1px solid #dce4d3; border-radius:12px; padding:10px 14px; color:#506052; font-size:13px; display:flex; align-items:center; gap:9px; }
+    .notice-dot { width:8px; height:8px; background:#7b9b66; border-radius:50%; flex:none; }
+    .workspace { border:1px solid #dce2da; background:var(--surface); border-radius:22px; overflow:hidden; box-shadow:var(--shadow); }
+    .workspace-head { padding:20px 24px 0; display:flex; justify-content:space-between; align-items:flex-start; gap:20px; }
+    .workspace-name { font:500 22px/1.2 Georgia,serif; letter-spacing:-.02em; }
+    .workspace-sub { color:var(--muted); font-size:13px; margin-top:4px; }
+    .tabs { display:flex; gap:5px; padding:18px 24px 0; border-bottom:1px solid var(--line); overflow:auto; }
+    .tab { color:#68766d; border:0; background:transparent; padding:12px 14px 13px; white-space:nowrap; border-bottom:3px solid transparent; font-size:14px; font-weight:700; }
+    .tab:hover { color:var(--forest); }
+    .tab[aria-selected="true"] { color:var(--forest); border-color:var(--forest-2); }
+    .view { display:none; padding:26px 24px 30px; }
+    .view.active { display:block; }
+    .setup-grid { display:grid; grid-template-columns:minmax(0,1.12fr) minmax(280px,.88fr); gap:22px; }
+    .section-kicker { color:var(--muted); font-size:12px; font-weight:800; letter-spacing:.1em; text-transform:uppercase; margin:0 0 7px; }
+    h2 { font:500 30px/1.12 Georgia,serif; letter-spacing:-.025em; margin:0 0 9px; }
+    .section-copy { color:#66736b; margin:0 0 22px; max-width:620px; }
+    .field { margin:0 0 17px; }
+    .field label, .field-title { display:block; font-size:13px; font-weight:750; margin-bottom:7px; }
+    input[type="text"], select, textarea { width:100%; border:1px solid #d8ded7; border-radius:10px; padding:11px 12px; background:#fff; color:var(--ink); outline:none; }
+    textarea { min-height:82px; resize:vertical; }
+    input:focus, select:focus, textarea:focus { border-color:#6f9d83; box-shadow:0 0 0 3px rgba(68,125,94,.12); }
+    .small-help { color:#78847c; font-size:12px; margin-top:5px; }
+    .module-grid { display:grid; grid-template-columns:1fr 1fr; gap:9px; }
+    .module { border:1px solid #dce2db; border-radius:12px; padding:12px; display:flex; align-items:flex-start; gap:10px; background:#fff; min-height:68px; }
+    .module input { margin-top:3px; accent-color:var(--forest-2); width:16px; height:16px; }
+    .module strong { display:block; font-size:13px; }
+    .module small { color:#728077; display:block; margin-top:2px; font-size:11px; line-height:1.35; }
+    .btn { border:0; border-radius:10px; background:var(--forest); color:#fff; padding:11px 16px; font-size:14px; font-weight:750; transition:transform .15s, background .15s; }
+    .btn:hover { background:#173c2b; transform:translateY(-1px); }
+    .btn.secondary { background:#edf2eb; color:var(--forest); border:1px solid #dce4dc; }
+    .btn.secondary:hover { background:#e4ece3; }
+    .btn.ghost { background:transparent; color:var(--forest); border:1px solid #dce4dc; }
+    .btn.ghost:hover { background:#f1f5ee; }
+    .btn.small { padding:8px 11px; font-size:12px; }
+    .setup-actions { display:flex; align-items:center; gap:12px; margin-top:20px; flex-wrap:wrap; }
+    .saved-note { color:#61745f; font-size:12px; }
+    .preview-card { border-radius:17px; overflow:hidden; background:#e9efe5; border:1px solid #dce4da; align-self:start; }
+    .preview-art { height:155px; padding:16px; display:flex; align-items:flex-end; background:linear-gradient(180deg,rgba(17,55,41,.03),rgba(17,55,41,.55)), radial-gradient(ellipse at 68% 28%, #d2bf7b 0 9%, transparent 10%), linear-gradient(165deg,#adc8b7 0 30%,#7da190 31% 50%,#598071 51% 62%,#d1bd86 63% 73%,#e0d7b6 74%); color:#fff; }
+    .preview-art span { font:500 24px/1.1 Georgia,serif; text-shadow:0 1px 5px #31483b; }
+    .preview-info { padding:16px; }
+    .preview-info p { margin:0; color:#53645a; font-size:13px; }
+    .tag-row { display:flex; flex-wrap:wrap; gap:6px; margin-top:12px; }
+    .tag { border:1px solid #cdd9ce; border-radius:99px; padding:4px 8px; font-size:11px; color:#496253; background:#f8faf5; }
+    .preview-foot { border-top:1px solid #d5dfd4; color:#63736a; font-size:11px; padding:11px 16px; display:flex; justify-content:space-between; }
+    .traveller-top { display:flex; justify-content:space-between; align-items:center; gap:16px; margin-bottom:20px; }
+    .traveller-hero { position:relative; min-height:238px; border-radius:18px; overflow:hidden; padding:26px; display:flex; flex-direction:column; justify-content:flex-end; color:white; background:linear-gradient(90deg,rgba(15,45,34,.78),rgba(15,45,34,.1)),linear-gradient(180deg,rgba(8,35,23,.02),rgba(8,35,23,.35)),radial-gradient(ellipse at 78% 20%,#ead28c 0 7%,transparent 8%),linear-gradient(164deg,#a8c4b4 0 32%,#6f9884 33% 50%,#507765 51% 61%,#c7b77d 62% 72%,#e3d8b7 73%); }
+    .traveller-hero .eyebrow { color:#e7f0d7; }
+    .traveller-hero h2 { font-size:40px; margin:8px 0; }
+    .traveller-hero p { margin:0; max-width:520px; color:#f0f3e8; }
+    .hero-label { position:absolute; top:18px; right:18px; background:rgba(255,255,255,.92); color:#315540; border-radius:99px; font-size:11px; padding:6px 10px; font-weight:750; }
+    .traveller-layout { display:grid; grid-template-columns:minmax(0,1fr) 300px; gap:18px; margin-top:18px; }
+    .card { border:1px solid var(--line); background:#fff; border-radius:15px; padding:18px; }
+    .card h3 { font:500 21px/1.2 Georgia,serif; margin:0 0 9px; }
+    .card p { color:#67756c; margin:0; font-size:14px; }
+    .guide-list { display:grid; gap:10px; margin-top:14px; }
+    .guide-item { padding:13px; border-radius:11px; background:#f5f7f1; display:flex; gap:11px; align-items:flex-start; }
+    .guide-icon { width:30px; height:30px; border-radius:9px; display:grid; place-items:center; background:#e2ebdd; font-size:15px; flex:none; }
+    .guide-item strong { font-size:13px; display:block; }
+    .guide-item span { color:#6b786f; font-size:12px; display:block; margin-top:2px; }
+    .tip-card { background:#eff3e7; border:1px solid #dce5d2; }
+    .tip-card .quote { font:500 20px/1.3 Georgia,serif; color:#34533f; margin:10px 0 13px; }
+    .byline { color:#6d7d70; font-size:11px; }
+    .dashboard-head { display:flex; justify-content:space-between; align-items:flex-start; gap:14px; margin-bottom:20px; }
+    .stat-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-bottom:18px; }
+    .stat { border:1px solid var(--line); border-radius:13px; background:#fff; padding:14px; }
+    .stat .label { color:#758178; font-size:11px; font-weight:750; text-transform:uppercase; letter-spacing:.07em; }
+    .stat strong { font:500 27px/1.1 Georgia,serif; display:block; margin-top:7px; }
+    .stat small { color:#6c786f; font-size:11px; }
+    .dash-grid { display:grid; grid-template-columns:minmax(0,1.35fr) minmax(260px,.65fr); gap:16px; }
+    .reports { display:grid; gap:9px; margin-top:12px; }
+    .report { border:1px solid #e1e6df; border-radius:12px; padding:13px; display:grid; grid-template-columns:1fr auto; gap:10px; align-items:center; }
+    .report-title { font-size:13px; font-weight:750; }
+    .report-meta { color:#7a867d; font-size:11px; margin-top:3px; }
+    .report-actions { display:flex; gap:7px; align-items:center; }
+    .status { border-radius:99px; padding:5px 8px; font-size:10px; font-weight:800; white-space:nowrap; }
+    .status.new { background:#fff0d3; color:#805717; }
+    .status.review { background:#e9efff; color:#415b91; }
+    .status.done { background:#e5f1e4; color:#426c42; }
+    .signal { display:flex; gap:10px; padding:12px 0; border-bottom:1px solid #e8ece6; align-items:flex-start; }
+    .signal:last-child { border-bottom:0; }
+    .signal-mark { width:9px; height:9px; background:var(--orange); border-radius:50%; margin-top:6px; flex:none; }
+    .signal strong { display:block; font-size:13px; }
+    .signal span { font-size:11px; color:#758178; display:block; margin-top:2px; }
+    .add-form { border:1px dashed #cbd6cc; background:#f8faf5; padding:14px; border-radius:12px; margin-top:12px; display:none; }
+    .add-form.open { display:block; }
+    .add-form .field { margin-bottom:11px; }
+    .empty-note { color:#7a857e; font-size:13px; padding:12px 0; }
+    .footer { margin-top:18px; display:flex; justify-content:space-between; gap:14px; align-items:center; color:#77837b; font-size:11px; }
+    .footer a { color:#456b54; }
+    .toast { position:fixed; bottom:20px; right:20px; background:#203f31; color:#fff; padding:12px 16px; border-radius:11px; box-shadow:var(--shadow); font-size:13px; opacity:0; transform:translateY(8px); pointer-events:none; transition:.2s; z-index:20; }
+    .toast.show { opacity:1; transform:translateY(0); }
+    .disclaimer { color:#78847c; font-size:11px; margin-top:16px; }
+    @media (max-width:820px) { .setup-grid,.traveller-layout,.dash-grid { grid-template-columns:1fr; } .stat-grid { grid-template-columns:repeat(2,1fr); } .preview-card { max-width:none; } }
+    @media (max-width:560px) { main { padding:30px 14px 42px; } .topbar { padding:0 16px; } .workspace-head { padding:17px 16px 0; } .tabs { padding:14px 16px 0; } .view { padding:21px 16px 24px; } .module-grid { grid-template-columns:1fr; } .traveller-top,.dashboard-head { align-items:flex-start; flex-direction:column; } .traveller-hero { min-height:220px; padding:20px; } .traveller-hero h2 { font-size:34px; } .report { grid-template-columns:1fr; } .report-actions { justify-content:space-between; } .footer { align-items:flex-start; flex-direction:column; } }
+    @media (prefers-reduced-motion: reduce) { *,*::before,*::after { scroll-behavior:auto !important; transition:none !important; } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><div class="brand-mark" aria-hidden="true">c</div><div>common ground<small>tourism commons</small></div></div>
+    <div class="prototype-chip">INTERACTIVE CONCEPT DEMO</div>
+  </header>
+  <main>
+    <div class="eyebrow">A local tool. A shared commons.</div>
+    <h1>Tourism, shaped by the people who live there.</h1>
+    <p class="lede">A plug-and-play commons for communities to <strong>choose what matters, share useful guidance with visitors, and keep track of local signals</strong> — with no single sustainability score defining every place.</p>
+    <div class="notice"><span class="notice-dot"></span><span>Prototype with fictional sample data. Changes stay in this browser and are not submitted anywhere.</span></div>
+    <section class="workspace" aria-label="Community tourism commons demo">
+      <div class="workspace-head">
+        <div><div class="workspace-name" id="workspaceTitle">Alder Bay community space</div><div class="workspace-sub">Your local instance · sample community</div></div>
+        <button class="btn ghost small" id="copySummary">Copy concept summary</button>
+      </div>
+      <div class="tabs" role="tablist" aria-label="Demo sections">
+        <button class="tab" id="tab-setup" role="tab" aria-selected="true" aria-controls="view-setup">Set up locally</button>
+        <button class="tab" id="tab-traveller" role="tab" aria-selected="false" aria-controls="view-traveller">Traveller page</button>
+        <button class="tab" id="tab-community" role="tab" aria-selected="false" aria-controls="view-community">Community dashboard</button>
+      </div>
+      <section class="view active" id="view-setup" role="tabpanel" aria-labelledby="tab-setup">
+        <div class="setup-grid">
+          <div>
+            <p class="section-kicker">01 / Make it yours</p>
+            <h2>Start with a template.<br>Change what you need.</h2>
+            <p class="section-copy">Pick a starting point, choose the themes your community wants to work with, and add local guidance. The example below is only one possible setup.</p>
+            <div class="field"><label for="communityName">Community or place name</label><input id="communityName" type="text" value="Alder Bay" maxlength="48"><div class="small-help">Use a name residents recognize. This can be changed at any time.</div></div>
+            <div class="field"><label for="placeType">Choose a starting template</label><select id="placeType"><option value="coastal">Coastal community</option><option value="mountain">Mountain community</option><option value="rural">Rural community</option><option value="urban">Urban neighbourhood</option><option value="custom">Start with a blank template</option></select></div>
+            <div class="field"><span class="field-title">Choose modules for this local space</span><div class="module-grid">
+              <label class="module"><input type="checkbox" data-module="nature" checked><span><strong>Nature & seasons</strong><small>Habitats, seasonal care, local conditions</small></span></label>
+              <label class="module"><input type="checkbox" data-module="access" checked><span><strong>Access & inclusion</strong><small>Routes, facilities, sensory or mobility details</small></span></label>
+              <label class="module"><input type="checkbox" data-module="livelihoods" checked><span><strong>Local livelihoods</strong><small>Local services, ownership, community benefit</small></span></label>
+              <label class="module"><input type="checkbox" data-module="pressure" checked><span><strong>Visitor pressure</strong><small>Congestion, disturbance, emerging concerns</small></span></label>
+              <label class="module"><input type="checkbox" data-module="culture"><span><strong>Culture & local protocols</strong><small>Shared guidance shaped by local practice</small></span></label>
+              <label class="module"><input type="checkbox" data-module="custom"><span><strong>Our own priority</strong><small>Add a topic that matters here</small></span></label>
+            </div></div>
+            <div class="field"><label for="localAdvice">A local priority or visitor message</label><textarea id="localAdvice">Please stay on the marked path during nesting season. The north marsh is a resting area for migratory birds.</textarea><div class="small-help">The community writes this in its own words and updates it when conditions change.</div></div>
+            <label class="module" style="max-width:560px"><input type="checkbox" id="shareToggle"><span><strong>Offer selected modules for others to reuse</strong><small>Sharing is optional. This demo keeps everything in your browser.</small></span></label>
+            <div class="setup-actions"><button class="btn" id="updatePreview">Update local preview</button><span class="saved-note" id="savedNote">Edits are local to this demo.</span></div>
+          </div>
+          <aside class="preview-card" aria-label="Preview of community page">
+            <div class="preview-art"><span id="previewName">Alder Bay</span></div>
+            <div class="preview-info"><p id="previewType">Coastal community template</p><div class="tag-row" id="previewTags"></div></div>
+            <div class="preview-foot"><span>Community-run space</span><span id="shareState">Sharing off · local copy</span></div>
+          </aside>
+        </div>
+        <div class="disclaimer">In a real tool, local members would decide who can edit, what is public, and how reports are reviewed.</div>
+      </section>
+      <section class="view" id="view-traveller" role="tabpanel" aria-labelledby="tab-traveller">
+        <div class="traveller-top"><div><p class="section-kicker">02 / What visitors see</p><h2 style="margin-bottom:4px">A useful local guide, in the community’s voice.</h2><p class="workspace-sub">A simple page that can live alongside the community’s existing visitor information.</p></div><span class="prototype-chip">PUBLIC VIEW · SAMPLE</span></div>
+        <div class="traveller-hero"><span class="hero-label">Community guide</span><div class="eyebrow">Local knowledge · seasonal advice</div><h2 id="travellerName">Welcome to Alder Bay</h2><p id="travellerIntro">A small coastal community between the dunes and the sea. Use local guidance to plan a visit that works for you and respects the places people and wildlife depend on.</p></div>
+        <div class="traveller-layout">
+          <div class="card"><h3>Before you head out</h3><p>Practical information and local context to help you decide what fits your visit.</p><div class="guide-list" id="travellerModules"></div></div>
+          <aside class="card tip-card"><p class="section-kicker">A note from the community</p><div class="quote" id="travellerAdvice"></div><div class="byline">Shared by the Alder Bay community · Updated for this sample demo</div><hr style="border:0;border-top:1px solid #d7e1d3;margin:17px 0"><h3>Help keep local information current</h3><p>Visitors can share an observation. Community members decide how to review it and whether to act.</p><button class="btn secondary small" style="margin-top:13px" id="toReport">Share an observation</button></aside>
+        </div>
+      </section>
+      <section class="view" id="view-community" role="tabpanel" aria-labelledby="tab-community">
+        <div class="dashboard-head"><div><p class="section-kicker">03 / Community-owned monitoring</p><h2 style="margin-bottom:4px">Notice what is changing. Decide what to do.</h2><p class="workspace-sub">Locally chosen signals, with source and follow-up visible. This sample data is fictional.</p></div><button class="btn" id="openReport">Log an observation</button></div>
+        <div class="stat-grid">
+          <div class="stat"><div class="label">Reports this month</div><strong id="reportCount">12</strong><small>Community-selected count</small></div>
+          <div class="stat"><div class="label">Awaiting review</div><strong id="reviewCount">3</strong><small>Needs a local response</small></div>
+          <div class="stat"><div class="label">Access updates</div><strong>4</strong><small>Last updated 5 days ago</small></div>
+          <div class="stat"><div class="label">Habitat signals</div><strong>6</strong><small>Seasonal observations</small></div>
+        </div>
+        <div class="dash-grid">
+          <div class="card"><h3>Recent observations</h3><p>Each item shows its source and current status. In a real instance, the community would set the review process.</p><div class="add-form" id="addForm"><div class="field"><label for="reportText">What did you notice?</label><input type="text" id="reportText" placeholder="e.g. The boardwalk is temporarily closed" maxlength="110"></div><div class="field"><label for="reportTopic">Topic</label><select id="reportTopic"><option>Access & inclusion</option><option>Nature & seasons</option><option>Visitor pressure</option><option>Local livelihoods</option><option>Community priority</option></select></div><div style="display:flex;gap:8px"><button class="btn small" id="submitReport">Add sample report</button><button class="btn ghost small" id="cancelReport">Cancel</button></div></div><div class="reports" id="reportsList"></div></div>
+          <aside class="card"><h3>Locally chosen priorities</h3><p>Modules are selected by this sample community, not assigned a universal score.</p><div id="prioritySignals"></div><div style="background:#f5f7f1;border-radius:10px;padding:12px;margin-top:8px"><strong style="font-size:12px">How this avoids a single “green” label</strong><p style="font-size:12px;margin-top:5px">Show evidence, dates, disagreement and follow-up. Let visitors see the context rather than a badge.</p></div></aside>
+        </div>
+        <div class="disclaimer">Demo controls only simulate local setup and moderation. No accounts, server, or real data collection are connected.</div>
+      </section>
+      <div class="footer"><span>Common Ground · digital commons concept demo</span><span>Copy · adapt · govern locally · share by choice</span></div>
+    </section>
+  </main>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script>
+    const moduleInfo = {
+      nature: {label:"Nature & seasons", icon:"✿", text:"Check seasonal conditions and stay clear of sensitive habitat when signs are posted."},
+      access: {label:"Access & inclusion", icon:"↗", text:"See route surface, step-free access and facilities before choosing an outing."},
+      livelihoods: {label:"Local livelihoods", icon:"⌂", text:"Find community-run services and locally owned places to eat or stay."},
+      pressure: {label:"Visitor pressure", icon:"◷", text:"Check local updates before heading to busy spots or narrow paths."},
+      culture: {label:"Culture & local protocols", icon:"◎", text:"Read local guidance on respectful visits, shared spaces and community events."},
+      custom: {label:"Our own priority", icon:"✦", text:"A locally defined topic can be added here and explained in the community’s own words."}
+    };
+    const typeLabels = {coastal:"Coastal community", mountain:"Mountain community", rural:"Rural community", urban:"Urban neighbourhood", custom:"Community-defined template"};
+    const sampleReports = [
+      {text:"North marsh path is unusually muddy after the rain", topic:"Access & inclusion", when:"Today · visitor observation", status:"New"},
+      {text:"More bird activity near the east inlet", topic:"Nature & seasons", when:"Yesterday · local naturalist", status:"Reviewing"},
+      {text:"Accessible toilet closed for maintenance", topic:"Access & inclusion", when:"2 days ago · community member", status:"New"},
+      {text:"Overflow parking near the dunes on Saturday", topic:"Visitor pressure", when:"4 days ago · resident", status:"Addressed"}
+    ];
+    let reports = [...sampleReports];
+    const activeTab = id => {
+      document.querySelectorAll(".tab").forEach(t => t.setAttribute("aria-selected", String(t.id === "tab-"+id)));
+      document.querySelectorAll(".view").forEach(v => v.classList.toggle("active", v.id === "view-"+id));
+    };
+    document.querySelectorAll(".tab").forEach(t => t.addEventListener("click", () => activeTab(t.id.replace("tab-", ""))));
+    function selectedModules() { return [...document.querySelectorAll("[data-module]:checked")].map(el => el.dataset.module); }
+    function renderModules() {
+      const selected = selectedModules();
+      document.getElementById("previewTags").innerHTML = selected.length ? selected.map(k=>`<span class="tag">${moduleInfo[k].label}</span>`).join("") : '<span class="tag">No modules selected</span>';
+      document.getElementById("travellerModules").innerHTML = selected.length ? selected.map(k=>`<div class="guide-item"><div class="guide-icon">${moduleInfo[k].icon}</div><div><strong>${moduleInfo[k].label}</strong><span>${moduleInfo[k].text}</span></div></div>`).join("") : '<div class="empty-note">This community has not published any information modules yet.</div>';
+      document.getElementById("prioritySignals").innerHTML = selected.map(k=>`<div class="signal"><span class="signal-mark" style="background:${k==='access'?'#6c86bf':k==='nature'?'#79a26b':'#d99a58'}"></span><div><strong>${moduleInfo[k].label}</strong><span>Enabled locally · community can update this module</span></div></div>`).join("") || '<div class="empty-note">Choose a module in Set up locally to see priorities here.</div>';
+    }
+    function applyPreview() {
+      const name = document.getElementById("communityName").value.trim() || "Your community";
+      const type = document.getElementById("placeType").value;
+      document.getElementById("workspaceTitle").textContent = name + " community space";
+      document.getElementById("previewName").textContent = name;
+      document.getElementById("previewType").textContent = typeLabels[type] + " template";
+      document.getElementById("travellerName").textContent = "Welcome to " + name;
+      document.getElementById("travellerAdvice").textContent = document.getElementById("localAdvice").value.trim() || "This community has not added visitor guidance yet.";
+      document.querySelector(".byline").textContent = "Shared by the " + name + " community · Updated for this sample demo";
+      document.getElementById("shareState").textContent = document.getElementById("shareToggle").checked ? "Template sharing on" : "Sharing off · local copy";
+      renderModules();
+      document.getElementById("savedNote").textContent = "Preview updated in this browser.";
+      toast("Local preview updated. Nothing was published.");
+    }
+    document.getElementById("updatePreview").addEventListener("click", applyPreview);
+    document.querySelectorAll("[data-module]").forEach(el => el.addEventListener("change", renderModules));
+    document.getElementById("communityName").addEventListener("input", e => {document.getElementById("previewName").textContent=e.target.value || "Your community"; document.getElementById("workspaceTitle").textContent=(e.target.value||"Your community")+" community space";});
+    function toast(message) { const el=document.getElementById("toast"); el.textContent=message; el.classList.add("show"); clearTimeout(window.toastTimer); window.toastTimer=setTimeout(()=>el.classList.remove("show"),2600); }
+    function renderReports() {
+      const list=document.getElementById("reportsList");
+      list.innerHTML=reports.map((r,i)=>`<article class="report"><div><div class="report-title">${escapeHtml(r.text)}</div><div class="report-meta">${escapeHtml(r.topic)} · ${escapeHtml(r.when)}</div></div><div class="report-actions"><span class="status ${r.status==='New'?'new':r.status==='Reviewing'?'review':'done'}">${r.status}</span>${r.status!=='Addressed'?`<button class="btn ghost small" data-action="${i}">${r.status==='New'?'Review':'Mark addressed'}</button>`:''}</div></article>`).join("");
+      list.querySelectorAll("[data-action]").forEach(btn=>btn.addEventListener("click",()=>{const r=reports[Number(btn.dataset.action)]; r.status=r.status==='New'?'Reviewing':'Addressed'; renderReports(); toast(r.status==='Addressed'?"Marked addressed in this local demo.":"Moved to community review.");}));
+      const pending=reports.filter(r=>r.status==='New'||r.status==='Reviewing').length;
+      document.getElementById("reportCount").textContent=String(12+reports.length-sampleReports.length);
+      document.getElementById("reviewCount").textContent=String(pending);
+    }
+    function escapeHtml(s) { return String(s).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+    const form=document.getElementById("addForm");
+    function openForm() { activeTab("community"); form.classList.add("open"); document.getElementById("reportText").focus(); }
+    document.getElementById("openReport").addEventListener("click",openForm);
+    document.getElementById("toReport").addEventListener("click",openForm);
+    document.getElementById("cancelReport").addEventListener("click",()=>form.classList.remove("open"));
+    document.getElementById("submitReport").addEventListener("click",()=>{
+      const text=document.getElementById("reportText").value.trim();
+      if(!text){document.getElementById("reportText").focus();return;}
+      reports.unshift({text,topic:document.getElementById("reportTopic").value,when:"Just now · demo contribution",status:"New"});
+      document.getElementById("reportText").value=""; form.classList.remove("open"); renderReports(); toast("Sample observation added to this browser only.");
+    });
+    document.getElementById("copySummary").addEventListener("click",async()=>{
+      const summary="Common Ground: an open-source, locally governed tourism toolkit. Communities choose and adapt modules, publish practical guidance for travellers, and monitor locally chosen priorities. Sharing is optional; reports show their source and follow-up.";
+      try { await navigator.clipboard.writeText(summary); toast("Concept summary copied."); } catch { toast(summary); }
+    });
+    document.getElementById("placeType").addEventListener("change",e=>{document.getElementById("previewType").textContent=typeLabels[e.target.value]+" template";});
+    document.getElementById("shareToggle").addEventListener("change",e=>{document.getElementById("shareState").textContent=e.target.checked?"Template sharing on":"Sharing off · local copy";});
+    document.getElementById("travellerIntro").textContent="A community-defined guide to local places, practical conditions and visitor guidance. Use it to decide what fits your visit and how to show care for the places people and wildlife depend on.";
+    renderModules(); renderReports();
+  </script>
+</body>
+</html>
