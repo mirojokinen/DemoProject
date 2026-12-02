@@ -329,7 +329,12 @@
         if (typeof saved.name === "string") document.getElementById("communityName").value = saved.name.slice(0, 48);
         if (typeLabels[saved.type]) document.getElementById("placeType").value = saved.type;
         if (Array.isArray(saved.modules)) document.querySelectorAll("[data-module]").forEach(el => { el.checked = saved.modules.includes(el.dataset.module); });
-        if (typeof saved.advice === "string") document.getElementById("localAdvice").value = saved.advice.slice(0, 1000);
+        if (typeof saved.advice === "string") {
+          const targetType = typeLabels[saved.type] ? saved.type : "coastal";
+          const sourceType = Object.keys(templateConfigs).find(key => templateConfigs[key].advice === saved.advice);
+          const advice = sourceType && sourceType !== targetType ? templateConfigs[targetType].advice : saved.advice;
+          document.getElementById("localAdvice").value = advice.slice(0, 1000);
+        }
         document.getElementById("shareToggle").checked = saved.share === true;
         if (Array.isArray(saved.reports)) {
           const legacyTopics = {"Nature & seasons":"nature", "Access & inclusion":"access", "Visitor pressure":"pressure", "Local livelihoods":"livelihoods", "Community priority":"custom"};
