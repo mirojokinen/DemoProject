@@ -38,6 +38,18 @@
     .lede strong { color:var(--ink); font-weight:650; }
     .notice { margin:26px 0 22px; background:#eff3e7; border:1px solid #dce4d3; border-radius:12px; padding:10px 14px; color:#506052; font-size:13px; display:flex; align-items:center; gap:9px; }
     .notice-dot { width:8px; height:8px; background:#7b9b66; border-radius:50%; flex:none; }
+    .audience-overview { margin:24px 0 0; padding:22px; background:var(--surface); border:1px solid var(--line); border-radius:18px; }
+    .audience-head { margin-bottom:14px; }
+    .audience-head .eyebrow { margin:0; }
+    .audience-title { font:500 25px/1.15 Georgia,serif; letter-spacing:-.02em; margin:5px 0 0; }
+    .audience-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+    .audience-card { border:1px solid var(--line); border-radius:13px; padding:15px; background:#f8f9f4; }
+    .audience-role { display:inline-block; color:var(--forest-2); font-size:11px; font-weight:800; letter-spacing:.09em; text-transform:uppercase; margin-bottom:7px; }
+    .audience-card strong { display:block; font-size:15px; }
+    .audience-card p { color:#64736a; font-size:13px; margin:5px 0 0; }
+    .audience-access { margin:12px 0 0; padding:12px 14px; border-radius:11px; background:#eff3e7; color:#506052; font-size:13px; }
+    .audience-access strong { color:var(--ink); }
+    @media (max-width:560px) { .audience-overview { padding:17px; } .audience-grid { grid-template-columns:1fr; } }
     .workspace { border:1px solid #dce2da; background:var(--surface); border-radius:22px; overflow:hidden; box-shadow:var(--shadow); }
     .workspace-head { padding:20px 24px 0; display:flex; justify-content:space-between; align-items:flex-start; gap:20px; }
     .workspace-name { font:500 22px/1.2 Georgia,serif; letter-spacing:-.02em; }
@@ -141,8 +153,16 @@
   <main>
     <div class="eyebrow">A local tool. A shared commons.</div>
     <h1>Tourism, shaped by the people who live there.</h1>
-    <p class="lede">A plug-and-play commons for communities to <strong>choose what matters, share useful guidance with visitors, and keep track of local signals</strong> — with no single sustainability score defining every place.</p>
-    <div class="notice"><span class="notice-dot"></span><span>Prototype with fictional sample data. Edits are saved in this browser only; nothing is sent to a server.</span></div>
+    <p class="lede">A community-led tool for deciding what visitors should know and what the community wants to monitor. Communities choose and adapt the themes; visitors can read local guidance and share observations.</p>
+    <section class="audience-overview" aria-labelledby="audienceTitle">
+      <div class="audience-head"><p class="eyebrow">Who uses it?</p><h2 class="audience-title" id="audienceTitle">Community members shape it. Visitors use it.</h2></div>
+      <div class="audience-grid">
+        <article class="audience-card"><span class="audience-role">Community members</span><strong>Set priorities and follow up</strong><p>Choose themes, write local guidance, and review observations from residents and visitors.</p></article>
+        <article class="audience-card"><span class="audience-role">Visitors</span><strong>Read guidance and contribute</strong><p>See practical local information and optionally send an observation for the community to review.</p></article>
+      </div>
+      <p class="audience-access"><strong>Who sees what?</strong> In the intended tool, the traveller guide is public; community setup and the review dashboard are for community members. In this demo, all three views are open so you can explore the idea.</p>
+    </section>
+    <div class="notice"><span class="notice-dot"></span><span>Prototype with fictional sample data. Edits are saved in this browser only; nothing is shared or sent to a server.</span></div>
     <section class="workspace" aria-label="Community tourism commons demo">
       <div class="workspace-head">
         <div><div class="workspace-name" id="workspaceTitle">Alder Bay community space</div><div class="workspace-sub">Your local instance · sample community</div></div>
