@@ -160,7 +160,7 @@
             <h2>Start with a template.<br>Change what you need.</h2>
             <p class="section-copy">Pick a starting point, choose the themes your community wants to work with, and add local guidance. The example below is only one possible setup.</p>
             <div class="field"><label for="communityName">Community or place name</label><input id="communityName" type="text" value="Alder Bay" maxlength="48"><div class="small-help">Use a name residents recognize. This can be changed at any time.</div></div>
-            <div class="field"><label for="placeType">Choose a starting template</label><select id="placeType"><option value="coastal">Coastal community</option><option value="mountain">Mountain community</option><option value="rural">Rural community</option><option value="urban">Urban neighbourhood</option><option value="custom">Start with a blank template</option></select></div>
+            <div class="field"><label for="placeType">Choose a starting template</label><select id="placeType"><option value="coastal">Coastal community</option><option value="mountain">Mountain community</option><option value="rural">Rural community</option><option value="urban">Urban neighbourhood</option><option value="custom">Start with a blank template</option></select><div class="small-help">Each template suggests a different set of themes. Change them freely after choosing.</div></div>
             <div class="field"><span class="field-title">Choose modules for this local space</span><div class="module-grid">
               <label class="module"><input type="checkbox" data-module="nature" checked><span><strong>Nature & seasons</strong><small>Habitats, seasonal care, local conditions</small></span></label>
               <label class="module"><input type="checkbox" data-module="access" checked><span><strong>Access & inclusion</strong><small>Routes, facilities, sensory or mobility details</small></span></label>
@@ -217,6 +217,83 @@
       custom: {label:"Our own priority", icon:"✦", text:"A locally defined topic can be added here and explained in the community’s own words."}
     };
     const typeLabels = {coastal:"Coastal community", mountain:"Mountain community", rural:"Rural community", urban:"Urban neighbourhood", custom:"Community-defined template"};
+    const templateConfigs = {
+      coastal: {
+        modules:["nature","access","livelihoods","pressure"],
+        intro:"A small coastal community between the dunes and the sea. Check local conditions and guidance to plan a visit that works for you and respects shared places and wildlife.",
+        advice:"Please stay on the marked path during nesting season. The north marsh is a resting area for migratory birds.",
+        themes:{
+          nature:{label:"Nature & seasons",help:"Habitats, seasonal care, local conditions",text:"Check seasonal conditions and stay clear of sensitive habitat when signs are posted."},
+          access:{label:"Access & inclusion",help:"Routes, facilities, sensory or mobility details",text:"See route surface, step-free access and facilities before choosing an outing."},
+          livelihoods:{label:"Local livelihoods",help:"Local services, ownership, community benefit",text:"Find community-run services and locally owned places to eat or stay."},
+          pressure:{label:"Visitor pressure",help:"Congestion, disturbance, emerging concerns",text:"Check local updates before heading to busy spots or narrow paths."},
+          culture:{label:"Culture & local protocols",help:"Shared guidance shaped by local practice",text:"Read local guidance on respectful visits, shared spaces and community events."},
+          custom:{label:"Our own priority",help:"Add a topic that matters here",text:"A locally defined topic can be added here in the community’s own words."}
+        }
+      },
+      mountain: {
+        modules:["nature","access","livelihoods","pressure"],
+        intro:"A mountain community shaped by trails, weather, local livelihoods and seasonal change. Check current conditions and local guidance before heading out.",
+        advice:"Check the local trail and weather updates before setting out. Conditions can change quickly at higher elevations.",
+        themes:{
+          nature:{label:"Landscape & trail care",help:"Trails, slopes, water and seasonal conditions",text:"Check trail conditions and follow local guidance around fragile slopes and habitats."},
+          access:{label:"Routes & conditions",help:"Difficulty, surfaces, closures and facilities",text:"Review route difficulty, surfaces, closures and facilities before choosing a trail."},
+          livelihoods:{label:"Local services & livelihoods",help:"Local services, operators and community benefit",text:"Find local transport, guides, food and services that support the community."},
+          pressure:{label:"Visitor pressure",help:"Crowding, erosion, disturbance and peak days",text:"Check busy periods and local updates to reduce pressure on popular routes."},
+          culture:{label:"Safety & local protocols",help:"Weather, hazards, customs and shared spaces",text:"Follow local safety advice and respect shared spaces and community practices."},
+          custom:{label:"Mountain community priority",help:"Add a topic that matters here",text:"Add a local priority in the community’s own words."}
+        }
+      },
+      rural: {
+        modules:["nature","access","livelihoods","pressure"],
+        intro:"A rural community shaped by working landscapes, local services and seasonal rhythms. Find practical information before travelling through or staying in the area.",
+        advice:"Some paths cross working land. Please follow signs, close gates behind you and give livestock space.",
+        themes:{
+          nature:{label:"Land & seasonal conditions",help:"Working landscapes, wildlife and seasonal access",text:"Check seasonal access and follow guidance around wildlife and working land."},
+          access:{label:"Access & distances",help:"Roads, transport, facilities and step-free details",text:"Plan for distances, transport options, road conditions and available facilities."},
+          livelihoods:{label:"Local livelihoods",help:"Local businesses, food and community services",text:"Find local businesses, food and services that help sustain the community."},
+          pressure:{label:"Visitor pressure",help:"Parking, noise, seasonal crowding and disruption",text:"Check local updates about parking, busy periods and impacts on residents."},
+          culture:{label:"Culture & local protocols",help:"Local practices, working land and respectful visits",text:"Read local guidance for visiting working landscapes and shared places respectfully."},
+          custom:{label:"Rural community priority",help:"Add a topic that matters here",text:"Add a local priority in the community’s own words."}
+        }
+      },
+      urban: {
+        modules:["nature","access","livelihoods","pressure"],
+        intro:"A neighbourhood guide shaped by the people who live there. Find local services, shared spaces and practical information, and check how visitors can be considerate neighbours.",
+        advice:"Please keep entrances clear, use public bins and be mindful of noise in residential streets, especially in the evening.",
+        themes:{
+          nature:{label:"Green space & environment",help:"Parks, waterways, trees and local conditions",text:"Find local parks and waterways, and follow guidance that protects shared green spaces."},
+          access:{label:"Access & mobility",help:"Step-free routes, transport, crossings and facilities",text:"Check step-free routes, crossings, public transport and facilities before you visit."},
+          livelihoods:{label:"Neighbourhood services",help:"Local shops, resident services and community-run spaces",text:"Find local shops, services and community-run spaces that welcome visitors."},
+          pressure:{label:"Visitor & event pressure",help:"Crowding, noise, events and resident concerns",text:"Check local event and crowding updates, and be considerate in residential areas."},
+          culture:{label:"Local life & shared space",help:"Neighbourhood norms, shared places and local events",text:"Learn how shared spaces are used and follow local guidance around events and everyday life."},
+          custom:{label:"Neighbourhood priority",help:"Add the issue that matters in this neighbourhood",text:"Add a neighbourhood priority in residents’ own words."}
+        }
+      },
+      custom: {
+        modules:[],
+        intro:"A community-defined guide to local places, practical conditions and visitor guidance. Choose the themes that matter here and explain them in your own words.",
+        advice:"",
+        themes:{
+          nature:{label:"Environment & local conditions",help:"Choose what matters in the local environment",text:"Add local environmental information or conditions that visitors should know."},
+          access:{label:"Access & inclusion",help:"Routes, facilities and different access needs",text:"Describe routes, facilities and access details that help people plan."},
+          livelihoods:{label:"Local services & livelihoods",help:"Services, ownership and community benefit",text:"Share information about local services and how visitors can support them."},
+          pressure:{label:"Visitor & community pressure",help:"Impacts, busy periods and emerging concerns",text:"Share local updates about impacts or pressure on shared places."},
+          culture:{label:"Culture & local protocols",help:"Guidance shaped by local practice",text:"Explain local customs and respectful ways to use shared spaces."},
+          custom:{label:"Our own priority",help:"Add a topic that matters here",text:"Define a topic in the community’s own words."}
+        }
+      }
+    };
+    let currentTemplate = "coastal";
+    function moduleDetails(key) { return templateConfigs[currentTemplate]?.themes[key] || moduleInfo[key]; }
+    function applyTemplateLabels() {
+      document.querySelectorAll("[data-module]").forEach(el => {
+        const details = moduleDetails(el.dataset.module);
+        const label = el.closest(".module");
+        label.querySelector("strong").textContent = details.label;
+        label.querySelector("small").textContent = details.help;
+      });
+    }
     const sampleReports = [
       {text:"North marsh path is unusually muddy after the rain", topic:"Access & inclusion", when:"Today · visitor observation", status:"New"},
       {text:"More bird activity near the east inlet", topic:"Nature & seasons", when:"Yesterday · local naturalist", status:"Reviewing"},
@@ -225,7 +302,6 @@
     ];
     let reports = [...sampleReports];
     const STORAGE_KEY = "common-ground-demo-v1";
-    const starterModules = ["nature", "access", "livelihoods", "pressure"];
     function persistDemoState() {
       const savedNote = document.getElementById("savedNote");
       try {
@@ -264,8 +340,10 @@
       localStorage.removeItem(STORAGE_KEY);
       document.getElementById("communityName").value = "Alder Bay";
       document.getElementById("placeType").value = "coastal";
-      document.querySelectorAll("[data-module]").forEach(el => { el.checked = starterModules.includes(el.dataset.module); });
-      document.getElementById("localAdvice").value = "Please stay on the marked path during nesting season. The north marsh is a resting area for migratory birds.";
+      document.querySelectorAll("[data-module]").forEach(el => { el.checked = templateConfigs.coastal.modules.includes(el.dataset.module); });
+      currentTemplate = "coastal";
+      applyTemplateLabels();
+      document.getElementById("localAdvice").value = templateConfigs.coastal.advice;
       document.getElementById("shareToggle").checked = false;
       reports = [...sampleReports];
       applyPreview(true);
@@ -280,16 +358,19 @@
     function selectedModules() { return [...document.querySelectorAll("[data-module]:checked")].map(el => el.dataset.module); }
     function renderModules() {
       const selected = selectedModules();
-      document.getElementById("previewTags").innerHTML = selected.length ? selected.map(k=>`<span class="tag">${moduleInfo[k].label}</span>`).join("") : '<span class="tag">No modules selected</span>';
-      document.getElementById("travellerModules").innerHTML = selected.length ? selected.map(k=>`<div class="guide-item"><div class="guide-icon">${moduleInfo[k].icon}</div><div><strong>${moduleInfo[k].label}</strong><span>${moduleInfo[k].text}</span></div></div>`).join("") : '<div class="empty-note">This community has not published any information modules yet.</div>';
-      document.getElementById("prioritySignals").innerHTML = selected.map(k=>`<div class="signal"><span class="signal-mark" style="background:${k==='access'?'#6c86bf':k==='nature'?'#79a26b':'#d99a58'}"></span><div><strong>${moduleInfo[k].label}</strong><span>Enabled locally · community can update this module</span></div></div>`).join("") || '<div class="empty-note">Choose a module in Set up locally to see priorities here.</div>';
+      document.getElementById("previewTags").innerHTML = selected.length ? selected.map(k=>`<span class="tag">${moduleDetails(k).label}</span>`).join("") : '<span class="tag">No modules selected</span>';
+      document.getElementById("travellerModules").innerHTML = selected.length ? selected.map(k=>`<div class="guide-item"><div class="guide-icon">${moduleInfo[k].icon}</div><div><strong>${moduleDetails(k).label}</strong><span>${moduleDetails(k).text}</span></div></div>`).join("") : '<div class="empty-note">This community has not published any information modules yet.</div>';
+      document.getElementById("prioritySignals").innerHTML = selected.map(k=>`<div class="signal"><span class="signal-mark" style="background:${k==='access'?'#6c86bf':k==='nature'?'#79a26b':'#d99a58'}"></span><div><strong>${moduleDetails(k).label}</strong><span>Enabled locally · community can update this module</span></div></div>`).join("") || '<div class="empty-note">Choose a module in Set up locally to see priorities here.</div>';
     }
     function applyPreview(quiet = false) {
       const name = document.getElementById("communityName").value.trim() || "Your community";
       const type = document.getElementById("placeType").value;
+      currentTemplate = type;
+      applyTemplateLabels();
       document.getElementById("workspaceTitle").textContent = name + " community space";
       document.getElementById("previewName").textContent = name;
       document.getElementById("previewType").textContent = typeLabels[type] + " template";
+      document.getElementById("travellerIntro").textContent = templateConfigs[type].intro;
       document.getElementById("travellerName").textContent = "Welcome to " + name;
       document.getElementById("travellerAdvice").textContent = document.getElementById("localAdvice").value.trim() || "This community has not added visitor guidance yet.";
       document.querySelector(".byline").textContent = "Shared by the " + name + " community · Updated for this sample demo";
@@ -328,10 +409,18 @@
       const summary="Common Ground: an open-source, locally governed tourism toolkit. Communities choose and adapt modules, publish practical guidance for travellers, and monitor locally chosen priorities. Sharing is optional; reports show their source and follow-up.";
       try { await navigator.clipboard.writeText(summary); toast("Concept summary copied."); } catch { toast(summary); }
     });
-    document.getElementById("placeType").addEventListener("change",e=>{document.getElementById("previewType").textContent=typeLabels[e.target.value]+" template"; persistDemoState();});
+    document.getElementById("placeType").addEventListener("change",e=>{
+      const previousAdvice = templateConfigs[currentTemplate].advice;
+      const next = e.target.value;
+      if (document.getElementById("localAdvice").value.trim() === previousAdvice) document.getElementById("localAdvice").value = templateConfigs[next].advice;
+      currentTemplate = next;
+      document.querySelectorAll("[data-module]").forEach(el => { el.checked = templateConfigs[next].modules.includes(el.dataset.module); });
+      applyTemplateLabels();
+      applyPreview(true);
+      toast(typeLabels[next] + " themes applied. You can edit them below.");
+    });
     document.getElementById("shareToggle").addEventListener("change",e=>{document.getElementById("shareState").textContent=e.target.checked?"Template sharing on":"Sharing off · local copy"; persistDemoState();});
-    document.getElementById("travellerIntro").textContent="A community-defined guide to local places, practical conditions and visitor guidance. Use it to decide what fits your visit and how to show care for the places people and wildlife depend on.";
-    restoreDemoState(); applyPreview(true); renderReports();
+    restoreDemoState(); currentTemplate = document.getElementById("placeType").value; applyTemplateLabels(); applyPreview(true); renderReports();
   </script>
 </body>
 </html>
