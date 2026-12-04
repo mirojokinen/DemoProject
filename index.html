@@ -143,6 +143,21 @@
     @media (max-width:820px) { .setup-grid,.traveller-layout,.dash-grid { grid-template-columns:1fr; } .stat-grid { grid-template-columns:repeat(2,1fr); } .preview-card { max-width:none; } }
     @media (max-width:560px) { main { padding:30px 14px 42px; } .topbar { padding:0 16px; } .workspace-head { padding:17px 16px 0; } .tabs { padding:14px 16px 0; } .view { padding:21px 16px 24px; } .module-grid { grid-template-columns:1fr; } .traveller-top,.dashboard-head { align-items:flex-start; flex-direction:column; } .traveller-hero { min-height:220px; padding:20px; } .traveller-hero h2 { font-size:34px; } .report { grid-template-columns:1fr; } .report-actions { justify-content:space-between; } .footer { align-items:flex-start; flex-direction:column; } }
     @media (prefers-reduced-motion: reduce) { *,*::before,*::after { scroll-behavior:auto !important; transition:none !important; } }
+  
+    .research-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0}
+    .research-grid .card {display:flex;flex-direction:column;gap:8px}
+    .research-grid .card .btn {margin-top:auto;align-self:start}
+    .research-editor {display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,.72fr);gap:16px;margin-top:18px}
+    .research-editor .card {min-width:0}
+    .research-note {background:#eff3e7;padding:12px 14px;border:1px solid #dce5d2;border-radius:11px;font-size:13px;color:#506052;margin:12px 0}
+    .research-source {font-size:13px;overflow-wrap:anywhere}
+    .research-source a {color:var(--forest);text-decoration:underline}
+    .research-editor textarea {min-height:75px}
+    .research-editor select,.research-editor input {margin-bottom:0}
+    .metric-note {font-size:12px;color:var(--muted);margin:7px 0 0}
+    .governance-panel {margin-top:20px}
+    .governance-panel .field:last-child {margin-bottom:0}
+    @media(max-width:820px){.research-grid,.research-editor{grid-template-columns:1fr}}
   </style>
 </head>
 <body>
@@ -153,14 +168,14 @@
   <main>
     <div class="eyebrow">A local tool. A shared commons.</div>
     <h1>Tourism, shaped by the people who live there.</h1>
-    <p class="lede">A community-led tool for deciding what visitors should know and what the community wants to monitor. Communities choose and adapt the themes; visitors can read local guidance and share observations.</p>
+    <p class="lede">A proposed free, open-source toolkit for communities to define their own tourism priorities, adapt research-informed modules, communicate with visitors and evaluate local outcomes. <strong>Shared knowledge, local decisions.</strong></p>
     <section class="audience-overview" aria-labelledby="audienceTitle">
       <div class="audience-head"><p class="eyebrow">Who uses it?</p><h2 class="audience-title" id="audienceTitle">Community members shape it. Visitors use it.</h2></div>
       <div class="audience-grid">
         <article class="audience-card"><span class="audience-role">Community members</span><strong>Set priorities and follow up</strong><p>Choose themes, write local guidance, and review observations from residents and visitors.</p></article>
         <article class="audience-card"><span class="audience-role">Visitors</span><strong>Read guidance and contribute</strong><p>See practical local information and optionally send an observation for the community to review.</p></article>
       </div>
-      <p class="audience-access"><strong>Who sees what?</strong> In the intended tool, the traveller guide is public; community setup and the review dashboard are for community members. In this demo, all three views are open so you can explore the idea.</p>
+      <p class="audience-access"><strong>Who sees what?</strong> In the intended tool, the traveller guide is public; community setup and the review dashboard are for community members. In this demo, all views are open so you can explore the idea.</p>
     </section>
     <div class="notice"><span class="notice-dot"></span><span>Prototype with fictional sample data. Edits are saved in this browser only; nothing is shared or sent to a server.</span></div>
     <section class="workspace" aria-label="Community tourism commons demo">
@@ -169,11 +184,25 @@
         <button class="btn ghost small" id="copySummary">Copy concept summary</button>
       </div>
       <div class="tabs" role="tablist" aria-label="Demo sections">
-        <button class="tab" id="tab-setup" role="tab" aria-selected="true" aria-controls="view-setup">Set up locally</button>
+        <button class="tab" id="tab-home" role="tab" aria-selected="true" aria-controls="view-home">Overview</button>
+        <button class="tab" id="tab-setup" role="tab" aria-selected="false" aria-controls="view-setup">Set up locally</button>
+        <button class="tab" id="tab-library" role="tab" aria-selected="false" aria-controls="view-library">Module library</button>
         <button class="tab" id="tab-traveller" role="tab" aria-selected="false" aria-controls="view-traveller">Traveller page</button>
         <button class="tab" id="tab-community" role="tab" aria-selected="false" aria-controls="view-community">Community dashboard</button>
       </div>
-      <section class="view active" id="view-setup" role="tabpanel" aria-labelledby="tab-setup">
+      <section class="view active" id="view-home" role="tabpanel" aria-labelledby="tab-home">
+        <p class="section-kicker">The idea / Digital commons</p>
+        <h2>Standardize access to knowledge, not what communities value.</h2>
+        <p class="section-copy">A shared research foundation offers starting points, not a universal sustainability score. Each community decides which priorities to pursue, what information to publish and how to govern its local instance.</p>
+        <div class="research-grid">
+          <article class="card"><p class="section-kicker">01 / Local decisions</p><h3>Define what matters here</h3><p>Choose and adapt modules. Make participation, decision rights and disagreements visible.</p><button class="btn secondary small" data-go="setup">Set up locally</button></article>
+          <article class="card"><p class="section-kicker">02 / Shared knowledge</p><h3>Research into practice</h3><p>Explore a repeatable structure for local problems, behaviours, interventions, messages and indicators.</p><button class="btn secondary small" data-go="library">Explore the modules</button></article>
+          <article class="card"><p class="section-kicker">03 / Public guidance</p><h3>Communicate and learn</h3><p>See how selected modules shape the visitor page and how the community reviews observations.</p><button class="btn secondary small" data-go="traveller">See traveller page</button></article>
+        </div>
+        <div class="research-note"><strong>Research status:</strong> this is a design-science prototype informed by preliminary scoping, not a validated intervention, certification, or operating community platform. Alder Bay is fictional. No actual community decisions or visitor outcomes are represented.</div>
+        <div class="card"><h3>From the commons to a local instance</h3><p>Shared templates → local selection and adaptation → visitor communication → community monitoring → optional template reuse. Open software and shared research do not imply that personal data, cultural knowledge or vulnerable ecological locations should be public.</p></div>
+      </section>
+      <section class="view" id="view-setup" role="tabpanel" aria-labelledby="tab-setup">
         <div class="setup-grid">
           <div>
             <p class="section-kicker">01 / Make it yours</p>
@@ -191,7 +220,7 @@
             </div></div>
             <div class="field"><label for="localAdvice">A local priority or visitor message</label><textarea id="localAdvice">Please stay on the marked path during nesting season. The north marsh is a resting area for migratory birds.</textarea><div class="small-help">The community writes this in its own words and updates it when conditions change.</div></div>
             <label class="module" style="max-width:560px"><input type="checkbox" id="shareToggle"><span><strong>Offer selected modules for others to reuse</strong><small>Sharing is optional. This demo keeps everything in your browser.</small></span></label>
-            <div class="setup-actions"><button class="btn" id="updatePreview">Update local preview</button><button class="btn ghost small" id="resetDemo">Reset sample</button><span class="saved-note" id="savedNote">Saved in this browser only.</span></div>
+            <div class="setup-actions"><button class="btn secondary" data-go="library">Adapt selected modules</button><button class="btn" id="updatePreview">Update local preview</button><button class="btn ghost small" id="resetDemo">Reset sample</button><span class="saved-note" id="savedNote">Saved in this browser only.</span></div>
           </div>
           <aside class="preview-card" aria-label="Preview of community page">
             <div class="preview-art"><span id="previewName">Alder Bay</span></div>
@@ -199,10 +228,48 @@
             <div class="preview-foot"><span>Community-run space</span><span id="shareState">Sharing off · local copy</span></div>
           </aside>
         </div>
-        <div class="disclaimer">In a real tool, local members would decide who can edit, what is public, and how reports are reviewed.</div>
+        
+        <section class="card governance-panel" aria-labelledby="govHeading">
+          <p class="section-kicker">Governance / Policy Arrangements Approach</p><h3 id="govHeading">Who gets to decide?</h3>
+          <p class="section-copy">Record local arrangements rather than assuming that a community speaks with one voice. These notes are for the local instance only and are excluded from shared module exports.</p>
+          <div class="field"><label for="govDiscourses">Discourses — what should tourism achieve?</label><textarea id="govDiscourses" placeholder="Different priorities, shared narratives, unresolved concerns"></textarea></div>
+          <div class="field"><label for="govActors">Actors — who participates, and who is missing?</label><textarea id="govActors" placeholder="Residents, businesses, local groups; voices not yet represented"></textarea></div>
+          <div class="field"><label for="govResources">Resources — who controls knowledge, data and infrastructure?</label><textarea id="govResources" placeholder="Ownership, capacity, funding, access to information"></textarea></div>
+          <div class="field"><label for="govRules">Rules — who can approve, challenge and revise decisions?</label><textarea id="govRules" placeholder="Decision process, accountability, routes for disagreement"></textarea></div>
+          <div class="field"><label for="govDissent">Unresolved disagreements and next steps</label><textarea id="govDissent" placeholder="Record disagreements without requiring consensus"></textarea></div>
+          <div class="small-help">Based on PAA as outlined in the preliminary review. No access control or real participation is implemented in this demo.</div>
+        </section>
+      </section>
+      <section class="view" id="view-library" role="tabpanel" aria-labelledby="tab-library">
+        <p class="section-kicker">02 / Shared research, locally adapted</p>
+        <h2>Module library</h2>
+        <p class="section-copy">Select a module to turn a local issue into an actionable intervention. Each template is a hypothesis to adapt and test, not a prescription. The three coastal examples are the initial course-project scope.</p>
+        <div id="libraryCards" class="research-grid"></div>
+        <div class="research-editor">
+          <div class="card">
+            <div class="field"><label for="editModule">Module to adapt</label><select id="editModule"></select></div>
+            <div class="field"><label for="modProblem">Local problem or priority</label><textarea id="modProblem"></textarea></div>
+            <div class="field"><label for="modGoal">Desired outcome / behaviour</label><textarea id="modGoal"></textarea></div>
+            <div class="field"><label for="modBarrier">Potential barrier (COM-B)</label><select id="modBarrier"><option value="">Not yet assessed</option><option>Capability</option><option>Opportunity</option><option>Motivation</option><option>Multiple / uncertain</option></select><div class="small-help">Identify the barrier with local evidence; information alone may not solve it.</div></div>
+            <div class="field"><label for="modIntervention">Intervention or practical change</label><textarea id="modIntervention"></textarea></div>
+            <div class="field"><label for="modFrame">Visitor message approach</label><select id="modFrame"><option>Locally written</option><option>Knowledge</option><option>Responsibility</option><option>Emotion</option><option>Choice facilitation</option></select><div class="small-help">Choosing an approach provides a draft for the fictional coastal wildlife module only. No approach is presumed effective.</div></div>
+            <div class="field"><label for="modMessage">Visitor guidance (public in this demo)</label><textarea id="modMessage"></textarea></div>
+            <div class="field"><label for="modIndicator">Local evaluation indicator</label><textarea id="modIndicator"></textarea></div>
+            <div class="field"><label for="modMethod">How will this be measured?</label><textarea id="modMethod"></textarea></div>
+            <div class="setup-actions"><button class="btn" id="saveModule">Save local adaptation</button><button class="btn secondary" id="enableModule">Enable module</button></div>
+            <div class="small-help" id="moduleSaved" role="status"></div>
+          </div>
+          <aside class="card">
+            <p class="section-kicker">Research foundation</p><h3 id="moduleResearchTitle"></h3><div id="moduleResearch" class="research-source"></div>
+            <div class="research-note">Assess conditions separately from interventions. Keep ecological, social and economic outcomes distinct, and evaluate empowerment separately from visitor behaviour.</div>
+            <h3>Contribute to the commons</h3><p>Export a reusable module template only if local sharing is enabled. Review the content first: exclude sensitive locations, personal data and confidential community knowledge.</p>
+            <button class="btn secondary small" id="exportModule" style="margin-top:12px">Export selected module JSON</button>
+            <p id="exportStatus" class="metric-note">Nothing is uploaded or shared automatically.</p>
+          </aside>
+        </div>
       </section>
       <section class="view" id="view-traveller" role="tabpanel" aria-labelledby="tab-traveller">
-        <div class="traveller-top"><div><p class="section-kicker">02 / What visitors see</p><h2 style="margin-bottom:4px">A useful local guide, in the community’s voice.</h2><p class="workspace-sub">A simple page that can live alongside the community’s existing visitor information.</p></div><span class="prototype-chip">PUBLIC VIEW · SAMPLE</span></div>
+        <div class="traveller-top"><div><p class="section-kicker">03 / What visitors see</p><h2 style="margin-bottom:4px">A useful local guide, in the community’s voice.</h2><p class="workspace-sub">A simple page that can live alongside the community’s existing visitor information.</p></div><span class="prototype-chip">PUBLIC VIEW · SAMPLE</span></div>
         <div class="traveller-hero"><span class="hero-label">Community guide</span><div class="eyebrow">Local knowledge · seasonal advice</div><h2 id="travellerName">Welcome to Alder Bay</h2><p id="travellerIntro">A small coastal community between the dunes and the sea. Use local guidance to plan a visit that works for you and respects the places people and wildlife depend on.</p></div>
         <div class="traveller-layout">
           <div class="card"><h3>Before you head out</h3><p>Practical information and local context to help you decide what fits your visit.</p><div class="guide-list" id="travellerModules"></div></div>
@@ -210,9 +277,9 @@
         </div>
       </section>
       <section class="view" id="view-community" role="tabpanel" aria-labelledby="tab-community">
-        <div class="dashboard-head"><div><p class="section-kicker">03 / Community-owned monitoring</p><h2 style="margin-bottom:4px">Notice what is changing. Decide what to do.</h2><p class="workspace-sub">Locally chosen signals, with source and follow-up visible. This sample data is fictional.</p></div><button class="btn" id="openReport">Log an observation</button></div>
+        <div class="dashboard-head"><div><p class="section-kicker">04 / Community-owned monitoring</p><h2 style="margin-bottom:4px">Notice what is changing. Decide what to do.</h2><p class="workspace-sub">Locally chosen signals, with source and follow-up visible. This sample data is fictional.</p></div><button class="btn" id="openReport">Log an observation</button></div>
         <div class="stat-grid">
-          <div class="stat"><div class="label">Reports this month</div><strong id="reportCount">12</strong><small>Community-selected count</small></div>
+          <div class="stat"><div class="label">Demo observations</div><strong id="reportCount">12</strong><small>Community-selected count</small></div>
           <div class="stat"><div class="label">Awaiting review</div><strong id="reviewCount">3</strong><small>Needs a local response</small></div>
           <div class="stat"><div class="label">Selected modules</div><strong id="activeModuleCount">4</strong><small>Chosen by this community</small></div>
           <div class="stat"><div class="label">Addressed reports</div><strong id="addressedCount">1</strong><small>Community follow-up</small></div>
@@ -221,7 +288,9 @@
           <div class="card"><h3>Recent observations</h3><p>Each item shows its source and current status. In a real instance, the community would set the review process.</p><div class="add-form" id="addForm"><div class="field"><label for="reportText">What did you notice?</label><input type="text" id="reportText" placeholder="e.g. The boardwalk is temporarily closed" maxlength="110"></div><div class="field"><label for="reportTopic">Topic</label><select id="reportTopic"><option value="access">Access & inclusion</option><option value="nature">Nature & seasons</option><option value="pressure">Visitor pressure</option><option value="livelihoods">Local livelihoods</option><option value="culture">Culture & local protocols</option><option value="custom">Community priority</option></select></div><div style="display:flex;gap:8px"><button class="btn small" id="submitReport">Add sample report</button><button class="btn ghost small" id="cancelReport">Cancel</button></div></div><div class="reports" id="reportsList"></div></div>
           <aside class="card"><h3>Locally chosen priorities</h3><p>Modules are selected by this sample community, not assigned a universal score.</p><div id="prioritySignals"></div><div style="background:#f5f7f1;border-radius:10px;padding:12px;margin-top:8px"><strong style="font-size:12px">How this avoids a single “green” label</strong><p style="font-size:12px;margin-top:5px">Show evidence, dates, disagreement and follow-up. Let visitors see the context rather than a badge.</p></div></aside>
         </div>
-        <div class="disclaimer">Demo controls only simulate local setup and moderation. No accounts, server, or real data collection are connected.</div>
+        <section class="card governance-panel"><p class="section-kicker">Evaluation / Separate outcomes</p><h3>What would count as progress?</h3><p>Locally selected indicators and planned methods are shown separately from incoming observations. Reports alone are not evidence of impact.</p><div id="evaluationList" class="guide-list"></div></section>
+        <section class="card governance-panel"><p class="section-kicker">Governance / Empowerment</p><h3>Community influence and accountability</h3><p>Review participation, resources, decision rights and unresolved concerns independently of visitor behaviour. Inspired by Scheyvens’ empowerment dimensions and PAA.</p><div id="governanceSummary" class="guide-list"></div></section>
+        <div class="disclaimer">Demo controls only simulate local setup and moderation. No accounts, server, real data collection or verified effects are connected.</div>
       </section>
       <div class="footer"><span>Common Ground · digital commons concept demo</span><span>Copy · adapt · govern locally · share by choice</span></div>
     </section>
@@ -376,6 +445,7 @@
     }
     function resetDemo() {
       localStorage.removeItem(STORAGE_KEY);
+      resetResearch();
       document.getElementById("communityName").value = "Alder Bay";
       document.getElementById("placeType").value = "coastal";
       document.querySelectorAll("[data-module]").forEach(el => { el.checked = templateConfigs.coastal.modules.includes(el.dataset.module); });
@@ -392,13 +462,13 @@
       document.querySelectorAll(".tab").forEach(t => t.setAttribute("aria-selected", String(t.id === "tab-"+id)));
       document.querySelectorAll(".view").forEach(v => v.classList.toggle("active", v.id === "view-"+id));
     };
-    document.querySelectorAll(".tab").forEach(t => t.addEventListener("click", () => activeTab(t.id.replace("tab-", ""))));
+    document.querySelectorAll(".tab").forEach(t => t.addEventListener("click", () => { const id=t.id.replace("tab-", ""); activeTab(id); if(id==="library") renderLibrary(); }));
     function selectedModules() { return [...document.querySelectorAll("[data-module]:checked")].map(el => el.dataset.module); }
     function renderModules() {
       const selected = selectedModules();
       document.getElementById("activeModuleCount").textContent = String(selected.length);
       document.getElementById("previewTags").innerHTML = selected.length ? selected.map(k=>`<span class="tag">${moduleDetails(k).label}</span>`).join("") : '<span class="tag">No modules selected</span>';
-      document.getElementById("travellerModules").innerHTML = selected.length ? selected.map(k=>`<div class="guide-item"><div class="guide-icon">${moduleInfo[k].icon}</div><div><strong>${moduleDetails(k).label}</strong><span>${moduleDetails(k).text}</span></div></div>`).join("") : '<div class="empty-note">This community has not published any information modules yet.</div>';
+      document.getElementById("travellerModules").innerHTML = selected.length ? selected.map(k=>`<div class="guide-item"><div class="guide-icon">${moduleInfo[k].icon}</div><div><strong>${moduleDetails(k).label}</strong><span>${escapeHtml(localModule(k).message || moduleDetails(k).text)}</span></div></div>`).join("") : '<div class="empty-note">This community has not published any information modules yet.</div>';
       document.getElementById("prioritySignals").innerHTML = selected.map(k=>`<div class="signal"><span class="signal-mark" style="background:${k==='access'?'#6c86bf':k==='nature'?'#79a26b':'#d99a58'}"></span><div><strong>${moduleDetails(k).label}</strong><span>Enabled locally · community can update this module</span></div></div>`).join("") || '<div class="empty-note">Choose a module in Set up locally to see priorities here.</div>';
     }
     function applyPreview(quiet = false) {
@@ -413,14 +483,15 @@
       document.getElementById("travellerName").textContent = "Welcome to " + name;
       document.getElementById("travellerAdvice").textContent = document.getElementById("localAdvice").value.trim() || "This community has not added visitor guidance yet.";
       document.querySelector(".byline").textContent = "Shared by the " + name + " community · Updated for this sample demo";
-      document.getElementById("shareState").textContent = document.getElementById("shareToggle").checked ? "Template sharing on" : "Sharing off · local copy";
+      document.getElementById("shareState").textContent = document.getElementById("shareToggle").checked ? "Export allowed · local copy" : "Sharing off · local copy";
       renderModules();
       persistDemoState();
+      renderResearchViews();
       if (!quiet) toast("Local preview updated. Nothing was published.");
     }
     document.getElementById("updatePreview").addEventListener("click", () => applyPreview());
     document.getElementById("resetDemo").addEventListener("click", resetDemo);
-    document.querySelectorAll("[data-module]").forEach(el => el.addEventListener("change", () => { renderModules(); persistDemoState(); }));
+    document.querySelectorAll("[data-module]").forEach(el => el.addEventListener("change", () => { renderModules(); persistDemoState(); renderResearchViews(); }));
     document.getElementById("localAdvice").addEventListener("input", persistDemoState);
     document.getElementById("communityName").addEventListener("input", e => {document.getElementById("previewName").textContent=e.target.value || "Your community"; document.getElementById("workspaceTitle").textContent=(e.target.value||"Your community")+" community space"; persistDemoState();});
     function toast(message) { const el=document.getElementById("toast"); el.textContent=message; el.classList.add("show"); clearTimeout(window.toastTimer); window.toastTimer=setTimeout(()=>el.classList.remove("show"),2600); }
@@ -429,7 +500,7 @@
       list.innerHTML=reports.map((r,i)=>`<article class="report"><div><div class="report-title">${escapeHtml(r.text)}</div><div class="report-meta">${escapeHtml(moduleDetails(r.topicKey)?.label || r.topic || "Community priority")} · ${escapeHtml(r.when)}</div></div><div class="report-actions"><span class="status ${r.status==='New'?'new':r.status==='Reviewing'?'review':'done'}">${r.status}</span>${r.status!=='Addressed'?`<button class="btn ghost small" data-action="${i}">${r.status==='New'?'Review':'Mark addressed'}</button>`:''}</div></article>`).join("");
       list.querySelectorAll("[data-action]").forEach(btn=>btn.addEventListener("click",()=>{const r=reports[Number(btn.dataset.action)]; r.status=r.status==='New'?'Reviewing':'Addressed'; renderReports(); persistDemoState(); toast(r.status==='Addressed'?"Marked addressed in this local demo.":"Moved to community review.");}));
       const pending=reports.filter(r=>r.status==='New'||r.status==='Reviewing').length;
-      document.getElementById("reportCount").textContent=String(12+reports.length-sampleReports.length);
+      document.getElementById("reportCount").textContent=String(reports.length);
       document.getElementById("reviewCount").textContent=String(pending);
       document.getElementById("addressedCount").textContent=String(reports.filter(r=>r.status==='Addressed').length);
     }
@@ -459,8 +530,76 @@
       applyPreview(true);
       toast(typeLabels[next] + " themes applied. You can edit them below.");
     });
-    document.getElementById("shareToggle").addEventListener("change",e=>{document.getElementById("shareState").textContent=e.target.checked?"Template sharing on":"Sharing off · local copy"; persistDemoState();});
-    restoreDemoState(); currentTemplate = document.getElementById("placeType").value; applyTemplateLabels(); applyPreview(true); renderReports();
+    document.getElementById("shareToggle").addEventListener("change",e=>{document.getElementById("shareState").textContent=e.target.checked?"Export allowed · local copy":"Sharing off · local copy"; persistDemoState();});
+
+    // V2: independently stored, per-template research adaptations.
+    const researchKey="common-ground-research-v2";
+    const coastalExamples={
+      nature:{problem:"Illustrative: visitors may enter sensitive nesting habitat.",goal:"Visitors stay on designated paths during nesting season.",barrier:"Multiple / uncertain",intervention:"Provide a clearly marked alternative route and locally verified seasonal guidance.",frame:"Choice facilitation",message:"Enjoy the designated scenic path and give nesting wildlife space. Check local signs before entering sensitive areas.",indicator:"Proportion of observed visitors remaining on designated paths.",method:"Observe path use at comparable times before and after the intervention; record counts, timing and conditions. Check ecological guidance with local experts.",foundation:"Environmental sustainability • Behaviour change",sources:[["Jacobs & Harms (2014): whale interpretation and conservation intentions","https://doi.org/10.1016/j.tourman.2013.11.009"],["Michie et al. (2011): COM-B","https://doi.org/10.1186/1748-5908-6-42"]],caution:"The whale study measured intentions, not verified later behaviour. These bird-related messages are hypothetical, not locally validated."},
+      access:{problem:"Illustrative: incomplete route and facility information can make planning difficult.",goal:"Visitors can choose routes and facilities that match their individual access needs.",barrier:"Opportunity",intervention:"Co-design factual access information with people with diverse access needs; verify route and facility details locally.",frame:"Locally written",message:"Before choosing a route, check surface, gradients, steps, rest points and available facilities. Contact local information providers for current details.",indicator:"Share of priority routes with locally checked access information; reported information gaps.",method:"Conduct a participatory access audit and gather voluntary feedback from visitors with diverse needs. Do not equate published information with actual accessibility.",foundation:"Social sustainability • Inclusion",sources:[["GSTC destination criteria","https://www.gstc.org/gstc-criteria/gstc-destination-criteria/"],["ETIS indicator toolkit","https://op.europa.eu/en/publication-detail/-/publication/6f6546d4-a9a9-458d-8878-b7232e3a6b78"]],caution:"The accessibility design is a proposed example. Specialist accessibility literature and local testing are still needed."},
+      livelihoods:{problem:"Illustrative: visitor spending may not benefit locally owned businesses equitably.",goal:"Make locally owned and community-run services easier to find without excluding minority voices.",barrier:"Opportunity",intervention:"Co-design an opt-in directory with transparent inclusion and verification rules.",frame:"Choice facilitation",message:"Explore locally owned shops, guides and community-run services. Ask providers about their local connections and choose what works for your visit.",indicator:"Participation of eligible local providers and reported local economic benefits.",method:"Review directory coverage and representation; collect voluntary aggregate feedback from participating providers. Listing counts do not measure income or leakage.",foundation:"Economic sustainability • Empowerment",sources:[["Scheyvens (1999): tourism and empowerment","https://doi.org/10.1016/S0261-5177(98)00069-7"],["Tosun (2000): participation constraints","https://doi.org/10.1016/S0261-5177(00)00009-1"]],caution:"Economic benefits and actual community influence need separate evidence."}
+    };
+    const frames={Knowledge:"Some coastal wildlife nests in exposed areas. Please follow locally marked paths and seasonal signs.",Responsibility:"You can help protect nesting wildlife by staying on marked paths and following local signs.",Emotion:"Give our smallest residents space to grow safely: please keep to locally marked paths.","Choice facilitation":"Enjoy the designated scenic path and give nesting wildlife space. Check local signs before entering sensitive areas."};
+    const moduleFields={problem:"modProblem",goal:"modGoal",barrier:"modBarrier",intervention:"modIntervention",frame:"modFrame",message:"modMessage",indicator:"modIndicator",method:"modMethod"};
+    const govFields={discourses:"govDiscourses",actors:"govActors",resources:"govResources",rules:"govRules",dissent:"govDissent"};
+    let research={adaptations:{},governance:{}};
+    try {const saved=JSON.parse(localStorage.getItem(researchKey)||"null");if(saved&&typeof saved==="object"){research.adaptations=saved.adaptations||{};research.governance=saved.governance||{};}}catch{}
+    function saveResearch(){try{localStorage.setItem(researchKey,JSON.stringify(research));return true;}catch{return false;}}
+    function localModule(k){
+      const base=currentTemplate==="coastal"&&coastalExamples[k]?coastalExamples[k]:{problem:"",goal:"",barrier:"",intervention:"",frame:"Locally written",message:moduleDetails(k).text,indicator:"",method:"",foundation:"Proposed local template",sources:[["GSTC destination criteria","https://www.gstc.org/gstc-criteria/gstc-destination-criteria/"]],caution:"Define the local issue and review relevant research before use."};
+      const saved=research.adaptations[currentTemplate]?.[k]||{};
+      const safe={};Object.keys(moduleFields).forEach(f=>{if(typeof saved[f]==="string")safe[f]=saved[f]});
+      return {...base,...safe};
+    }
+    const el=id=>document.getElementById(id);
+    function renderLibrary(){
+      const keys=Object.keys(moduleInfo);const current=el("editModule").value||"nature";
+      el("editModule").innerHTML=keys.map(k=>'<option value="'+k+'">'+escapeHtml(moduleDetails(k).label)+'</option>').join("");
+      el("editModule").value=keys.includes(current)?current:"nature";
+      const featured=["nature","access","livelihoods"];
+      el("libraryCards").innerHTML=featured.map(k=>{const m=localModule(k);return '<article class="card"><p class="section-kicker">'+escapeHtml(m.foundation)+'</p><h3>'+escapeHtml(moduleDetails(k).label)+'</h3><p>'+escapeHtml(m.goal||"Define a local outcome.")+'</p><span class="metric-note">'+(selectedModules().includes(k)?"Enabled in local instance":"Not enabled")+'</span><button class="btn secondary small" data-edit-module="'+k+'">Adapt module</button></article>'}).join("");
+      el("libraryCards").querySelectorAll("[data-edit-module]").forEach(b=>b.onclick=()=>{el("editModule").value=b.dataset.editModule;loadEditor();el("editModule").focus();});
+      loadEditor();
+    }
+    function loadEditor(){
+      const k=el("editModule").value||"nature",m=localModule(k);
+      Object.entries(moduleFields).forEach(([f,id])=>{el(id).value=m[f]||""});
+      el("moduleResearchTitle").textContent=m.foundation;
+      el("moduleResearch").innerHTML='<p>'+escapeHtml(m.caution)+'</p><ul>'+m.sources.map(([label,url])=>'<li><a href="'+escapeHtml(url)+'" target="_blank" rel="noopener noreferrer">'+escapeHtml(label)+'</a></li>').join("")+'</ul><p class="metric-note">Sources from preliminary scoping; bibliographic details and claims are not independently validated here.</p>';
+      el("enableModule").textContent=selectedModules().includes(k)?"Disable module":"Enable module";
+      el("moduleSaved").textContent="";
+    }
+    function renderResearchViews(){
+      el("evaluationList").innerHTML=selectedModules().map(k=>{const m=localModule(k);return '<div class="guide-item"><div><strong>'+escapeHtml(moduleDetails(k).label)+'</strong><span>Indicator: '+escapeHtml(m.indicator||"Not defined")+'</span><span>Method: '+escapeHtml(m.method||"Not defined")+'</span><span>Outcome: not measured in this prototype.</span></div></div>'}).join("")||'<p class="empty-note">No modules selected.</p>';
+      const titles={discourses:"Discourses",actors:"Actors",resources:"Resources",rules:"Rules",dissent:"Unresolved disagreements"};
+      el("governanceSummary").innerHTML=Object.entries(titles).map(([k,label])=>'<div class="guide-item"><div><strong>'+label+'</strong><span>'+escapeHtml(research.governance[k]||"Not documented yet")+'</span></div></div>').join("");
+      if(el("view-library").classList.contains("active"))renderLibrary();
+    }
+    function resetResearch(){research={adaptations:{},governance:{}};try{localStorage.removeItem(researchKey)}catch{};Object.values(govFields).forEach(id=>el(id).value="");}
+    Object.entries(govFields).forEach(([f,id])=>{el(id).value=typeof research.governance[f]==="string"?research.governance[f]:"";el(id).addEventListener("input",()=>{research.governance[f]=el(id).value;saveResearch();renderResearchViews()})});
+    document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>{activeTab(b.dataset.go);if(b.dataset.go==="library")renderLibrary();}));
+    el("editModule").addEventListener("change",loadEditor);
+    el("modFrame").addEventListener("change",()=>{if(currentTemplate==="coastal"&&el("editModule").value==="nature"&&frames[el("modFrame").value])el("modMessage").value=frames[el("modFrame").value]});
+    el("saveModule").addEventListener("click",()=>{
+      const k=el("editModule").value;const draft={};Object.entries(moduleFields).forEach(([f,id])=>draft[f]=el(id).value.trim().slice(0,3000));
+      if(!research.adaptations[currentTemplate])research.adaptations[currentTemplate]={};
+      research.adaptations[currentTemplate][k]=draft;
+      const saved=saveResearch();renderModules();renderResearchViews();
+      el("moduleSaved").textContent=saved?"Adaptation saved locally. Enabled guidance is reflected in the traveller page.":"Adaptation updated for this session; browser storage unavailable.";
+      toast("Local module updated. Nothing published.");
+    });
+    el("enableModule").addEventListener("click",()=>{
+      const k=el("editModule").value;const cb=document.querySelector('[data-module="'+k+'"]');cb.checked=!cb.checked;renderModules();persistDemoState();renderResearchViews();toast(cb.checked?"Module enabled locally.":"Module disabled locally.");
+    });
+    el("exportModule").addEventListener("click",()=>{
+      if(!el("shareToggle").checked){el("exportStatus").textContent="Enable optional sharing in Set up locally first.";return;}
+      const k=el("editModule").value,m=localModule(k),draft={};Object.keys(moduleFields).forEach(f=>draft[f]=m[f]);
+      if(!window.confirm("Export this saved module template? Review it first and remove personal data, sensitive locations and confidential knowledge."))return;
+      const data={schema:"common-ground-module-v1",status:"illustrative / not validated",module:k,label:moduleDetails(k).label,adaptation:draft,reading:m.sources};
+      const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:"application/json"}));const a=document.createElement("a");a.href=url;a.download="common-ground-"+k+".json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);el("exportStatus").textContent="Template exported locally. No upload or publication occurred.";
+    });
+    restoreDemoState(); currentTemplate = document.getElementById("placeType").value; applyTemplateLabels(); applyPreview(true); renderReports(); renderLibrary();
+
   </script>
 </body>
 </html>
