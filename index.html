@@ -458,6 +458,19 @@ summary+*{margin-top:14px!important}
 @media print{.planBody{display:grid}.planChoice+label{display:none}.planBody,.lesson,.localExtras{break-inside:avoid}.tipReason p{display:block}}
 
 
+.intStart{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:0 0 24px}
+.intChoices{border:1px solid var(--line);border-radius:12px;padding:8px 14px 12px;margin:16px 0}
+.intChoices legend,.intNotes dt{font-weight:650}
+.intChoices .tick{padding:3px 0;margin:3px 0}
+.intGoal{color:var(--deep);font:400 22px/1.35 var(--serif);overflow-wrap:anywhere}
+.intPanel{border:1px solid var(--line);background:var(--white);border-radius:16px;margin:0 0 24px;padding:18px 22px}
+.intPanel h2{margin:0 0 8px}
+.intRow{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:12px 0;border-top:1px solid var(--line)}
+.intRow h3{margin:4px 0;font-size:17px;overflow-wrap:anywhere}
+.intRow small,.intNotes dt{color:var(--muted)}
+.intNotes dd{margin:2px 0 13px;overflow-wrap:anywhere}
+@media(max-width:540px){.intStart{gap:6px}.intRow{align-items:flex-start;flex-direction:column;gap:8px}}
+
 </style>
 </head>
 <body>
@@ -477,12 +490,13 @@ summary+*{margin-top:14px!important}
  <section id="builder" aria-labelledby="builderTitle">
   <div class="pageHead">
    <div><h1 id="builderTitle">Build your visitor site</h1>
-   <p>Choose your modules and edit the advice to fit your community.</p></div>
-   <div class="demoButtons"><button class="quiet" id="help"><svg class="i" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0Z M9 9a3 3 0 1 1 4.7 2.45Q12 12.5 12 14 M12 17h.01"/></svg>How it works</button><button class="primary" id="demos"><svg class="i" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 1 0 20 10 10 0 0 1 0-20Z M16.5 7.5l-3 6-6 3 3-6z"/></svg>Explore demos</button></div>
+   <p>Start with a local priority or choose the modules for your visitor guide.</p></div>
+   <div class="demoButtons"><button class="quiet" id="help"><svg class="i" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0Z M9 9a3 3 0 1 1 4.7 2.45Q12 12.5 12 14 M12 17h.01"/></svg>How it works</button><button class="secondary" id="demos"><svg class="i" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 1 0 20 10 10 0 0 1 0-20Z M16.5 7.5l-3 6-6 3 3-6z"/></svg>Explore demos</button></div>
   </div>
+  <div class="intStart"><button class="primary" id="startIntake" aria-haspopup="dialog"><svg class="i" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M5 12h14 M12 5v14"/></svg>Set up your community</button><button class="quiet" id="manualModules">Choose modules myself <svg class="i" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button></div>
   <div class="columns">
    <section aria-labelledby="listTitle" class="moduleColumn">
-    <div class="sectionBar"><h2 id="listTitle">Modules</h2><span id="enabledCount" aria-live="polite"></span><button class="quiet" id="library" aria-haspopup="dialog"><svg class="i" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 6C8.5 4 5 4 2 5v14c3-1 6.5-1 10 1 3.5-2 7-2 10-1V5c-3-1-6.5-1-10 1v14"/></svg>Module library</button></div>
+    <div class="sectionBar"><h2 id="listTitle" tabindex="-1">Modules</h2><span id="enabledCount" aria-live="polite"></span><button class="quiet" id="library" aria-haspopup="dialog"><svg class="i" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 6C8.5 4 5 4 2 5v14c3-1 6.5-1 10 1 3.5-2 7-2 10-1V5c-3-1-6.5-1-10 1v14"/></svg>Module library</button></div>
     <div class="paper moduleList" id="moduleList"><article class="mod">
  <span class="tile t-nature"><svg class="i" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M9 2 4 10h2.5L2 17h14l-4.5-7H14Z M9 17v5 M16 6l4 6h-2l4 6h-4 M18 18v3"/></svg></span>
  <div class="modCopy"><h3 id="title-nature">Nature &amp; seasons</h3><p id="hint-nature">Wildlife and quiet spaces</p></div>
@@ -549,6 +563,7 @@ summary+*{margin-top:14px!important}
    <div><h1 id="dashTitle">Community dashboard</h1><p id="dashIntro"></p></div>
    <button id="openReport" class="primary"><svg class="i" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M5 12h14 M12 5v14"/></svg>Log an observation</button>
   </div>
+  <section id="intProposals" class="intPanel" aria-label="Community priorities" hidden></section>
   <div id="noticeBox" class="paper" hidden>
    <h2>Log an observation</h2><p class="muted">For this demo, use sample information only. Leave out personal details and sensitive locations.</p>
    <div class="add-form" id="addForm"><div class="field"><label for="reportText">What did you notice?</label><input type="text" id="reportText" placeholder="e.g. The boardwalk is temporarily closed" maxlength="110"></div><div class="field"><label for="reportTopic">Topic</label><select id="reportTopic"><option value="access">Access & inclusion</option><option value="nature">Nature & seasons</option><option value="pressure">Visitor pressure</option><option value="livelihoods">Local livelihoods</option><option value="culture">Culture & local protocols</option><option value="custom">Community priority</option></select></div><div style="display:flex;gap:8px"><button class="btn small" id="submitReport">Add sample report</button><button class="btn ghost small" id="cancelReport">Cancel</button></div></div>
@@ -656,7 +671,7 @@ function sceneDraft(){
  if(s.selected){
   Object.assign(d,{name:s.name,region:s.region,intro:s.intro,chosen:[...s.selected],local:s.owner+' convenes a review with residents and local guides. Anyone can ask the group to revisit a decision.',reports:s.observations.map(([topicKey,text,by],i)=>({topicKey,text,when:by+' · sample',status:['Reviewing','New','Addressed'][i]}))});
  }
- return {...d,history:{},decision:'pending',decisionNote:'',owner:s.owner,context:true,sourceId:''};
+ return {...d,proposals:[],history:{},decision:'pending',decisionNote:'',owner:s.owner,context:true,sourceId:''};
 }
 function switchScene(id){
  if(!Object.hasOwn(scenes,id))return;
@@ -670,6 +685,105 @@ function switchScene(id){
  draw();activeTab('builder');toast(state.name+' demo opened.');
 }
 
+
+const concernTopics = [
+ ['pressure','Crowding and traffic','visitor pressure at busy places'],
+ ['nature','Wildlife and habitats','guidance around nature and seasonal conditions'],
+ ['access','Access and inclusion','barriers to accessing places and facilities'],
+ ['culture','Culture and local customs','local expectations and visitor conduct'],
+ ['livelihoods','Local businesses and livelihoods','how visits affect local livelihoods']
+];
+const obstacles = [
+ ['capability','Finding or understanding what to do'],
+ ['opportunity','Access, time or facilities'],
+ ['motivation','Habits, preferences or reasons to act'],
+ ['unknown','We don’t know yet']
+];
+const intakeKeys = ['goal','where','affected','deciders','message','checks'];
+function restoreProposals(records){
+ if(!Array.isArray(records))return [];
+ return records.filter(p=>p && modules.some(m=>m.id===p.module) && typeof p.goal==='string' && p.goal.trim()).map(p=>{
+  const clean={module:p.module,status:p.status==='approved'?'approved':'pending'};
+  for(const key of intakeKeys)clean[key]=typeof p[key]==='string'?p[key]:'';
+  clean.topics=concernTopics.filter(([k])=>p.topics?.includes?.(k)).map(([k])=>k);
+  clean.barriers=obstacles.filter(([k])=>p.barriers?.includes?.(k)).map(([k])=>k);
+  return clean;
+ });
+}
+function checksMarkup(options,prefix,values){
+ return options.map(([key,title])=>'<label class="tick"><input type="checkbox" id="'+prefix+key+'"'+(values.includes(key)?' checked':'')+'> '+esc(title)+'</label>').join('');
+}
+function checkedKeys(options,prefix){
+ return options.filter(([key])=>el(prefix+key).checked).map(([key])=>key);
+}
+function intakeStart(p={topics:[],barriers:[]},index=-1){
+ const body='<p class="hint">Step 1 of 2 · Sample information only. Use roles or groups instead of names.</p>'+
+ textField('intGoal','What would you like to improve or protect?',p.goal,180,true,2)+
+ '<fieldset class="intChoices"><legend>Which topics fit? Select any.</legend>'+checksMarkup(concernTopics,'topic-',p.topics)+'</fieldset>'+
+ textField('intWhere','Where and when does this matter?',p.where,220)+
+ textField('intAffected','Who is affected?',p.affected,220)+
+ textField('intDeciders','Who can act or should help decide?',p.deciders,220)+
+ '<p class="hint">Leave details open if you don’t know them yet.</p>';
+ formDialog('What matters in your community?',body,'Show suggested modules',()=>{
+  intakeShape({...p,goal:el('intGoal').value.trim(),where:el('intWhere').value.trim(),affected:el('intAffected').value.trim(),deciders:el('intDeciders').value.trim(),topics:checkedKeys(concernTopics,'topic-')},index);
+ });
+}
+function intakeShape(p,index){
+ const suggestions=p.topics.length?p.topics:['custom'];
+ const recommended=suggestions.map(k=>[k,k==='custom'?'Create your own module':lookup(k).name]);
+ const options=modules.map(m=>[m.id,m.id==='custom'?'Create your own module':m.name]);
+ const opt=([k,title])=>'<option value="'+k+'">'+esc(title)+'</option>';
+ const others=options.filter(([k])=>!suggestions.includes(k));
+ const body='<p class="hint">Step 2 of 2 · Proposed priority</p><p class="intGoal">'+esc(p.goal)+'</p>'+
+ '<div class="field"><label for="intModule">Choose a module for this proposal</label><select id="intModule"><optgroup label="Suggested">'+recommended.map(opt).join('')+'</optgroup>'+(others.length?'<optgroup label="Other modules">'+others.map(opt).join('')+'</optgroup>':'')+'</select><small id="intWhy"></small></div>'+
+ textField('intMessage','What would you ask visitors to do?',p.message,520,false,3)+
+ '<p class="hint">Write the advice visitors would see. You can leave this open for review if a visitor action is unclear.</p>'+
+ '<fieldset class="intChoices"><legend>What might get in the way?</legend>'+checksMarkup(obstacles,'barrier-',p.barriers)+'</fieldset>'+
+ textField('intChecks','What should the community check before using this advice?',p.checks,500,false,2);
+ formDialog('Shape your module',body,'Save for community review',()=>{
+  const result={...readFields(),status:'pending'};
+  if(index<0)state.proposals.push(result);else state.proposals[index]=result;
+  dismiss();apply('Proposal saved for community review.');activeTab('community');
+ },'<button class="quiet" type="button" id="intBack">Back</button>');
+ const select=el('intModule');
+ select.value=p.module||suggestions[0];
+ function readFields(){return {...p,module:select.value,message:el('intMessage').value.trim(),checks:el('intChecks').value.trim(),barriers:checkedKeys(obstacles,'barrier-')}}
+ function explain(){
+  const topic=concernTopics.find(([k])=>k===select.value);
+  el('intWhy').textContent=select.value==='custom'?'Use the Community priority slot for locally written advice.':p.topics.includes(select.value)?'Suggested because you selected “'+topic[1]+'”. This module covers '+topic[2]+'.':'You can adapt this module to the priority you described.';
+ }
+ select.onchange=explain;explain();
+ el('intBack').onclick=()=>intakeStart(readFields(),index);
+}
+function showProposals(){
+ const panel=el('intProposals');
+ panel.hidden=!state.proposals.length;
+ panel.innerHTML=panel.hidden?'':'<h2>Community priorities</h2>'+state.proposals.map((p,i)=>
+  '<article class="intRow"><div><small>'+esc(lookup(p.module).name)+' · '+(p.status==='approved'?'Approved':'Proposed')+'</small><h3>'+esc(p.goal)+'</h3></div><button class="secondary" id="intReview-'+i+'">'+(p.status==='approved'?'View decision':'Review proposal')+'</button></article>'
+ ).join('');
+ state.proposals.forEach((p,i)=>el('intReview-'+i).onclick=()=>reviewIntake(i));
+}
+function reviewIntake(index){
+ const p=state.proposals[index],pending=p.status==='pending',k=p.module;
+ const info=(title,value)=>'<dt>'+esc(title)+'</dt><dd>'+esc(value||'Open for review')+'</dd>';
+ const notes=info('Where and when',p.where)+info('Who is affected',p.affected)+info('Who can act or help decide',p.deciders)+
+ info('Possible barriers',obstacles.filter(([key])=>p.barriers.includes(key)).map(([,s])=>s).join(', '))+info('Checks to make',p.checks);
+ const body='<p class="hint">'+esc(lookup(k).name)+' · '+(pending?'Awaiting review':'Approved in this demo')+'</p><h3>Local goal</h3><p class="intGoal">'+esc(p.goal)+'</p><dl class="intNotes">'+notes+'</dl>'+
+ '<div class="soft"><h3>Visitor advice</h3><p>'+esc(p.message||'No visitor action proposed yet.')+'</p></div>';
+ const note=active(k)?'Approval replaces the current visitor advice for this module.':'Approval adds this module to the visitor guide.';
+ modal('Community review',body+(pending?'<p class="hint">'+(p.message?note+' Only the visitor advice is published in this demo.':'Add visitor wording before approving. You can leave this proposal open.')+'</p><div class="formEnd"><button class="secondary" id="intRevise">Edit proposal</button><button class="primary" id="intApprove"'+(p.message?'':' disabled')+'>Approve visitor advice</button></div>':''));
+ if(!pending)return;
+ el('intRevise').onclick=()=>intakeStart({...p},index);
+ el('intApprove').onclick=()=>{
+  if(!p.message||p.status!=='pending')return;
+  const draft={...state.edits[k],text:p.message,reason:''};
+  if(k==='custom'&&!current(k).title)draft.title='Community guidance';
+  state.edits[k]=draft;
+  if(place().k===k&&state.decision==='trial')state.decision='hold';
+  if(!active(k))state.chosen.push(k);
+  p.status='approved';dismiss();apply('Advice approved for the demo visitor guide.');
+ };
+}
 
 const originalDraft=()=>({
  name:'The Veluwe',region:'Gelderland, Netherlands',
@@ -691,6 +805,7 @@ function loadLocal(){
   const v=JSON.parse(localStorage.getItem(key));
   if(!v||!Array.isArray(v.chosen)||!Array.isArray(v.reports)||!v.edits||!v.checks)return base;
   for(const name of ['name','region','intro','local'])if(typeof v[name]==='string')base[name]=v[name];
+  base.proposals=restoreProposals(v.proposals);
   base.context=v.context!==false;
   base.decision=['hold','trial'].includes(v.decision)?v.decision:'pending';
   if(typeof v.decisionNote==='string')base.decisionNote=v.decisionNote;
@@ -926,7 +1041,7 @@ function settings(){
  };
 }
 function help(){
- modal('How it works','<h3>1. Choose your modules</h3><p>Choose Module library to compare approaches, adapt a template or share a lesson by file. Open Explore demos to try a different place. Each example saves separately. Use the switches to pick what matters here. Research opens the evidence and its limits. Edit changes the wording and what you track.</p><h3>2. Check the visitor site</h3><p>Open the site to see the advice visitors would read. Download a standalone copy from the builder. Your private notes stay out of it.</p><h3>3. Review the dashboard</h3><p>Choose Review decision to try a resident proposal in the visitor site or put it on hold. Log observations, follow up and record a check for each topic. Turning a module off hides its data until you enable it again.</p><div class="soft"><p>This is a single-browser demo with fictional examples. Everyone using this copy can see all three views. Edits stay in your browser. Cover photos load from Wikimedia Commons.</p></div><div class="formEnd"><div><button class="primary" id="done">Got it</button></div></div>');
+ modal('How it works','<h3>1. Choose your modules</h3><p>Use Set up your community to propose a local priority for review. Or choose modules yourself. Choose Module library to compare approaches, adapt a template or share a lesson by file. Open Explore demos to try a different place. Each example saves separately. Use the switches to pick what matters here. Research opens the evidence and its limits. Edit changes the wording and what you track.</p><h3>2. Check the visitor site</h3><p>Open the site to see the advice visitors would read. Download a standalone copy from the builder. Your private notes stay out of it.</p><h3>3. Review the dashboard</h3><p>Choose Review decision to try a resident proposal in the visitor site or put it on hold. Log observations, follow up and record a check for each topic. Turning a module off hides its data until you enable it again.</p><div class="soft"><p>This is a single-browser demo with fictional examples. Everyone using this copy can see all three views. Edits stay in your browser. Cover photos load from Wikimedia Commons.</p></div><div class="formEnd"><div><button class="primary" id="done">Got it</button></div></div>');
  el('done').onclick=dismiss;
 }
 function lastCheck(k){
@@ -945,6 +1060,7 @@ function recordCheck(k){
  });
 }
 function renderReports(){
+ showProposals();
  decisionPanel();
  const show=enabled();
  const activeReports=reports.filter(r=>active(r.topicKey));
@@ -1191,6 +1307,8 @@ function followUp(r){
 
 
 function boot(){
+ el('startIntake').onclick=()=>intakeStart();
+ el('manualModules').onclick=()=>el('listTitle').focus();
  el('demos').onclick=demoChooser;el('library').onclick=library;
  for(const id of ['builder','visitor','community'])el('nav-'+id).onclick=()=>activeTab(id);
  el('openGuide').onclick=()=>activeTab('visitor');
