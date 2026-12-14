@@ -480,6 +480,8 @@ summary+*{margin-top:14px!important}
 .intChoices .intTheme{margin:0;padding:6px 0;border:0;border-bottom:1px solid var(--line)}
 .intTheme:last-child{border-bottom:0}
 
+.fieldAccess{padding:0 clamp(16px,4vw,36px);margin:10px 0}.fieldAccess a{color:var(--green);font-weight:600}.fieldAccess .i{width:15px;height:15px}
+
 </style>
 </head>
 <body>
@@ -502,7 +504,7 @@ summary+*{margin-top:14px!important}
    <p>Start with a local priority or choose the modules for your visitor guide.</p></div>
    <div class="demoButtons"><button class="quiet" id="help"><svg class="i" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0Z M9 9a3 3 0 1 1 4.7 2.45Q12 12.5 12 14 M12 17h.01"/></svg>How it works</button><button class="secondary" id="demos"><svg class="i" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 1 0 20 10 10 0 0 1 0-20Z M16.5 7.5l-3 6-6 3 3-6z"/></svg>Explore demos</button></div>
   </div>
-  <div class="intStart"><button class="primary" id="startIntake" aria-haspopup="dialog"><svg class="i" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M5 12h14 M12 5v14"/></svg>Set up your community</button><button class="quiet" id="manualModules">Choose modules myself <svg class="i" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button></div>
+  <div class="intStart"><button class="primary" id="startIntake" aria-haspopup="dialog"><svg class="i" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M5 12h14 M12 5v14"/></svg>Set up your community</button><button class="quiet" id="manualModules">Choose modules myself <svg class="i" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button><button class="quiet" id="surveyCase" aria-haspopup="dialog"><svg class="i" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 6C8.5 4 5 4 2 5v14c3-1 6.5-1 10 1 3.5-2 7-2 10-1V5c-3-1-6.5-1-10 1v14"/></svg>Veluwe case</button></div>
   <div class="columns">
    <section aria-labelledby="listTitle" class="moduleColumn">
     <div class="sectionBar"><h2 id="listTitle" tabindex="-1">Modules by theme</h2><span id="enabledCount" aria-live="polite"></span><button class="quiet" id="library" aria-haspopup="dialog"><svg class="i" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 6C8.5 4 5 4 2 5v14c3-1 6.5-1 10 1 3.5-2 7-2 10-1V5c-3-1-6.5-1-10 1v14"/></svg>Module library</button></div>
@@ -689,7 +691,7 @@ const scenes={
   proposal:'Meeting your group this weekend? Gather at the broad meeting area before the gate. Keep both entrances clear for people walking through.',
   next:'Compare both entrances on four similar Saturdays. Ask neighbours whether crowding moved.',
   story:'In autumn, locals often pause at the edge of the heath. A hoofprint in the sand can tell the story of a deer that passed before anyone arrived.',
-  season:'Autumn on the heath',spots:['Woodland hide','Village entrance','Heath path'],
+  season:'Autumn on the heath',spots:['Woodland hide','Village entrance','Village shops'],
   samples:{nature:[6,7,9,8],pressure:[9,7,5,4],culture:[4,6,6,7]},
   choices:{fact:'Groups waiting in the gateway narrow the passage. Please meet away from the entrance.',care:'Leave a little room for the family arriving behind you. Meet your group away from the gate.',action:'Before setting out, agree on a meeting place away from the entrance. Leave space to pass.'}
  },
@@ -794,6 +796,44 @@ function checksMarkup(options,prefix,values){
 function checkedKeys(options,prefix){
  return options.filter(([key])=>el(prefix+key).checked).map(([key])=>key);
 }
+const veluweAccessUrl='https://www.natuurmonumenten.nl/wat-betekent-dit-voor-mijn-bezoek-aan-de-veluwezoom';
+const fieldworkPriorities={
+ pressure:{
+  name:'Weekend arrivals',where:'A village entrance and the next residential street on busy weekends',
+  goal:'Keep access to homes clear while keeping village businesses reachable.',
+  affected:'Neighbours, visitors with different mobility needs and village businesses',
+  deciders:'Resident representatives, the municipality and the land manager',
+  message:'Before setting out, check the access information for the area you plan to visit. Use designated parking and leave verges, gates and driveways clear.',
+  checks:'Check parking and step-free options with the operator. Compare obstruction at the entrance and the next street during similar weekends.'
+ },
+ habitat:{
+  name:'Marked routes and habitat',where:'Where a marked path borders heathland or farmland',
+  goal:'Help visitors stay on permitted routes near habitats and working land.',
+  affected:'Walkers, farmers, nearby residents and nature volunteers',
+  deciders:'Landowners, the land manager and people who use the route',
+  message:'Follow marked paths and signs at gates. If your navigation app suggests a closed path or a route across private land, return to the marked route.',
+  checks:'Check the access boundary with the manager and landowner. Agree who can request a correction to an inaccurate route without publicising sensitive sites.'
+ },
+ livelihoods:{
+  name:'Village livelihoods',where:'Village centres during quieter and busier periods',
+  goal:'Help visits support the local services that residents use throughout the year.',
+  affected:'Residents, young workers and independent village businesses',
+  deciders:'Workers, independent providers and resident representatives',
+  message:'Planning a lunch stop or a bike repair? Check a village provider’s own opening times before travelling and ask whether you can book directly.',
+  checks:'Ask providers whether they want to be listed and who might be left out. Review local benefits with workers as well as business owners.'
+ }
+};
+function veluweCaseNotes(){
+ const actions=Object.entries(fieldworkPriorities).map(([id,p])=>'<button class="secondary" id="caseStart-'+id+'">'+esc(p.name)+'</button>').join('');
+ modal('The Veluwe case','<p>Fifteen people from 15 Veluwe localities answered the team survey. Their accounts helped us choose three possible priorities for this demo.</p>'+
+ '<h3>Where views differed</h3><p>Nine described the area as too busy and six called it balanced. All three “much too busy” answers came from the nature and rural group. Four of five tourism and hospitality respondents chose “balanced”.</p>'+
+ '<h3>What follow-up should do</h3><p>Seven rarely or never felt heard, seven chose neutral or sometimes, and one had no opinion. Asked whether a shared platform would help, eight said definitely, five said maybe and two said no. Some favoured enforcement or existing reporting channels.</p>'+
+ '<div class="soft"><h3>Try a local priority</h3><p>Open a suggested starting point, edit it and send it for review in this browser. The team drafted these examples. No community decision or trial outcome is implied.</p><div class="intStart">'+actions+'</div></div>');
+ for(const [id,p] of Object.entries(fieldworkPriorities)){
+  el('caseStart-'+id).onclick=()=>intakeStart({...p,topics:[id],module:id,barriers:['unknown']});
+ }
+}
+
 function intakeStart(p={topics:[],barriers:[]},index=-1){
  const body='<p class="hint">Step 1 of 2 · Sample information only. Use roles or groups instead of names.</p>'+
  textField('intGoal','What would you like to improve or protect?',p.goal,180,true,2)+
@@ -868,13 +908,13 @@ function reviewIntake(index){
 
 const originalDraft=()=>({
  name:'The Veluwe',region:'Gelderland, Netherlands',
- intro:'A few tips from local people for a day in the woods and on the heath.',
+ intro:'Plan your arrival, explore the heath and visit village businesses with these example local tips.',
  art:true,sharing:false,local:'Resident editors agree on visitor advice with input from walkers, families and local guides. The site manager checks official rules. Anyone can ask the editors to reconsider a suggestion.',
- chosen:['nature','pressure','culture'],edits:{},checks:{},
+ chosen:['nature','pressure','livelihoods'],edits:{},checks:{},
  reports:[
   {text:'We could hear people talking across the hide on Sunday afternoon.',topicKey:'nature',when:'Resident · sample',status:'Reviewing'},
   {text:'A group waiting at the gate left little room to pass.',topicKey:'pressure',when:'Walker · sample',status:'New'},
-  {text:'Could the guide explain how to share a sighting without a location?',topicKey:'culture',when:'Visitor · sample',status:'New'},
+  {text:'Could visitors check our workshop opening times before coming?',topicKey:'livelihoods',when:'Village maker · sample',status:'New'},
   {text:'The entrance stayed clear when our group met away from the gate.',topicKey:'pressure',when:'Walking group · sample',status:'Addressed'},
   {text:'The listening prompt helped our children enjoy the hide.',topicKey:'nature',when:'Family · sample',status:'Addressed'}
  ]
@@ -957,7 +997,7 @@ function photoCredit(id){
 // Public copy. None of the private notes or library contributions are read here.
 const visitorFields={
  veluwe:{
-  prompt:'How are you exploring?',seed:'At the village entrance',update:'Saturday mornings can get busy. Pick a meeting point away from the gate before setting out.',
+  prompt:'How are you exploring?',seed:'Before a weekend visit',update:'Check designated parking and access before leaving. Keep residential verges and driveways clear. Follow local signs if a navigation app points across private land.',
   plans:[
    ['On foot','A slow morning on the heath','Start at the woodland edge and listen before you reach the hide. Look for hoofprints in the sand on your way back.','If the hide is busy, take a listening break further along a marked path.'],
    ['By bike','Ride from the village','Agree on a meeting place before you arrive. Check the signs for cycling routes and leave the entrance clear when you stop.','If the racks are full, ask at the entrance about other cycle parking.'],
@@ -1012,9 +1052,10 @@ function publicGuide(compact=false,standalone=false){
  if(compact)return cover+'<div class="guideContent">'+intro+'<div class="snippets">'+(items||'<p class="empty">'+empty+'</p>')+'</div>'+(state.art?photoCredit(scene):'')+'</div>';
  const c=visitorFields[scene];
  const note=full&&active('pressure')?'<div class="visitorNote">'+icon('info')+'<div><strong>'+esc(c.seed)+'</strong><p>'+esc(c.update)+'</p></div></div>':'';
+ const accessLink=scene==='veluwe'&&full&&active('pressure')?'<p class="fieldAccess"><a href="'+veluweAccessUrl+'" target="_blank" rel="noopener noreferrer">Veluwezoom / Posbank access and parking · Natuurmonumenten '+icon('external')+'</a></p>':'';
  const extra=full?localExtras():'';
  const links=items?'<div class="guideLinks"><a href="#visitorTips">Local tips</a>'+(full?'<a href="#visitIdeas">Plan a visit</a>':'')+(extra?'<a href="#localMap">Map &amp; story</a>':'')+'</div>':'';
- return '<div class="guideMast"><span class="guideTag">'+icon('compass')+'Community guide · Demo</span>'+links+'</div>'+cover+note+
+ return '<div class="guideMast"><span class="guideTag">'+icon('compass')+'Community guide · Demo</span>'+links+'</div>'+cover+note+accessLink+
   '<section id="visitorTips" class="guideContent">'+(items?'<div class="snippets">'+items+'</div>':'<p class="empty">'+empty+'</p>')+'</section>'+
   (full?visitIdeas():'')+extra+(state.art?photoCredit(scene):'');
 }
@@ -1023,6 +1064,7 @@ function publicGuide(compact=false,standalone=false){
 function draw(){
  el('placeLabel').textContent=state.name;
  el('placeButton').setAttribute('aria-label','Site details for '+state.name);
+ el('surveyCase').hidden=scene!=='veluwe';
  el('enabledCount').textContent=enabled().length+' of '+modules.length+' selected';
  for(const m of modules){
   const k=m.id;
@@ -1183,7 +1225,7 @@ function renderReports(){
 }
 function localExtras(){
  if(!state.context)return '';
- const s=place(), points=s.selected||['nature','pressure','culture'];
+ const s=place(), points=s.selected||['nature','pressure','livelihoods'];
  const coords=[[17,67],[50,32],[84,59]];
  const shown=points.map((k,i)=>({k,i})).filter(p=>active(p.k));
  if(!shown.length)return '';
@@ -1333,8 +1375,9 @@ function decisionPanel(){
  const s=place(),panel=el('case');
  panel.hidden=!active(s.k);
  if(panel.hidden){panel.innerHTML='';return}
- panel.innerHTML='<div class="caseText"><div class="caseTag">Community decision · fictional example</div><h2>'+esc(s.focus)+'</h2><p>'+esc(s.voice)+'</p><p class="caseMeta">'+esc(state.owner)+' · '+statusText[state.decision]+'</p></div><button class="secondary" id="reviewCase">Review decision '+icon('arrow')+'</button>';
+ panel.innerHTML='<div class="caseText"><div class="caseTag">Community decision · fictional example</div><h2>'+esc(s.focus)+'</h2><p>'+esc(s.voice)+'</p>'+(scene==='veluwe'?'<button class="quiet" id="dashboardSurveyCase">Explore survey priorities</button>':'')+'<p class="caseMeta">'+esc(state.owner)+' · '+statusText[state.decision]+'</p></div><button class="secondary" id="reviewCase">Review decision '+icon('arrow')+'</button>';
  el('reviewCase').onclick=reviewCase;
+ if(scene==='veluwe')el('dashboardSurveyCase').onclick=veluweCaseNotes;
 }
 function reviewCase(){
  const s=place();
@@ -1389,6 +1432,7 @@ function followUp(r){
 
 
 function boot(){
+ el('surveyCase').onclick=veluweCaseNotes;
  el('startIntake').onclick=()=>intakeStart();
  el('manualModules').onclick=()=>el('listTitle').focus();
  el('demos').onclick=demoChooser;el('library').onclick=library;
@@ -1415,6 +1459,7 @@ function boot(){
  // Links open the requested view without modifying the current local community.
  if(window.location?.search){
   const view=new URLSearchParams(window.location.search).get('view');
+  if(view==='veluwe'){if(scene!=='veluwe')switchScene('veluwe');veluweCaseNotes()}
   if(view==='visitor')activeTab('visitor');
   if(view==='library')library();
   if(view==='intake')intakeStart();
