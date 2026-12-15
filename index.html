@@ -30,7 +30,8 @@ h1,h2,h3,p,strong,span,small,summary{overflow-wrap:anywhere}
 .skip:focus{top:0;left:1em}
 .wrap{width:min(1152px,calc(100% - 88px));margin-inline:auto}
 .mast{background:#fff;border-bottom:1px solid var(--line)}
-.bar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:20px}
+.bar{display:grid;grid-template-columns:auto auto minmax(0,1fr) auto;align-items:center;gap:20px}
+#homeButton{justify-self:start}
 .wordmark{display:flex;align-items:center;gap:10px;font:600 23px/1.1 var(--serif);color:var(--deep);letter-spacing:-.045em;white-space:nowrap}
 nav{display:flex;align-items:stretch;gap:28px}
 nav button{padding:0 3px;min-height:75px;border-bottom:3px solid transparent;border-top:3px solid transparent;color:#596b62;white-space:nowrap;font-size:15px;letter-spacing:-.012em;font-weight:550}
@@ -211,8 +212,9 @@ summary+*{margin-top:14px!important}
  .columns{grid-template-columns:1fr;gap:24px}
  .previewColumn{position:static}
  .bar{grid-template-columns:minmax(0,1fr) auto;gap:1px 10px;padding-top:14px}
+ #homeButton{grid-column:1/-1;grid-row:2;justify-self:start;min-height:36px}
  .placeButton{grid-column:2;grid-row:1}
- nav{grid-column:1/-1;justify-content:space-around;gap:8px}
+ nav{grid-column:1/-1;grid-row:3;justify-content:space-around;gap:8px}
  nav button{min-height:57px;flex:1}
  .pageHead{margin:30px 0 20px}
  .pageHead p{font-size:15px}
@@ -231,10 +233,11 @@ summary+*{margin-top:14px!important}
 }
 @media(max-width:600px){
  .wrap{width:calc(100% - 32px)}
- .bar{grid-template-columns:auto minmax(0,1fr)}
+ .bar{grid-template-columns:minmax(0,1fr) auto}
+ #homeButton{font-size:13px}
  .wordmark{font-size:19px;gap:5px}
  .wordmark svg{width:30px;height:30px}
- .placeButton{gap:5px;font-size:13px;padding:7px 8px;min-height:37px}
+ .placeButton{gap:5px;font-size:13px;padding:7px 8px;min-height:37px;max-width:min(34vw,150px)}
  .placeButton .i:first-child{display:none}
  nav{gap:4px}
  nav button{font-size:13px;gap:6px;padding:0;min-height:52px}
@@ -487,6 +490,7 @@ summary+*{margin-top:14px!important}
 .guidedStart p{margin:0;color:var(--muted)}
 .builderTools>summary{cursor:pointer;padding:14px 0;font-weight:650;color:var(--deep)}
 .builderTools[open]>summary{margin-bottom:10px}
+.guideAuthorship{margin:28px 0;padding:20px;border:1px solid var(--line);border-radius:12px}.guideAuthorship h2{font:400 23px/1.2 var(--serif);margin:0 0 12px}.guideAuthorship p{margin:7px 0;font-size:14px}
 #community>.caseBox{margin:0 0 24px}
 .followUpLink{margin:16px clamp(16px,4vw,36px)}
 .caseFollowUp{margin:14px 0;max-width:70ch}
@@ -497,6 +501,7 @@ summary+*{margin-top:14px!important}
 .proposalCard h3{margin:8px 0}
 .proposalCard>p{max-width:65ch}
 .entryChoices{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin:32px 0}
+.homeSteps{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}.homeSteps span{padding:9px 12px;border:1px solid var(--line);border-radius:10px;font-size:13px;color:var(--deep)}
 .entryCard{padding:32px}.entryCard h2{margin:0 0 12px}.entryCard p{margin-bottom:24px;color:var(--muted)}
 @media(max-width:680px){.entryChoices{grid-template-columns:1fr;gap:16px}.entryCard{padding:24px}}
 </style>
@@ -517,6 +522,8 @@ summary+*{margin-top:14px!important}
 <main id="content" class="wrap" tabindex="-1">
  <section id="home" aria-labelledby="homeTitle">
  <div class="pageHead"><div><h1 id="homeTitle">Your place. Your visitor guide.</h1><p>Create a website with local advice, shaped by the people who live there.</p></div></div>
+ <p>Platforms and large organisations usually decide how a place is presented. Here, the community can do it.</p>
+ <div class="homeSteps" aria-label="Three steps"><span>1. Choose research-based modules</span><span>2. Decide together and publish</span><span>3. Track and share lessons</span></div>
  <div class="entryChoices">
  <article class="paper entryCard"><h2>Create your community website</h2><p>Start with your place, choose what matters and adapt a template together.</p><button class="primary" id="createCommunity">Create your community website</button><button class="primary" id="continueCommunity" hidden>Continue your website</button></article>
  <article class="paper entryCard"><h2>Explore the demos</h2><p>Try the Veluwe or a fictional community to see the guide and dashboard in use.</p><button class="secondary" id="homeDemos">Explore the demos</button></article>
@@ -529,16 +536,16 @@ summary+*{margin-top:14px!important}
    <div class="demoButtons"><button class="quiet" id="help"><svg class="i" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0Z M9 9a3 3 0 1 1 4.7 2.45Q12 12.5 12 14 M12 17h.01"/></svg>How it works</button><button class="secondary" id="demos"><svg class="i" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 1 0 20 10 10 0 0 1 0-20Z M16.5 7.5l-3 6-6 3 3-6z"/></svg>Explore demos</button></div>
   </div>
   <section id="guidedStart" class="caseBox guidedStart" aria-labelledby="guidedTitle">
-   <div><h2 id="guidedTitle">Try weekend arrivals in the Veluwe</h2>
+   <div><h2 id="guidedTitle">Weekend arrivals · From our survey</h2>
    <p>Follow a local parking concern from community review to visitor advice and follow-up.</p></div>
    <button class="primary" id="startWeekend" aria-haspopup="dialog">Start Veluwe example</button>
   </section>
-  <div class="intStart"><button class="secondary" id="startIntake" aria-haspopup="dialog"><svg class="i" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M5 12h14 M12 5v14"/></svg>Add a local priority</button><button class="quiet" id="surveyCase" aria-haspopup="dialog"><svg class="i" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 6C8.5 4 5 4 2 5v14c3-1 6.5-1 10 1 3.5-2 7-2 10-1V5c-3-1-6.5-1-10 1v14"/></svg>Survey findings</button></div>
+  <div class="intStart"><button class="secondary" id="startIntake" aria-haspopup="dialog"><svg class="i" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M5 12h14 M12 5v14"/></svg>Add a local priority</button><button class="quiet" id="surveyCase" aria-haspopup="dialog"><svg class="i" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 6C8.5 4 5 4 2 5v14c3-1 6.5-1 10 1 3.5-2 7-2 10-1V5c-3-1-6.5-1-10 1v14"/></svg>From our survey</button></div>
   <details class="builderTools" id="builderTools"><summary>Choose modules and preview the guide</summary>
   <p class="hint">A module is one topic for your guide. Select <strong>Use this template</strong> to adapt the example and share it for community feedback. Use the switch to preview it in this browser.</p>
   <div class="columns">
    <section aria-labelledby="listTitle" class="moduleColumn">
-    <div class="sectionBar"><h2 id="listTitle" tabindex="-1">Modules by theme</h2><span id="enabledCount" aria-live="polite"></span><button class="quiet" id="library" aria-haspopup="dialog"><svg class="i" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 6C8.5 4 5 4 2 5v14c3-1 6.5-1 10 1 3.5-2 7-2 10-1V5c-3-1-6.5-1-10 1v14"/></svg>Module library</button></div>
+    <div class="sectionBar"><h2 id="listTitle" tabindex="-1">Modules by theme</h2><span id="enabledCount" aria-live="polite"></span><button class="quiet" id="library" aria-haspopup="dialog"><svg class="i" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 6C8.5 4 5 4 2 5v14c3-1 6.5-1 10 1 3.5-2 7-2 10-1V5c-3-1-6.5-1-10 1v14"/></svg>Shared by other communities</button></div>
     <div class="paper moduleList" id="moduleList"><details class="themeGroup"><summary><span><strong>Environmental</strong><small>Biodiversity, Emissions, Waste, Water, Habitat protection</small></span></summary><article class="mod">
  <span class="tile t-biodiversity"><svg class="i" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M9 2 4 10h2.5L2 17h14l-4.5-7H14Z M9 17v5 M16 6l4 6h-2l4 6h-4 M18 18v3"/></svg></span>
  <div class="modCopy"><h3 id="title-biodiversity">Biodiversity</h3><p id="hint-biodiversity">Plants, animals and the variety of local species</p></div>
@@ -678,7 +685,7 @@ summary+*{margin-top:14px!important}
   <section id="case" class="caseBox" aria-label="Community decision" hidden></section>
   <div id="noticeBox" class="paper" hidden>
    <h2>Log an observation</h2><p class="muted">For this demo, use sample information only. Leave out personal details and sensitive locations.</p>
-   <div class="add-form" id="addForm"><div class="field"><label for="reportText">What did you notice?</label><input type="text" id="reportText" placeholder="e.g. The boardwalk is temporarily closed" maxlength="110"></div><div class="field"><label for="reportTopic">Topic</label><select id="reportTopic"><option value="access">Access & inclusion</option><option value="nature">Nature & seasons</option><option value="pressure">Visitor pressure</option><option value="livelihoods">Local livelihoods</option><option value="culture">Culture & local protocols</option><option value="custom">Community priority</option></select></div><div style="display:flex;gap:8px"><button class="btn small" id="submitReport">Add sample report</button><button class="btn ghost small" id="cancelReport">Cancel</button></div></div>
+   <div class="add-form" id="addForm"><div class="field"><label for="reportText">What did you notice?</label><input type="text" id="reportText" placeholder="e.g. The boardwalk is temporarily closed" maxlength="110"></div><div class="field"><label for="reportTopic">Topic</label><select id="reportTopic"><option value="access">Access & inclusion</option><option value="nature">Nature & seasons</option><option value="pressure">Visitor pressure</option><option value="livelihoods">Local livelihoods</option><option value="culture">Culture & local protocols</option><option value="custom">Community priority</option></select></div><div style="display:flex;gap:8px"><button class="btn small" id="submitReport">Add sample observation</button><button class="btn ghost small" id="cancelReport">Cancel</button></div></div>
   </div>
   <div class="sectionBar"><h2>Active modules</h2><button class="quiet" id="backBuilder">Manage modules <svg class="i" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M4 12h16 M14 6l6 6-6 6"/></svg></button></div>
   <div id="tracking" class="paper"></div>
@@ -696,7 +703,7 @@ summary+*{margin-top:14px!important}
   <p class="footnote" id="dashboardFootnote"></p>
  </section>
 </main>
-<footer class="wrap appFooter"><span>Common Ground</span><span>Working demo &nbsp;·&nbsp; Local changes only</span></footer>
+<footer class="wrap appFooter"><span>Common Ground</span><span>Working demo &nbsp;·&nbsp; Local changes only &nbsp;·&nbsp; Free and open source · <a href="https://github.com/mirojokinen/DemoProject" target="_blank" rel="noopener noreferrer">GitHub repository</a></span></footer>
 <dialog id="modal" aria-labelledby="modalTitle">
  <div class="dialogHead">
   <h2 id="modalTitle"></h2>
@@ -779,25 +786,26 @@ try{const remembered=localStorage.getItem(settingsKey);if(Object.hasOwn(scenes,r
 const place=()=>scenes[scene];
 const storeFor=id=>id==='own'?ownStorageKey:id==='veluwe'?'common-ground-veluwe-builder-v3':'common-ground-example-'+id+'-1';
 let key=storeFor(scene);
+function registerSharedModule(m){if(!modules.some(x=>x.id===m.id))modules.push(m)}
 function baseModule(k,id=scene){
  const m=modules.find(x=>x.id===k);
  return m?{...m,...scenes[id].patches?.[k],...(id==='own'?{reading:''}:{})}:undefined;
 }
 function sceneDraft(){
- if(scene==='own')return {name:'Your community',region:'',intro:'',art:false,sharing:false,local:'',chosen:[],edits:{},checks:{},reports:[],proposals:[],history:{},decision:'pending',decisionNote:'',owner:'',context:false,sourceId:''};
+ if(scene==='own')return {name:'Your community',region:'',intro:'',art:false,sharing:false,local:'',chosen:[],edits:{},checks:{},reports:[],proposals:[],sharedModules:[],history:{},lastUpdated:'',decision:'pending',decisionNote:'',owner:'',context:false,sourceId:''};
  const s=place(),d=originalDraft();
  if(s.selected){
-  Object.assign(d,{name:s.name,region:s.region,intro:s.intro,chosen:[...s.selected],local:'Community members discuss proposed advice and choose when to publish it. Anyone can ask for a proposal to be revisited.',reports:s.observations.map(([topicKey,text,by],i)=>({topicKey,text,when:by+' · sample',status:['Reviewing','New','Addressed'][i]}))});
+  Object.assign(d,{name:s.name,region:s.region,intro:s.intro,chosen:[...s.selected],local:'Community members discuss proposed advice and choose when to publish it. Anyone can ask for a proposal to be revisited.',reports:s.observations.map(([topicKey,text,by],i)=>({topicKey,text,when:by+' · Illustrative',status:['Reviewing','New','Addressed'][i]}))});
  }
- return {...d,proposals:[],history:{},decision:'pending',decisionNote:'',owner:s.owner,context:true,sourceId:''};
+ return {...d,proposals:[],sharedModules:[],history:{},lastUpdated:'',decision:'pending',decisionNote:'',owner:s.owner,context:true,sourceId:''};
 }
 function switchScene(id){
  if(!Object.hasOwn(scenes,id))return;
  dismiss();
  if(id!==scene){
   persistDemoState();memory.set(scene,state);scene=id;key=storeFor(scene);
-  state=memory.get(scene)||loadLocal();reports=state.reports;
-  el('builderTools').open=id!=='veluwe';
+  state=memory.get(scene)||loadLocal();reports=state.reports;previewChosen=new Set(state.chosen);
+  el('builderTools').open=true;
   try{localStorage.setItem(settingsKey,id)}catch{}
  }
  el('statusFilter').value='all';el('topicFilter').value='all';
@@ -826,6 +834,10 @@ function restoreProposals(records){
   const clean={module:p.module,status:p.status==='approved'?'approved':p.status==='held'?'held':'pending'};
   if(p.example==='weekend-arrivals')clean.example=p.example;
   clean.decisionReason=typeof p.decisionReason==='string'?p.decisionReason:'';
+  clean.publishedBy=typeof p.publishedBy==='string'?p.publishedBy:'';
+  clean.publishedAt=typeof p.publishedAt==='string'?p.publishedAt:'';
+  clean.sourceObservation=typeof p.sourceObservation==='string'?p.sourceObservation:'';
+  clean.raisedFrom=typeof p.raisedFrom==='string'?p.raisedFrom:'';
   for(const key of intakeKeys)clean[key]=typeof p[key]==='string'?p[key]:'';
   if(['veluwe','reef','heritage'].includes(p.demoScene))clean.demoScene=p.demoScene;
   clean.vote=[-1,1].includes(p.vote)?p.vote:0;
@@ -881,7 +893,7 @@ function openWeekendExample(){
   return;
  }
  const p={...fieldworkPriorities.pressure,topics:['pressure'],module:'pressure',barriers:['opportunity'],example:'weekend-arrivals'};
- modal('Weekend arrivals','<p class="hint">Veluwe · Example informed by the survey</p>'+
+ modal('Weekend arrivals','<p class="hint">From our survey · Proposed advice is illustrative</p>'+
   '<h3>What residents raised</h3><p>'+esc(scenes.veluwe.voice)+'</p>'+
   '<h3>What the community needs to weigh</h3><p>'+esc(scenes.veluwe.concern)+'</p>'+
   '<h3>Community discussion</h3><p>Members can support or oppose the proposal and explain their views. The community chooses when to publish the advice after considering the feedback and checking current parking rules.</p>'+
@@ -897,9 +909,9 @@ function proposalStatus(p){
 }
 function veluweCaseNotes(){
  const actions=Object.entries(fieldworkPriorities).map(([id,p])=>'<button class="secondary" id="caseStart-'+id+'">'+esc(p.name)+'</button>').join('');
- modal('The Veluwe case','<p>Fifteen people from 15 Veluwe localities answered the team survey. Their accounts helped us choose three possible priorities for this demo.</p>'+
+ modal('From our survey · The Veluwe','<p>Fifteen people from 15 Veluwe localities answered the team survey. Their accounts helped us choose three possible priorities for this demo.</p>'+
  '<h3>Where views differed</h3><p>Nine described the area as too busy and six called it balanced. All three “much too busy” answers came from the nature and rural group. Four of five tourism and hospitality respondents chose “balanced”.</p>'+
- '<h3>What follow-up should do</h3><p>Seven rarely or never felt heard, seven chose neutral or sometimes, and one had no opinion. Asked whether a shared platform would help, eight said definitely, five said maybe and two said no. Some favoured enforcement or existing reporting channels.</p>'+
+ '<h3>What follow-up should do</h3><p>Seven rarely or never felt heard, seven chose neutral or sometimes, and one had no opinion. Four felt official information did not reflect local wishes, including concerns about busy places being promoted and routes across farmland. Seven rated communication unclear. Asked whether a shared platform would help, eight said definitely, five said maybe and two said no. Some favoured enforcement or existing reporting channels.</p>'+
  '<div class="soft"><h3>Try a local priority</h3><p>Open a suggested starting point, edit it and send it for review in this browser. The team drafted these examples. No community decision or trial outcome is implied.</p><div class="intStart">'+actions+'</div></div>');
  for(const [id,p] of Object.entries(fieldworkPriorities)){
   el('caseStart-'+id).onclick=id==='pressure'?openWeekendExample:()=>intakeStart({...p,topics:[id],module:id,barriers:['unknown']});
@@ -936,16 +948,14 @@ function intakeStart(p={topics:[],barriers:[]},index=-1){
   textField('intAffected','Who is affected?',p.affected,220)+
   textField('intDeciders','Who should be asked before deciding?',p.deciders,300,false,2)+
   '<p class="hint">If your advice refers to access or closures, check the current rules with the organisation that manages them.</p></details>';
- const edit=p.module&&index<0&&!p.example?'<button class="quiet" type="button" id="editModulePreview">Adjust preview only</button>':'';
  formDialog('Set up visitor advice',body,'Write visitor advice',()=>{
-  intakeShape({...p,goal:el('intGoal').value.trim(),where:el('intWhere').value.trim(),affected:el('intAffected').value.trim(),deciders:el('intDeciders').value.trim(),topics:checkedKeys(concernTopics,'topic-')},index);
- },edit);
- if(edit)el('editModulePreview').onclick=()=>editModule(p.module);
+  intakeShape({...p,goal:el('intGoal').value.trim(),where:el('intWhere').value.trim(),affected:el('intAffected').value.trim(),deciders:el('intDeciders').value.trim(),topics:checkedKeys(concernTopics,'topic-').concat((p.topics||[]).filter(k=>state.sharedModules?.some(m=>m.id===k)))},index);
+ });
 }
 function intakeShape(p,index){
  const suggestions=p.topics.length?p.topics:['custom'];
  const recommended=suggestions.map(k=>[k,k==='custom'?'Create your own module':lookup(k).name]);
- const options=modules.map(m=>[m.id,m.id==='custom'?'Create your own module':m.name]);
+ const options=availableModules().map(m=>[m.id,m.id==='custom'?'Create your own module':m.name]);
  const opt=([k,title])=>'<option value="'+k+'">'+esc(title)+'</option>';
  const otherGroups=Object.entries(themes).map(([theme,keys])=>{
   const choices=options.filter(([k])=>keys.includes(k)&&!suggestions.includes(k));
@@ -1000,7 +1010,7 @@ function attachVotes(container,afterVote=()=>{}){
    const proposal=state.proposals[Number(button.getAttribute(attribute))];
    if(container===el('pane')){
     proposal.voteNote=el('voteNote').value.trim();
-    proposal.decisionReason=el('publicationNote').value.trim();
+    if(el('publicationNote'))proposal.decisionReason=el('publicationNote').value.trim();
    }
    proposal.vote=proposal.vote===direction?0:direction;
    apply();
@@ -1020,10 +1030,11 @@ function showProposals(){
   order.map(i=>{
    const p=state.proposals[i],weekend=i===featured;
    const followUp=p.status==='approved'?'<div class="caseFollowUp">'+
-    (p.decisionReason?'<strong>Publication note</strong><p>'+esc(p.decisionReason)+'</p>':'')+
+    (p.publishedBy?'<strong>Published by</strong><p>'+esc(p.publishedBy)+'</p>':'')+
+     (p.decisionReason?'<strong>Why published</strong><p>'+esc(p.decisionReason)+'</p>':'')+
     (p.checks?'<strong>What to check next</strong><p>'+esc(p.checks)+'</p>':'')+'</div>':'';
    return '<article class="proposalCard"><small>'+esc(lookup(p.module).name)+' · '+proposalStatus(p)+'</small>'+
-    '<h3>'+esc(weekend?'Weekend arrivals':p.goal)+'</h3>'+voteButtons(p,i)+
+    '<h3>'+esc(weekend?'Weekend arrivals':p.goal)+'</h3>'+(p.raisedFrom?'<p><strong>Raised from</strong> '+esc(p.raisedFrom)+'</p>':'')+voteButtons(p,i)+
     (p.voteNote?'<p><strong>Member comment (demo)</strong></p><p>'+esc(p.voteNote)+'</p>':'')+
     followUp+'<button class="secondary" id="intReview-'+i+'">Discuss proposal</button></article>';
   }).join('');
@@ -1041,18 +1052,18 @@ function reviewIntake(index){
   ['Possible barriers',obstacles.filter(([key])=>p.barriers.includes(key)).map(([,label])=>label).join(', ')],
   ['What to check',p.checks]].filter(([,value])=>value).map(([title,value])=>'<dt>'+esc(title)+'</dt><dd>'+esc(value)+'</dd>').join('');
  const body='<p class="hint">'+esc(lookup(k).name)+' · '+proposalStatus(p)+'</p>'+
-  '<h3>Local goal</h3><p>'+esc(p.goal)+'</p>'+
+  '<h3>Local goal</h3><p>'+esc(p.goal)+'</p>'+(p.raisedFrom?'<p><strong>Raised from</strong> '+esc(p.raisedFrom)+'</p>':'')+
   (notes?'<details><summary>People, location and checks</summary><dl class="intNotes">'+notes+'</dl></details>':'')+
   '<div class="soft"><h3>Proposed visitor advice</h3><p>'+esc(p.message||'Add visitor wording before publishing.')+'</p>'+
   (p.messageReason?'<p>'+esc(p.messageReason)+'</p>':'')+'</div>'+
   voteButtons(p,index)+'<p class="hint">'+(demoMember?'You are trying one community member’s vote.':'Turn on member voting in the dashboard to try a vote.')+'</p>'+
   textField('voteNote','Your comment (optional)',p.voteNote,500,false,2)+
   '<button class="secondary" id="saveVoteNote"'+(demoMember?'':' disabled')+'>Save member comment</button>'+
-  '<details><summary>Publishing in this demo</summary><p>Votes show support and disagreement. Agree as a community when the advice is ready to share. This button updates the visitor guide in this browser.</p>'+
-  textField('publicationNote','Community publication note (optional)',p.decisionReason,500,false,2)+
+  '<details><summary>Publishing in this demo</summary><p>Votes show support and disagreement. Agree as a community when the advice is ready to share. Publishing updates the visitor guide in this browser.</p></details>'+
+  (p.status==='approved'?'':textField('publisher','Who is publishing? (name or group)',p.publishedBy,110,true)+textField('publicationNote','Why publish this advice?',p.decisionReason,500,true,2))+
   '<div class="formEnd"><button class="quiet" id="intRevise">Edit proposal</button>'+
   '<button class="secondary" id="intPause"'+(p.status==='approved'?' hidden':'')+'>Pause discussion</button>'+
-  '<button class="primary" id="intPublish"'+(!p.message||p.status==='approved'?' disabled':'')+'>Publish to visitor guide</button></div></details>';
+  '<button class="primary" id="intPublish"'+(!p.message||p.status==='approved'?' disabled':'')+'>Publish to visitor guide</button></div>';
  modal(weekend?'Discuss weekend arrivals':'Discuss visitor advice',body);
  attachVotes(el('pane'),()=>reviewIntake(index));
  el('saveVoteNote').onclick=()=>{
@@ -1066,7 +1077,9 @@ function reviewIntake(index){
  };
  el('intPublish').onclick=()=>{
   if(!p.message||p.status==='approved')return;
-  p.decisionReason=el('publicationNote').value.trim();
+  const publisher=el('publisher').value.trim(),reason=el('publicationNote').value.trim();
+  if(!publisher||!reason){const field=el(!publisher?'publisher':'publicationNote');field.value='';field.reportValidity();return;}
+  p.publishedBy=publisher;p.decisionReason=reason;p.publishedAt=new Date().toISOString();state.lastUpdated=p.publishedAt;
   const draft={...state.edits[k],text:p.message,reason:p.messageReason||''};
   if(weekend&&k==='pressure'&&p.message===fieldworkPriorities.pressure.message){
    draft.title='Use designated parking';draft.reason=p.messageReason||defaultReason(k);
@@ -1075,6 +1088,7 @@ function reviewIntake(index){
   state.edits[k]=draft;
   if(place().k===k&&state.decision==='trial')state.decision='hold';
   if(!active(k))state.chosen.push(k);
+  previewChosen.add(k);
   p.status='approved';dismiss();apply('Advice added to the visitor guide.');
   activeTab('visitor');
   el('tip-'+k)?.focus();
@@ -1087,11 +1101,11 @@ const originalDraft=()=>({
  art:true,sharing:false,local:'Community members discuss proposed advice and choose when to publish it. The site manager confirms official rules. Anyone can ask for advice to be reconsidered.',
  chosen:['nature','pressure','livelihoods'],edits:{},checks:{},
  reports:[
-  {text:'We could hear people talking across the hide on Sunday afternoon.',topicKey:'nature',when:'Resident · sample',status:'Reviewing'},
-  {text:'Parked cars narrowed the village entrance on Saturday morning.',topicKey:'pressure',when:'Walker · sample',status:'New'},
-  {text:'Could visitors check our workshop opening times before coming?',topicKey:'livelihoods',when:'Village maker · sample',status:'New'},
-  {text:'A neighbour asked whether parking might shift to the next street.',topicKey:'pressure',when:'Neighbour · sample',status:'Reviewing'},
-  {text:'The listening prompt helped our children enjoy the hide.',topicKey:'nature',when:'Family · sample',status:'Addressed'}
+  {text:'We could hear people talking across the hide on Sunday afternoon.',topicKey:'nature',when:'Resident · Illustrative',status:'Reviewing'},
+  {text:'Parked cars narrowed the village entrance on Saturday morning.',topicKey:'pressure',when:'Walker · Illustrative',status:'New'},
+  {text:'Could visitors check our workshop opening times before coming?',topicKey:'livelihoods',when:'Village maker · Illustrative',status:'New'},
+  {text:'A neighbour asked whether parking might shift to the next street.',topicKey:'pressure',when:'Neighbour · Illustrative',status:'Reviewing'},
+  {text:'The listening prompt helped our children enjoy the hide.',topicKey:'nature',when:'Family · Illustrative',status:'Addressed'}
  ]
 });
 const draft=sceneDraft;
@@ -1100,7 +1114,10 @@ function loadLocal(){
  try{
   const v=JSON.parse(localStorage.getItem(key));
   if(!v||!Array.isArray(v.chosen)||!Array.isArray(v.reports)||!v.edits||!v.checks)return base;
+  base.sharedModules=Array.isArray(v.sharedModules)?v.sharedModules.filter(m=>m&&typeof m.id==='string'&&/^shared-[a-z0-9-]+$/.test(m.id)&&typeof m.name==='string'&&typeof m.text==='string').slice(0,40):[];
+  base.sharedModules.forEach(registerSharedModule);
   for(const name of ['name','region','intro','local'])if(typeof v[name]==='string')base[name]=v[name];
+  base.lastUpdated=typeof v.lastUpdated==='string'&&!isNaN(Date.parse(v.lastUpdated))?v.lastUpdated:'';
   base.proposals=restoreProposals(v.proposals);
   base.context=scene!=='own'&&v.context!==false;
   base.decision=scene!=='own'&&scene!=='veluwe'&&['hold','trial'].includes(v.decision)?v.decision:'pending';
@@ -1120,6 +1137,7 @@ function loadLocal(){
  return base;
 }
 let state=loadLocal(),reports=state.reports,page='builder',saved=true,toastTimer,focusBack;
+let previewChosen=new Set(state.chosen);
 function current(k){
  const m={...lookup(k),...state.edits[k]};
  if(k==='custom'&&(state.sourceId==='hide'||demoIds.includes(state.sourceId))){
@@ -1131,7 +1149,9 @@ function current(k){
  return m;
 }
 const active=k=>state.chosen.includes(k);
-const enabled=()=>modules.filter(m=>active(m.id)).map(m=>current(m.id));
+const availableModules=()=>modules.filter(m=>!m.shared||state.sharedModules?.some(x=>x.id===m.id));
+const enabled=()=>availableModules().filter(m=>active(m.id)).map(m=>current(m.id));
+const previewEnabled=()=>availableModules().filter(m=>previewChosen.has(m.id)).map(m=>current(m.id));
 const label=k=>k==='custom'&&current(k).title?current(k).title:lookup(k).name;
 function storageLabel(){
  el('saveState').innerHTML=icon(saved?'check':'info')+(saved?'Saved in this browser':'Session only · storage unavailable');
@@ -1213,10 +1233,10 @@ function reasonFor(k){
 function visitIdeas(){
  const c=visitorFields[scene];
  const plan=c.plans.map(([tab,title,body,alt],i)=>'<input class="planChoice" type="radio" name="plan" id="plan'+i+'" '+(i===0?'checked':'')+'><label for="plan'+i+'">'+esc(tab)+'</label><div class="planBody"><div><h3>'+esc(title)+'</h3><p>'+esc(body)+'</p></div><aside><strong>'+icon('way')+'If it’s busy</strong><p>'+esc(alt)+'</p></aside></div>').join('');
- return '<section class="plans" id="visitIdeas"><div class="planLine"><h2>'+esc(c.prompt)+'</h2><span class="sampleLabel">Sample itineraries</span></div><fieldset><legend class="sr">Choose a visit</legend>'+plan+'</fieldset></section>';
+ return '<section class="plans" id="visitIdeas"><div class="planLine"><h2>'+esc(c.prompt)+'</h2><span class="sampleLabel">Illustrative itineraries</span></div><fieldset><legend class="sr">Choose a visit</legend>'+plan+'</fieldset></section>';
 }
 function publicGuide(compact=false,standalone=false){
- const h=compact?'h2':'h1',t=compact?'h3':'h2',show=enabled(),full=scene!=='own'&&!compact&&state.context&&show.length>0;
+ const h=compact?'h2':'h1',t=compact?'h3':'h2',show=compact?previewEnabled():enabled(),full=scene!=='own'&&!compact&&state.context&&show.length>0;
  const lead=state.region?'<p class="region">'+icon('pin')+'<span>'+esc(state.region)+'</span></p>':'';
  const items=show.map(m=>{
   const trial=scene!=='veluwe'&&state.decision==='trial'&&m.id===place().k;
@@ -1233,13 +1253,30 @@ function publicGuide(compact=false,standalone=false){
  const c=visitorFields[scene];
  const note=full&&scene!=='veluwe'&&active('pressure')?'<div class="visitorNote">'+icon('info')+'<div><strong>'+esc(c.seed)+'</strong><p>'+esc(c.update)+'</p></div></div>':'';
  const extra=full?localExtras():'';
+ const updated=state.lastUpdated?new Date(state.lastUpdated).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}):'Not recorded for this demo';
+ const authorship='<section class="guideAuthorship" aria-label="About this guide"><h2>About this guide</h2><p><strong>Published by</strong> '+esc(state.name)+'</p><p><strong>How advice is decided</strong> '+esc(state.local||'Ask this community how it discusses and publishes advice.')+'</p><p><strong>Last updated</strong> '+esc(updated)+'</p><p><strong>Ask for reconsideration</strong> '+(standalone?'Contact the community maintaining this guide and name the advice you want reviewed.':'Use Share an observation below and name the advice you want reviewed.')+'</p></section>';
  const links=items?'<div class="guideLinks"><a href="#visitorTips">Local tips</a>'+(full?'<a href="#visitIdeas">Plan a visit</a>':'')+(extra?'<a href="#localMap">Map &amp; story</a>':'')+'</div>':'';
  return '<div class="guideMast"><span class="guideTag">'+icon('compass')+'Community guide'+(scene==='own'?'':' · Demo')+'</span>'+links+'</div>'+cover+note+
   '<section id="visitorTips" class="guideContent">'+(items?'<div class="snippets">'+items+'</div>':'<p class="empty">'+empty+'</p>')+'</section>'+
-  (full?visitIdeas():'')+extra+(state.art?photoCredit(scene):'');
+  (full?visitIdeas():'')+extra+authorship+(state.art?photoCredit(scene):'');
 }
 
 
+function renderSharedModuleCards(){
+ el('moduleList').querySelectorAll('[data-shared-module]').forEach(row=>row.remove());
+ const custom=el('title-custom').closest('.mod');
+ for(const m of state.sharedModules||[]){
+  const row=document.createElement('article');
+  row.className='mod';row.setAttribute('data-shared-module',m.id);
+  row.innerHTML=tile(m.id)+'<div class="modCopy"><h3 id="title-'+m.id+'">'+esc(m.name)+'</h3><p id="hint-'+m.id+'">Adapted locally</p></div>'+
+   '<div class="modBtns"><button class="textAction" id="research-'+m.id+'">Research</button><button class="textAction" id="edit-'+m.id+'">Use this template</button></div>'+
+   '<button role="switch" aria-checked="false" class="switch" id="on-'+m.id+'"></button>';
+  custom.parentNode.insertBefore(row,custom);
+  el('on-'+m.id).onclick=()=>toggle(m.id);
+  el('research-'+m.id).onclick=()=>showResearch(m.id);
+  el('edit-'+m.id).onclick=()=>setUpModule(m.id);
+ }
+}
 function draw(){
  el('placeLabel').textContent=state.name;
  el('placeButton').setAttribute('aria-label','Guide settings for '+state.name);
@@ -1248,21 +1285,23 @@ function draw(){
  el('builderTitle').textContent=scene==='own'?state.name+' website':'Build your visitor site';
  el('continueCommunity').hidden=!hasOwnWebsite();
  el('createCommunity').hidden=hasOwnWebsite();
- el('enabledCount').textContent=enabled().length+' of '+modules.length+' selected';
- for(const m of modules){
+ el('enabledCount').textContent=previewEnabled().length+' of '+availableModules().length+' previewed';
+ renderSharedModuleCards();
+ el('moduleList').querySelectorAll('.themeGroup summary small').forEach((small,i)=>{const theme=Object.keys(themes)[i];small.textContent=themes[theme].map(k=>lookup(k).name).join(', ');});
+ for(const m of availableModules()){
   const k=m.id;
-  el('on-'+k).setAttribute('aria-checked',String(active(k)));
+  el('on-'+k).setAttribute('aria-checked',String(previewChosen.has(k)));
   el('title-'+k).textContent=label(k);
   el('hint-'+k).textContent=k==='custom'&&current(k).title?'Community priority':lookup(k).hint;
   el('on-'+k).setAttribute('aria-label',label(k));
-  el('on-'+k).title=(active(k)?'Turn off ':'Turn on ')+label(k);
+  el('on-'+k).title='Preview '+label(k);
   el('edit-'+k).setAttribute('aria-label','Use '+label(k)+' template');
   el('research-'+k).setAttribute('aria-label','Research for '+label(k));
  }
  el('preview').innerHTML=publicGuide(true);
  el('visitorBody').innerHTML=publicGuide();
- el('guideFootnote').textContent=scene==='own'?'Check local signs and current access rules before you go.':'Sample guide with illustrative visit ideas. Check local signs and current access rules before you go.';
- el('dashboardFootnote').textContent=(scene==='own'?'':'The starting observations and readings are fictional. ')+'Report counts describe what people logged.';
+ el('guideFootnote').textContent=scene==='own'?'Check local signs and current access rules before you go.':'Illustrative guide and visit ideas. Check local signs and current access rules before you go.';
+ el('dashboardFootnote').textContent=(scene==='own'?'':'The starting observations and readings are illustrative. ')+'Report counts describe what people logged.';
  el('toReport').closest('.shareObservation').hidden=scene==='own'&&!enabled().length;
  const weekend=scene==='veluwe'&&state.proposals[weekendProposalIndex()];
  el('reviewWeekendFollowUp').hidden=!(weekend?.status==='approved'&&active(weekend.module)&&current(weekend.module).text===weekend.message);
@@ -1276,9 +1315,8 @@ function apply(message){
  persistDemoState();draw();if(message)toast(message);
 }
 function toggle(k){
- if(!active(k)&&!current(k).text){editModule(k,true);return}
- state.chosen=active(k)?state.chosen.filter(id=>id!==k):state.chosen.concat(k);
- apply(label(k)+(active(k)?' added to the visitor site and dashboard.':' hidden. Saved observations are kept.'));
+ if(previewChosen.has(k))previewChosen.delete(k);else previewChosen.add(k);
+ draw();toast('Preview only. Publish through a proposal.');
 }
 function saveFile(filename,mime,contents){
  const href=URL.createObjectURL(new Blob([contents],{type:mime})),a=document.createElement('a');
@@ -1315,15 +1353,22 @@ function formDialog(title,body,submitLabel,onSave,left=''){
 }
 function showResearch(k){
  const m=current(k);
- modal('Research · '+label(k),'<h3>'+(m.starter?'Planning references':'What the research says')+'</h3><p>'+esc(m.research)+'</p><div class="soft"><h3>How to use it locally</h3><p>'+esc(m.use)+'</p></div><h3>Sources</h3>'+m.sources.map(([who,work,url])=>'<a class="sourceLink" href="'+esc(url)+'" target="_blank" rel="noopener noreferrer"><span><strong>'+esc(who)+'</strong>'+esc(work)+'</span>'+icon('external')+'</a>').join('')+'<div class="formEnd"><span class="mutedText">Sources open in a new tab.</span><button class="primary" id="adapt">Edit module</button></div>');
- el('adapt').onclick=()=>editModule(k);
+ modal('Research · '+label(k),'<h3>'+(m.starter?'Planning references':'What the research says')+'</h3><p>'+esc(m.research)+'</p><div class="soft"><h3>How to use it locally</h3><p>'+esc(m.use)+'</p></div><h3>Sources</h3>'+m.sources.map(([who,work,url])=>'<a class="sourceLink" href="'+esc(url)+'" target="_blank" rel="noopener noreferrer"><span><strong>'+esc(who)+'</strong>'+esc(work)+'</span>'+icon('external')+'</a>').join('')+'<div class="formEnd"><span class="mutedText">Sources open in a new tab.</span><button class="quiet" id="researchExport">Export template</button><button class="primary" id="adapt">Edit module</button></div>');
+ el('adapt').onclick=()=>setUpModule(k);
+ el('researchExport').onclick=()=>exportTemplate(k);
+}
+function exportTemplate(k){
+ const m=current(k);
+ if(!window.confirm('Download this draft as a reusable module? Remove sensitive details first. Review notes and observations are excluded.'))return;
+ const data={module:k,reason:reasonFor(k),title:m.title,message:m.text,indicator:m.measure,method:m.how,sources:m.sources};
+ saveFile('Common-Ground-'+k+'.json','application/json',JSON.stringify(data,null,2));
 }
 function editModule(k,add=false,incoming=null){
  const original=current(k),m=incoming?{...original,...incoming}:original,empty=k==='custom'&&!original.text;
  const isTrial=place().k===k&&state.decision==='trial';
  const fieldText=(isTrial?'<p class="warning">A trial is active. Saving new wording will end the trial and use your message.</p>':'')+(incoming?'<p class="mutedText">Adapt this template to your community before saving. It will use the Community priority slot.</p>':'')+textField('editTitle','Visitor heading',m.title,88,true)+textField('editMessage','Advice for visitors',m.text,520,true,4)+'<details><summary>Why we ask · visitor explanation</summary>'+textField('editReason','Optional public explanation',incoming?incoming.reason||'':reasonFor(k),400,false,3)+'<p class="hint">Leave blank to hide this explanation. Check it still fits if you change the advice.</p></details>';
  const extra='<details><summary>Dashboard settings</summary>'+textField('measure','What to track',m.measure,110)+textField('method','How to check it',m.how,620,false,4)+'<p class="hint">A new indicator starts a fresh reading. Earlier checks stay in the history.</p></details><details><summary>Local review notes</summary>'+textField('reviewNote','Who should review this advice? What is unresolved?',m.review,700,false,4)+'<p class="hint">These preview notes stay in this browser. Use the review proposal to record a decision.</p></details>';
- const localExport=state.sharing&&!incoming?'<button type="button" class="quiet" id="exportModule">'+icon('download')+'Export template</button>':'';
+ const localExport=!incoming?'<button type="button" class="quiet" id="exportModule">'+icon('download')+'Export template</button>':'';
  formDialog(incoming?'Adapt shared module':empty?'Create a module':'Edit · '+m.name,fieldText+wording(k)+extra+(!active(k)&&!add&&!empty?'<label class="tick"><input id="include" type="checkbox">Add to visitor site and dashboard</label>':''),add||empty?'Save and add':'Save changes',()=>{
   const vals={reason:el('editReason').value.trim(),title:el('editTitle').value.trim(),text:el('editMessage').value.trim(),measure:el('measure').value.trim(),how:el('method').value.trim(),review:el('reviewNote').value.trim()};
   if(original.measure!==vals.measure||incoming){keepPrevious(k);state.checks[k]={value:'',date:''}}
@@ -1334,7 +1379,7 @@ function editModule(k,add=false,incoming=null){
   dismiss();apply(active(k)?'Visitor site and dashboard updated.':'Module saved. It is still switched off.');
  },localExport);
  attachWording(k);
- if(state.sharing&&!incoming)el('exportModule').onclick=()=>{
+ if(!incoming)el('exportModule').onclick=()=>{
   if(!window.confirm('Download this draft as a reusable module? Remove sensitive details first. Review notes and observations are excluded.'))return;
   const data={module:k,reason:el('editReason').value.trim(),title:el('editTitle').value.trim(),message:el('editMessage').value.trim(),indicator:el('measure').value.trim(),method:el('method').value.trim(),sources:m.sources};
   saveFile('Common-Ground-'+k+'.json','application/json',JSON.stringify(data,null,2));
@@ -1343,13 +1388,13 @@ function editModule(k,add=false,incoming=null){
 function settings(){
  const fields=textField('localName','Community or place name',state.name,48,true)+textField('location','Region or country',state.region,75)+textField('welcome','Welcome message',state.intro,330,false,3);
  const media=scene==='own'?' hidden':'';
- formDialog('Guide settings',fields+'<div class="field"'+media+'><label class="tick"><input type="checkbox" id="art" '+(state.art?'checked':'')+'>Use the '+esc(place().name)+' cover photo (loads from Wikimedia Commons)</label><label class="tick"><input type="checkbox" id="context" '+(state.context?'checked':'')+'>Show sample visit ideas, map and seasonal story</label></div><details><summary>Community decisions and sharing</summary>'+textField('group','How will your community discuss and publish advice?',state.local,880,false,4)+'<label class="tick"><input type="checkbox" id="sharing" '+(state.sharing?'checked':'')+'>Allow reusable module downloads</label><p class="hint">Adds an export button to each module editor. Private notes and observations stay here.</p></details><details'+(scene==='own'?' hidden':'')+'><summary>Demo settings</summary><p class="hint">Restore this demo’s modules and observations. Library lessons remain available until removed from the library.</p><button class="quiet danger" id="reset" type="button">Reset demo</button></details>','Save changes',()=>{
-  state.name=el('localName').value.trim();state.region=el('location').value.trim();state.intro=el('welcome').value.trim();state.art=scene!=='own'&&el('art').checked;state.context=scene!=='own'&&el('context').checked;state.local=el('group').value.trim();state.sharing=el('sharing').checked;
+ formDialog('Guide settings',fields+'<div class="field"'+media+'><label class="tick"><input type="checkbox" id="art" '+(state.art?'checked':'')+'>Use the '+esc(place().name)+' cover photo (loads from Wikimedia Commons)</label><label class="tick"><input type="checkbox" id="context" '+(state.context?'checked':'')+'>Show sample visit ideas, map and seasonal story</label></div><details><summary>Community decisions and sharing</summary>'+textField('group','How will your community discuss and publish advice?',state.local,880,false,4)+'<p class="hint">Module exports are available in the module editor. Private notes and observations stay here.</p></details><details'+(scene==='own'?' hidden':'')+'><summary>Demo settings</summary><p class="hint">Restore this demo’s modules and observations. Library lessons remain available until removed from the library.</p><button class="quiet danger" id="reset" type="button">Reset demo</button></details>','Save changes',()=>{
+  state.name=el('localName').value.trim();state.region=el('location').value.trim();state.intro=el('welcome').value.trim();state.art=scene!=='own'&&el('art').checked;state.context=scene!=='own'&&el('context').checked;state.local=el('group').value.trim();state.lastUpdated=new Date().toISOString();
   dismiss();apply('Site details updated.');if(page==='visitor')document.title=state.name+' · Common Ground';
  });
  el('reset').onclick=()=>{
   if(!window.confirm('Restore this community’s demo? This clears the edits and observations in this copy.'))return;
-  state=draft();reports=state.reports;el('statusFilter').value='all';el('topicFilter').value='all';
+  state=draft();reports=state.reports;previewChosen=new Set(state.chosen);el('statusFilter').value='all';el('topicFilter').value='all';
   dismiss();apply('Example restored.');activeTab('builder');
  };
 }
@@ -1363,12 +1408,18 @@ function help(){
 function lastCheck(k){
  const read=state.checks[k];
  if(read)return read;
- return {value:lookup(k).reading,date:lookup(k).reading?'Sample reading':''};
+ return {value:lookup(k).reading,date:lookup(k).reading?'Illustrative reading':''};
 }
 function recordCheck(k){
  const m=current(k),read=lastCheck(k);
  const today=new Date().toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
- if(!m.measure){editModule(k);el('measure').closest('details').open=true;el('measure').focus();return;}
+ if(!m.measure){
+  formDialog('Set indicator · '+label(k),textField('measure','What to track',m.measure,110,true)+textField('method','How to check it',m.how,620,false,4),'Save indicator',()=>{
+   state.edits[k]={...state.edits[k],measure:el('measure').value.trim(),how:el('method').value.trim()};
+   dismiss();apply('Indicator saved.');
+  });
+  return;
+ }
  const body='<h3>'+esc(m.measure)+'</h3>'+(m.how?'<p>'+esc(m.how)+'</p>':'')+'<div class="soft"><p>Latest reading &nbsp; <strong>'+esc(read.value||'No reading yet')+'</strong></p><p class="hint">'+esc(read.date)+'</p></div>'+textField('newValue','New reading', '',85,true)+'<p class="hint">This adds a dated entry to the history. Include units and leave out personal details.</p>';
  formDialog('Check · '+label(k),body,'Save reading',()=>{
   keepPrevious(k);state.checks[k]={value:el('newValue').value.trim(),date:today};
@@ -1389,6 +1440,10 @@ function renderReports(){
  if(!rows)el('startBuilder').onclick=()=>{el('builderTools').open=true;activeTab('builder');el('listTitle').focus();};
  el('tracking').querySelectorAll('[data-past]').forEach(b=>b.onclick=()=>showHistory(b.dataset.past));
  el('tracking').querySelectorAll('[data-check]').forEach(b=>b.onclick=()=>recordCheck(b.dataset.check));
+ const reportTopic=el('reportTopic'),previousTopic=reportTopic.value;
+ reportTopic.innerHTML=show.map(m=>'<option value="'+m.id+'">'+esc(label(m.id))+'</option>').join('');
+ reportTopic.value=active(previousTopic)?previousTopic:(show[0]?.id||'');
+ el('submitReport').disabled=!show.length;
  const filter=el('topicFilter'),prev=filter.value;
  filter.innerHTML='<option value="all">All modules</option>'+show.map(m=>'<option value="'+m.id+'">'+esc(label(m.id))+'</option>').join('');
  filter.value=active(prev)?prev:'all';
@@ -1401,9 +1456,12 @@ function renderReports(){
  const list=el('reportsList');
  list.innerHTML=matches.map(r=>{
   const n=reports.indexOf(r);
-  return '<article class="reportRow"><div><p>'+esc(r.text)+'</p><small>'+esc(label(r.topicKey))+' · '+esc(r.when)+'</small>'+(r.owner||r.response||r.next?'<small>'+esc([r.owner,r.response,r.next].filter(Boolean).join(' · '))+'</small>':'')+'<button class="follow" data-note="'+n+'">'+(r.response||r.owner||r.next?'Edit follow-up':'Add follow-up')+'</button></div><div class="actions"><span class="badge '+statusClass[r.status]+'">'+statusLabels[r.status]+'</span><button class="secondary" data-follow="'+n+'" aria-label="'+buttonNames[r.status]+' — '+esc(r.text)+'">'+buttonNames[r.status]+'</button></div></article>';
+  return '<article class="reportRow"><div><p>'+esc(r.text)+'</p><small>'+esc(label(r.topicKey))+' · '+esc(r.when.replace(' · sample',' · Illustrative'))+'</small>'+(r.owner||r.response||r.next?'<small>'+esc([r.owner,r.response,r.next].filter(Boolean).join(' · '))+'</small>':'')+'<button class="follow" data-note="'+n+'">'+(r.response||r.owner||r.next?'Edit follow-up':'Add follow-up')+'</button>'+
+    (state.proposals.some(p=>p.sourceObservation&&p.sourceObservation===r.id)?'<small><strong>Led to</strong> '+esc(state.proposals.find(p=>p.sourceObservation===r.id).goal)+'</small>':'')+
+    '<button class="quiet" data-propose="'+n+'">Turn into proposal</button></div><div class="actions"><span class="badge '+statusClass[r.status]+'">'+statusLabels[r.status]+'</span><button class="secondary" data-follow="'+n+'" aria-label="'+buttonNames[r.status]+' — '+esc(r.text)+'">'+buttonNames[r.status]+'</button></div></article>';
  }).join('')||'<p class="empty">'+(show.length?'No observations match this selection.':'No active modules.')+'</p>';
  list.querySelectorAll('[data-note]').forEach(b=>b.onclick=()=>followUp(reports[Number(b.dataset.note)]));
+ list.querySelectorAll('[data-propose]').forEach(b=>b.onclick=()=>turnObservationIntoProposal(reports[Number(b.dataset.propose)]));
  list.querySelectorAll('[data-follow]').forEach(btn=>btn.onclick=()=>{
   const idx=btn.dataset.follow,r=reports[Number(idx)];
   r.status=({New:'Reviewing',Reviewing:'Addressed',Addressed:'New'})[r.status];
@@ -1414,7 +1472,7 @@ function renderReports(){
  const inactive=reports.filter(r=>!active(r.topicKey));
  const out=el('inactive');
  out.innerHTML=inactive.length?'<details'+(reports[0]&&reports[0].when==='Just now · demo contribution'&&!active(reports[0].topicKey)?' open':'')+'><summary>'+inactive.length+(inactive.length===1?' observation is':' observations are')+' saved under inactive modules</summary>'+modules.filter(m=>inactive.some(r=>r.topicKey===m.id)).map(m=>'<div class="inactiveRow"><span>'+esc(label(m.id))+' ('+inactive.filter(r=>r.topicKey===m.id).length+')</span><button class="quiet" data-reactivate="'+m.id+'">Enable module</button></div>').join('')+'</details>':'';
- out.querySelectorAll('[data-reactivate]').forEach(b=>b.onclick=()=>toggle(b.dataset.reactivate));
+ out.querySelectorAll('[data-reactivate]').forEach(b=>b.onclick=()=>setUpModule(b.dataset.reactivate));
 }
 function localExtras(){
  if(!state.context)return '';
@@ -1425,16 +1483,16 @@ function localExtras(){
  const map='<div class="sketch map-'+scene+'"><svg viewBox="0 0 440 150" preserveAspectRatio="none" aria-hidden="true"><path fill="#c6d9bb" d="M0 72 Q110 68 145 38T370 15L440 47V0H0Z"/><path fill="#bddbd7" d="M0 102Q121 151 213 99T440 111V150H0Z"/><path fill="none" stroke="#fffaf0" stroke-width="11" d="M-5 70Q74 130 153 68T343 72L450 121"/><path fill="none" stroke="#889b79" stroke-width="2" stroke-dasharray="4 5" d="M-5 70Q74 130 153 68T343 72L450 121"/></svg>'+shown.map(({i,k})=>'<a class="marker" style="left:'+coords[i][0]+'%;top:'+coords[i][1]+'%" aria-label="'+esc(s.spots[i])+'" href="#tip-'+k+'">'+(i+1)+'</a>').join('')+'</div>';
  const names=shown.map(({i,k})=>'<a href="#tip-'+k+'">'+(i+1)+' · '+esc(s.spots[i])+'</a>').join('');
  const official=scene==='veluwe'?'<a href="https://hogeveluwe.nl/en/organisation/park-rules" target="_blank" rel="noopener noreferrer">Official rules for De Hoge Veluwe National Park '+icon('external')+'</a><small>These rules cover the national park only.</small>':'<small>For official rules, follow signs and instructions from the local site manager.</small>';
- return '<section id="localMap" class="localExtras"><div><h2>Explore by place</h2>'+map+'<div class="mapLinks">'+names+'</div><small>Illustrative map only. Select a place to read its tip.</small></div><div class="story"><span>Seasonal story · sample</span><h2>'+esc(s.season)+'</h2><p>'+esc(s.story)+'</p><div class="rules"><strong>Community advice and official rules</strong><small>These tips are local suggestions.</small>'+official+'</div></div></section>';
+ return '<section id="localMap" class="localExtras"><div><h2>Explore by place</h2>'+map+'<div class="mapLinks">'+names+'</div><small>Illustrative map only. Select a place to read its tip.</small></div><div class="story"><span>Seasonal story · Illustrative</span><h2>'+esc(s.season)+'</h2><p>'+esc(s.story)+'</p><div class="rules"><strong>Community advice and official rules</strong><small>These tips are local suggestions.</small>'+official+'</div></div></section>';
 }
 
 function demoChooser(){
  const list=demoIds.map(id=>{const s=scenes[id];return '<button class="demoTile" data-scene="'+id+'" '+(scene===id?'aria-current="true"':'')+'><span class="land land-'+id+'"></span><span class="demoCopy"><strong>'+s.name+'</strong><span>'+s.tag+'</span><span class="topic">'+s.focus+'</span></span>'+icon(scene===id?'check':'arrow')+'</button>'}).join('');
- modal('Explore demos','<p>Open a working example. Each community keeps its own changes in this browser.</p><div class="examples">'+list+'</div><p class="hint">The Veluwe is a real region. The scenarios, readings and community decisions are fictional.</p><div class="formEnd"><button class="quiet" id="browseModules">'+icon('book')+'Browse shared modules</button></div><details class="galleryCredit"><summary>Photo credits</summary><div class="photoCredits">'+demoIds.map(photoCredit).join('')+'</div></details>');
+ modal('Explore demos','<p>Open a working example. Each community keeps its own changes in this browser.</p><div class="examples">'+list+'</div><p class="hint">The Veluwe is a real region. The scenarios, readings and community decisions are illustrative.</p><div class="formEnd"><button class="quiet" id="browseModules">'+icon('book')+'Browse shared modules</button></div><details class="galleryCredit"><summary>Photo credits</summary><div class="photoCredits">'+demoIds.map(photoCredit).join('')+'</div></details>');
  el('pane').querySelectorAll('[data-scene]').forEach(b=>b.onclick=()=>switchScene(b.dataset.scene));
  el('browseModules').onclick=library;
 }
-// Fictional field notes are kept separate from published research.
+// Illustrative field notes are kept separate from published research.
 const exchange={
  veluwe:{name:'Visitor congestion',from:'veluwe',k:'pressure',intro:'How can groups meet without blocking a shared space?',notes:[
   ['veluwe','Move the meeting point','Walkers met outside the gateway.','The gate cleared, but a queue formed beside the neighbouring houses.','Check both entrances during the same half hour.','Mixed result'],
@@ -1478,9 +1536,9 @@ function entryModule(id){const e=exchange[id];return baseModule(e.k,e.from)}
 function library(){
  const cards=Object.entries(exchange).map(([id,e])=>{
   const n=contributions.filter(x=>x.topic===id).length;
-  return '<article class="moduleCard"><div class="cardTop">'+tile(e.k)+'<span>'+esc(scenes[e.from].name)+' template</span></div><h3>'+esc(e.name)+'</h3><p>'+esc(e.intro)+'</p><div class="lessonCount">3 sample approaches'+(n?' · '+n+' added locally':'')+'</div><div class="cardButtons"><button class="secondary" data-compare="'+id+'" aria-label="Compare approaches to '+esc(e.name)+'">Compare '+icon('arrow')+'</button><button class="quiet" data-template="'+id+'" aria-label="Adapt '+esc(e.name)+'">Adapt module</button></div></article>'
+  return '<article class="moduleCard"><div class="cardTop">'+tile(e.k)+'<span>'+esc(scenes[e.from].name)+' template</span></div><h3>'+esc(e.name)+'</h3><p>'+esc(e.intro)+'</p><div class="lessonCount">3 illustrative approaches'+(n?' · '+n+' added locally':'')+'</div><div class="cardButtons"><button class="secondary" data-compare="'+id+'" aria-label="Compare approaches to '+esc(e.name)+'">Compare '+icon('arrow')+'</button><button class="quiet" data-template="'+id+'" aria-label="Adapt '+esc(e.name)+'">Adapt module</button></div></article>'
  }).join('');
- exchangeView('Module library','<p>Compare what communities tried, then adapt a template for '+esc(state.name)+'. The examples are fictional. Each module links to its research separately.</p><button class="secondary" id="browseThemes">Browse modules by Triple Bottom Line theme</button><div class="libraryGrid">'+cards+'</div><details class="exchangeImport"><summary>Import a module or lesson from a file</summary><div class="field"><label for="importFile">Common Ground JSON file</label><input id="importFile" type="file" accept=".json,application/json"><p class="hint">Review the file before saving. Imports stay in this browser.</p><p id="fileStatus" class="warning" role="status"></p></div></details><div class="shelfFoot"><p class="hint">No shared server. You can exchange files by choice.</p><button class="primary" id="newLesson">'+icon('plus')+'Add a lesson</button></div>');
+ exchangeView('Shared by other communities','<p>Compare what communities tried, then adapt a template for '+esc(state.name)+'. The examples are illustrative. Each module links to its research separately.</p><button class="secondary" id="browseThemes">Browse modules by Triple Bottom Line theme</button><div class="libraryGrid">'+cards+'</div><details class="exchangeImport"><summary>Import a module or lesson from a file</summary><div class="field"><label for="importFile">Common Ground JSON file</label><input id="importFile" type="file" accept=".json,application/json"><p class="hint">Review the file before saving. Imports stay in this browser.</p><p id="fileStatus" class="warning" role="status"></p></div></details><div class="shelfFoot"><p class="hint">No shared server. You can exchange files by choice.</p><button class="primary" id="newLesson">'+icon('plus')+'Add a lesson</button></div>');
  el('pane').querySelectorAll('[data-compare]').forEach(b=>b.onclick=()=>compareLessons(b.dataset.compare));
  el('pane').querySelectorAll('[data-template]').forEach(b=>b.onclick=()=>useTemplate(entryModule(b.dataset.template),b.dataset.template));
  el('browseThemes').onclick=()=>{dismiss();el('builderTools').open=true;activeTab('builder');el('listTitle').focus()};
@@ -1503,10 +1561,10 @@ function library(){
 }
 function compareLessons(id,msg=''){
  const e=exchange[id],m=entryModule(id);
- const cases=e.notes.map(([area,idea,attempt,result,next,status])=>'<article class="lesson"><div class="lessonPlace">'+esc(scenes[area].name)+'</div><h3>'+esc(idea)+'</h3><p>'+esc(attempt)+'</p><div class="lessonResult"><strong>'+esc(status)+'</strong><p>'+esc(result)+'</p></div><div><strong>Try next</strong><p>'+esc(next)+'</p></div></article>').join('');
+ const cases=e.notes.map(([area,idea,attempt,result,next,status])=>'<article class="lesson"><div class="lessonPlace">Illustrative · '+esc(scenes[area].name)+'</div><h3>'+esc(idea)+'</h3><p>'+esc(attempt)+'</p><div class="lessonResult"><strong>'+esc(status)+'</strong><p>'+esc(result)+'</p></div><div><strong>Try next</strong><p>'+esc(next)+'</p></div></article>').join('');
  const local=contributions.map((x,i)=>x.topic!==id?'':'<article class="contribution"><div class="lessonPlace">'+esc(x.author)+' · Local entry</div><p><strong>Approach</strong> &nbsp;'+esc(x.attempt)+'</p><p><strong>Result</strong> &nbsp;'+esc(x.outcome)+'</p>'+(x.next?'<p><strong>Try next</strong> &nbsp;'+esc(x.next)+'</p>':'')+'<div class="localActions"><button class="quiet" data-editnote="'+i+'">Edit</button><button data-getnote="'+i+'" class="quiet">'+icon('download')+'Download lesson</button><button class="quiet danger" data-delnote="'+i+'">Remove</button></div></article>').join('');
  const sources=m.sources.map(([who,work,url])=>'<a class="sourceLink" href="'+esc(url)+'" target="_blank" rel="noopener noreferrer"><span><strong>'+esc(who)+'</strong>'+esc(work)+'</span>'+icon('external')+'</a>').join('');
- exchangeView(e.name,'<div class="between"><button class="quiet" id="allModules">← All modules</button><button class="quiet" id="addLesson">'+icon('plus')+'Add a lesson</button></div><p>'+esc(e.intro)+'</p><p class="hint">Fictional comparisons for discussion. These are not field results.</p><div class="lessons">'+cases+'</div>'+(msg?'<p role="status" class="soft">'+esc(msg)+'</p>':'')+local+
+ exchangeView(e.name,'<div class="between"><button class="quiet" id="allModules">← All modules</button><button class="quiet" id="addLesson">'+icon('plus')+'Add a lesson</button></div><p>'+esc(e.intro)+'</p><p class="hint">Illustrative comparisons for discussion. These are not field results.</p><div class="lessons">'+cases+'</div>'+(msg?'<p role="status" class="soft">'+esc(msg)+'</p>':'')+local+
  '<details class="evidenceLink"><summary>View research</summary><p>'+esc(m.research)+'</p><p>'+esc(m.use)+'</p>'+sources+'</details><div class="adaptBar"><div><strong>'+esc(scenes[e.from].name)+' template</strong><p>'+esc(m.text)+'</p><span>Measure · '+esc(m.measure)+'</span></div><button id="borrow" class="primary">Adapt module</button></div>');
  el('allModules').onclick=library;el('addLesson').onclick=()=>lessonEditor(id);
  el('borrow').onclick=()=>useTemplate(m,id);
@@ -1544,9 +1602,23 @@ function readTemplate(raw){
  return {reason:field('reason',400),title:field('title',88,true),text:field('message',520,true),measure:field('indicator',110),how:field('method',620)};
 }
 function useTemplate(m,id){
- const existing=current('custom').text;
- if(existing&&!window.confirm('Replace your Community priority when you save? Your previous readings will stay in the history. Cancel to keep it.'))return;
- editModule('custom',true,{title:m.title,text:m.text,measure:m.measure,how:m.how,reason:id==='file'?m.reason||'':visitorFields[exchange[id].from].notes[exchange[id].k]||'',review:'',source:id});
+ const reason=id==='file'?m.reason||'':visitorFields[exchange[id].from].notes[exchange[id].k]||'';
+ formDialog('Adapt shared module',
+  '<p class="hint">This creates a new local module. Share its visitor advice as a proposal before publishing.</p>'+
+  textField('editTitle','Visitor heading',m.title,88,true)+textField('editMessage','Advice for visitors',m.text,520,true,4)+
+  textField('editReason','Why we ask (optional)',reason,400,false,3)+
+  textField('measure','What to track',m.measure,110)+textField('method','How to check it',m.how,620,false,4),
+  'Create module',()=>{
+   const title=el('editTitle').value.trim(),message=el('editMessage').value.trim(),why=el('editReason').value.trim();
+   const key='shared-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,8);
+   const item={id:key,name:title,hint:'Adapted locally',title,text:message,measure:el('measure').value.trim(),how:el('method').value.trim(),
+    reading:'',review:'',research:id==='file'?'Imported from a local file. Check its evidence before use.':m.research,
+    use:id==='file'?'Review the evidence and wording with local people.':m.use,sources:id==='file'?[]:m.sources,
+    theme:m.theme||'Social',icon:m.icon||'plus',shared:true};
+   state.sharedModules=state.sharedModules||[];state.sharedModules.push(item);registerSharedModule(item);
+   dismiss();apply('New local module created. Share its advice for community feedback.');
+   intakeStart({module:key,topics:[key],barriers:[],message, messageReason:why});
+  });
 }
 function wording(k){
  if(k!==place().k)return '';
@@ -1573,7 +1645,7 @@ function decisionPanel(){
   el('dashboardWeekend').onclick=openWeekendExample;
   return;
  }
- panel.innerHTML='<div class="caseText"><div class="caseTag">Community decision · fictional example</div><h2>'+esc(s.focus)+'</h2><p>'+esc(s.voice)+'</p>'+'<p class="caseMeta">Example for community discussion</p></div><button class="secondary" id="reviewCase">Review decision '+icon('arrow')+'</button>';
+ panel.innerHTML='<div class="caseText"><div class="caseTag">Community decision · Illustrative example</div><h2>'+esc(s.focus)+'</h2><p>'+esc(s.voice)+'</p>'+'<p class="caseMeta">Example for community discussion</p></div><button class="secondary" id="reviewCase">Review decision '+icon('arrow')+'</button>';
  el('reviewCase').onclick=reviewCase;
 }
 function reviewCase(){
@@ -1592,7 +1664,7 @@ function reviewCase(){
 function sampleSeries(k){
  const vals=place().samples[k],m=lookup(k);
  if(!vals||!m.reading)return [];
- return vals.map((v,i)=>({sample:true,date:'Sample week '+(i+1),value:m.reading.replace(/^\d+/,String(v)),measure:m.measure}));
+ return vals.map((v,i)=>({sample:true,date:'Illustrative week '+(i+1),value:m.reading.replace(/^\d+/,String(v)),measure:m.measure}));
 }
 function readings(k){
  const m=current(k),rows=state.history[k]||[];
@@ -1605,7 +1677,7 @@ function historyView(k){
  const rows=readings(k),m=current(k);
  const vals=rows.filter(x=>x.measure===m.measure&&x.sample);
  const peak=Math.max(1,...vals.map(x=>parseFloat(x.value)));
- const bars=vals.length?'<div class="miniPlot" aria-label="Fictional weekly readings">'+vals.map((x,i)=>'<div><span>W'+(i+1)+'</span><div class="barSpace"><i style="width:'+Math.round(parseFloat(x.value)/peak*100)+'%"></i></div><span>'+esc(x.value)+'</span></div>').join('')+'<p class="hint">Four fictional weeks for comparison. These figures do not show the effect of the trial.</p></div>':'';
+ const bars=vals.length?'<div class="miniPlot" aria-label="Illustrative weekly readings">'+vals.map((x,i)=>'<div><span>W'+(i+1)+'</span><div class="barSpace"><i style="width:'+Math.round(parseFloat(x.value)/peak*100)+'%"></i></div><span>'+esc(x.value)+'</span></div>').join('')+'<p class="hint">Four illustrative weeks for comparison. These figures do not show the effect of the trial.</p></div>':'';
  const others=rows.filter(x=>!x.sample||x.measure!==m.measure);
  const log=others.length?'<div class="checkLog">'+others.slice().reverse().map(x=>'<div><strong>'+esc(x.value)+'</strong><span>'+esc(x.date)+' · '+esc(x.measure)+'</span></div>').join('')+'</div>':'';
  return bars+log||'<p class="hint">No readings yet. Record a check to start the history.</p>';
@@ -1618,6 +1690,11 @@ function showHistory(k){
 function keepPrevious(k){
  const rec=state.checks[k];if(!state.history[k])state.history[k]=[];
  if(rec?.value&&!state.history[k].length)state.history[k].push({...rec,measure:current(k).measure});
+}
+function turnObservationIntoProposal(r){
+ if(!r.id)r.id='obs-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,8);
+ persistDemoState();
+ intakeStart({sourceObservation:r.id,raisedFrom:r.text,module:r.topicKey,topics:[r.topicKey],barriers:[],goal:r.text});
 }
 function followUp(r){
  const s=place();
@@ -1642,7 +1719,7 @@ function boot(){
   activeTab('community');
   el('intReview-'+weekendProposalIndex())?.focus();
  };
- el('builderTools').open=scene!=='veluwe';
+ el('builderTools').open=true;
  el('demos').onclick=demoChooser;el('library').onclick=library;
  for(const id of ['builder','visitor','community'])el('nav-'+id).onclick=()=>activeTab(id);
  el('openGuide').onclick=()=>activeTab('visitor');
@@ -1652,7 +1729,7 @@ function boot(){
  el('close').onclick=dismiss;
  el('download').onclick=exportGuide;
  el('topicFilter').onchange=renderReports;el('statusFilter').onchange=renderReports;
- for(const m of modules){
+ for(const m of modules.filter(m=>!m.shared)){
   el('on-'+m.id).onclick=()=>toggle(m.id);
   el('research-'+m.id).onclick=()=>showResearch(m.id);
   el('edit-'+m.id).onclick=()=>setUpModule(m.id);
