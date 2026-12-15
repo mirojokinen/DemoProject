@@ -480,8 +480,17 @@ summary+*{margin-top:14px!important}
 .intChoices .intTheme{margin:0;padding:6px 0;border:0;border-bottom:1px solid var(--line)}
 .intTheme:last-child{border-bottom:0}
 
-.fieldAccess{padding:0 clamp(16px,4vw,36px);margin:10px 0}.fieldAccess a{color:var(--green);font-weight:600}.fieldAccess .i{width:15px;height:15px}
+.officialAccess{color:var(--green);font-weight:650}.officialAccess .i{width:15px;height:15px}
 
+.guidedStart{margin:0 0 16px}
+.guidedStart h2{margin:0 0 6px}
+.guidedStart p{margin:0;color:var(--muted)}
+.builderTools>summary{cursor:pointer;padding:14px 0;font-weight:650;color:var(--deep)}
+.builderTools[open]>summary{margin-bottom:10px}
+#community>.caseBox{margin:0 0 24px}
+.followUpLink{margin:16px clamp(16px,4vw,36px)}
+.caseFollowUp{margin:14px 0;max-width:70ch}
+.caseFollowUp p{margin:4px 0 10px}
 </style>
 </head>
 <body>
@@ -501,10 +510,16 @@ summary+*{margin-top:14px!important}
  <section id="builder" aria-labelledby="builderTitle">
   <div class="pageHead">
    <div><h1 id="builderTitle">Build your visitor site</h1>
-   <p>Start with a local priority or choose the modules for your visitor guide.</p></div>
+   <p>Turn a local priority into visitor advice and decide what to check afterwards.</p></div>
    <div class="demoButtons"><button class="quiet" id="help"><svg class="i" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0Z M9 9a3 3 0 1 1 4.7 2.45Q12 12.5 12 14 M12 17h.01"/></svg>How it works</button><button class="secondary" id="demos"><svg class="i" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 1 0 20 10 10 0 0 1 0-20Z M16.5 7.5l-3 6-6 3 3-6z"/></svg>Explore demos</button></div>
   </div>
-  <div class="intStart"><button class="primary" id="startIntake" aria-haspopup="dialog"><svg class="i" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M5 12h14 M12 5v14"/></svg>Set up your community</button><button class="quiet" id="manualModules">Choose modules myself <svg class="i" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button><button class="quiet" id="surveyCase" aria-haspopup="dialog"><svg class="i" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 6C8.5 4 5 4 2 5v14c3-1 6.5-1 10 1 3.5-2 7-2 10-1V5c-3-1-6.5-1-10 1v14"/></svg>Veluwe case</button></div>
+  <section class="caseBox guidedStart" aria-labelledby="guidedTitle">
+   <div><h2 id="guidedTitle">Try weekend arrivals in the Veluwe</h2>
+   <p>Follow a local parking concern from community review to visitor advice and follow-up.</p></div>
+   <button class="primary" id="startWeekend" aria-haspopup="dialog">Start Veluwe example</button>
+  </section>
+  <div class="intStart"><button class="secondary" id="startIntake" aria-haspopup="dialog"><svg class="i" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M5 12h14 M12 5v14"/></svg>Set up your community</button><button class="quiet" id="surveyCase" aria-haspopup="dialog"><svg class="i" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 6C8.5 4 5 4 2 5v14c3-1 6.5-1 10 1 3.5-2 7-2 10-1V5c-3-1-6.5-1-10 1v14"/></svg>Survey findings</button></div>
+  <details class="builderTools" id="builderTools"><summary>Choose modules and preview the guide</summary>
   <div class="columns">
    <section aria-labelledby="listTitle" class="moduleColumn">
     <div class="sectionBar"><h2 id="listTitle" tabindex="-1">Modules by theme</h2><span id="enabledCount" aria-live="polite"></span><button class="quiet" id="library" aria-haspopup="dialog"><svg class="i" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 6C8.5 4 5 4 2 5v14c3-1 6.5-1 10 1 3.5-2 7-2 10-1V5c-3-1-6.5-1-10 1v14"/></svg>Module library</button></div>
@@ -625,10 +640,12 @@ summary+*{margin-top:14px!important}
     <div class="metaRow"><button class="quiet" id="details"><svg class="i" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M14.5 5.5l4 4 M4 16L16.75 3.25a2.83 2.83 0 0 1 4 4L8 20l-5 1Z"/></svg>Edit site details</button><button class="quiet" id="download"><svg class="i" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 3v12 M6 10l6 6 6-6 M4 16v4h16v-4"/></svg>Download visitor site</button></div>
    </section>
   </div>
+  </details>
  </section>
  <section id="visitor" hidden aria-label="Visitor site">
   <div class="visitorPage">
    <div id="visitorBody"></div>
+   <button id="reviewWeekendFollowUp" class="secondary followUpLink" hidden>See what the community will check</button>
    <div class="shareObservation">
     <div><h2>Something changed?</h2><p>Leave a note for the community to review. Demo notes stay on this device.</p></div>
     <button class="primary" id="toReport"><svg class="i" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M5 12h14 M12 5v14"/></svg>Share an observation</button>
@@ -642,12 +659,13 @@ summary+*{margin-top:14px!important}
    <button id="openReport" class="primary"><svg class="i" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M5 12h14 M12 5v14"/></svg>Log an observation</button>
   </div>
   <section id="intProposals" class="intPanel" aria-label="Community priorities" hidden></section>
+  <section id="case" class="caseBox" aria-label="Community decision" hidden></section>
   <div id="noticeBox" class="paper" hidden>
    <h2>Log an observation</h2><p class="muted">For this demo, use sample information only. Leave out personal details and sensitive locations.</p>
    <div class="add-form" id="addForm"><div class="field"><label for="reportText">What did you notice?</label><input type="text" id="reportText" placeholder="e.g. The boardwalk is temporarily closed" maxlength="110"></div><div class="field"><label for="reportTopic">Topic</label><select id="reportTopic"><option value="access">Access & inclusion</option><option value="nature">Nature & seasons</option><option value="pressure">Visitor pressure</option><option value="livelihoods">Local livelihoods</option><option value="culture">Culture & local protocols</option><option value="custom">Community priority</option></select></div><div style="display:flex;gap:8px"><button class="btn small" id="submitReport">Add sample report</button><button class="btn ghost small" id="cancelReport">Cancel</button></div></div>
   </div>
   <div class="sectionBar"><h2>Active modules</h2><button class="quiet" id="backBuilder">Manage modules <svg class="i" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M4 12h16 M14 6l6 6-6 6"/></svg></button></div>
-  <div id="tracking" class="paper"></div><section id="case" class="caseBox" aria-label="Community decision" hidden></section>
+  <div id="tracking" class="paper"></div>
   <div class="sectionBar obsBar">
    <h2>Observations <span class="subcount" id="resultCount"></span></h2>
    <div class="filters">
@@ -685,15 +703,16 @@ const tile=k=>'<span class="tile t-'+k+'">'+icon(lookup(k).icon)+'</span>';
 const settingsKey='cg-demo-selection-1',memory=new Map();
 const scenes={
  veluwe:{
-  name:'The Veluwe',tag:'Forest & heath',focus:'Weekend crowds at the gate',k:'pressure',
-  where:'Village entrance',when:'Saturday mornings',voice:'A resident group reports that waiting walkers block the village entrance.',
-  owner:'Municipal visitor team',concern:'Neighbours worry that directing everyone to another entrance will move the queue to their street.',
-  proposal:'Meeting your group this weekend? Gather at the broad meeting area before the gate. Keep both entrances clear for people walking through.',
-  next:'Compare both entrances on four similar Saturdays. Ask neighbours whether crowding moved.',
+  name:'The Veluwe',tag:'Forest & heath',focus:'Weekend arrivals',k:'pressure',
+  where:'Village entrance and neighbouring street',when:'Busy weekends',voice:'Residents want to keep verges, gates and driveways clear on busy weekends.',
+  owner:'Resident representatives, municipality and land manager',concern:'Businesses need to remain reachable. Visitors need suitable parking, and neighbouring streets could face displaced pressure.',
+  proposal:'Use designated parking to keep the village entrance clear. Check current parking options before you leave.',
+  next:'Compare obstruction at the entrance and the next street on similar weekends. Ask residents whether they felt their concern was addressed.',
   story:'In autumn, locals often pause at the edge of the heath. A hoofprint in the sand can tell the story of a deer that passed before anyone arrived.',
   season:'Autumn on the heath',spots:['Woodland hide','Village entrance','Village shops'],
-  samples:{nature:[6,7,9,8],pressure:[9,7,5,4],culture:[4,6,6,7]},
-  choices:{fact:'Groups waiting in the gateway narrow the passage. Please meet away from the entrance.',care:'Leave a little room for the family arriving behind you. Meet your group away from the gate.',action:'Before setting out, agree on a meeting place away from the entrance. Leave space to pass.'}
+  samples:{nature:[6,7,9,8],culture:[4,6,6,7]},
+  choices:{fact:'Driveways are used throughout the day. Park in designated spaces and leave entrances clear.',care:'Help neighbours reach their homes. Leave gates and driveways clear when you park.',action:'Check current parking options before setting out, then use designated parking.'},
+   patches:{pressure:{title:'Plan your parking',text:'Check access information before travelling and keep residential entrances clear.',measure:'Minutes vehicles obstruct access per half hour',how:'Compare the village entrance and the next street during similar weekend periods, before and after the advice. Ask residents whether the response addressed their concern.',reading:'',review:'Confirm designated parking and step-free options with the operator. Ask neighbours, village businesses and visitors with different mobility needs to review the plan.'}}
  },
  reef:{
   name:'Coral Bay',tag:'Reef island · fictional',region:'Island coast · fictional community',
@@ -758,6 +777,7 @@ function switchScene(id){
  if(id!==scene){
   persistDemoState();memory.set(scene,state);scene=id;key=storeFor(scene);
   state=memory.get(scene)||loadLocal();reports=state.reports;
+  el('builderTools').open=id!=='veluwe';
   try{localStorage.setItem(settingsKey,id)}catch{}
  }
  el('statusFilter').value='all';el('topicFilter').value='all';
@@ -783,7 +803,9 @@ const intakeKeys = ['goal','where','affected','deciders','message','checks'];
 function restoreProposals(records){
  if(!Array.isArray(records))return [];
  return records.filter(p=>p && modules.some(m=>m.id===p.module) && typeof p.goal==='string' && p.goal.trim()).map(p=>{
-  const clean={module:p.module,status:p.status==='approved'?'approved':'pending'};
+  const clean={module:p.module,status:p.status==='approved'?'approved':p.status==='held'?'held':'pending'};
+  if(p.example==='weekend-arrivals')clean.example=p.example;
+  clean.decisionReason=typeof p.decisionReason==='string'?p.decisionReason:'';
   for(const key of intakeKeys)clean[key]=typeof p[key]==='string'?p[key]:'';
   clean.topics=concernTopics.filter(([k])=>p.topics?.includes?.(k)).map(([k])=>k);
   clean.barriers=obstacles.filter(([k])=>p.barriers?.includes?.(k)).map(([k])=>k);
@@ -803,8 +825,8 @@ const fieldworkPriorities={
   goal:'Keep access to homes clear while keeping village businesses reachable.',
   affected:'Neighbours, visitors with different mobility needs and village businesses',
   deciders:'Resident representatives, the municipality and the land manager',
-  message:'Before setting out, check the access information for the area you plan to visit. Use designated parking and leave verges, gates and driveways clear.',
-  checks:'Check parking and step-free options with the operator. Compare obstruction at the entrance and the next street during similar weekends.'
+  message:scenes.veluwe.proposal,
+  checks:'Confirm parking and step-free options with the operator. '+scenes.veluwe.next
  },
  habitat:{
   name:'Marked routes and habitat',where:'Where a marked path borders heathland or farmland',
@@ -823,6 +845,31 @@ const fieldworkPriorities={
   checks:'Ask providers whether they want to be listed and who might be left out. Review local benefits with workers as well as business owners.'
  }
 };
+function weekendProposalIndex(){
+ return state.proposals.findIndex(p=>p.example==='weekend-arrivals');
+}
+function openWeekendExample(){
+ if(scene!=='veluwe')switchScene('veluwe');
+ const index=weekendProposalIndex();
+ if(index>=0){
+  activeTab('community');
+  reviewIntake(index);
+  return;
+ }
+ const p={...fieldworkPriorities.pressure,topics:['pressure'],module:'pressure',barriers:['opportunity'],example:'weekend-arrivals'};
+ modal('Weekend arrivals','<p class="hint">Veluwe · Example informed by the survey</p>'+
+  '<h3>What residents raised</h3><p>'+esc(scenes.veluwe.voice)+'</p>'+
+  '<h3>What the community needs to weigh</h3><p>'+esc(scenes.veluwe.concern)+'</p>'+
+  '<div class="formEnd"><button class="quiet" id="editWeekendSetup">Edit proposal details</button><button class="primary" id="reviewWeekend">Review the proposal</button></div>');
+ el('editWeekendSetup').onclick=()=>intakeStart(p);
+ el('reviewWeekend').onclick=()=>{
+  state.proposals.push({...p,status:'pending'});
+  dismiss();apply();activeTab('community');reviewIntake(weekendProposalIndex());
+ };
+}
+function proposalStatus(p){
+ return p.status==='approved'?'Approved in this demo':p.status==='held'?'On hold':'Awaiting review';
+}
 function veluweCaseNotes(){
  const actions=Object.entries(fieldworkPriorities).map(([id,p])=>'<button class="secondary" id="caseStart-'+id+'">'+esc(p.name)+'</button>').join('');
  modal('The Veluwe case','<p>Fifteen people from 15 Veluwe localities answered the team survey. Their accounts helped us choose three possible priorities for this demo.</p>'+
@@ -830,7 +877,7 @@ function veluweCaseNotes(){
  '<h3>What follow-up should do</h3><p>Seven rarely or never felt heard, seven chose neutral or sometimes, and one had no opinion. Asked whether a shared platform would help, eight said definitely, five said maybe and two said no. Some favoured enforcement or existing reporting channels.</p>'+
  '<div class="soft"><h3>Try a local priority</h3><p>Open a suggested starting point, edit it and send it for review in this browser. The team drafted these examples. No community decision or trial outcome is implied.</p><div class="intStart">'+actions+'</div></div>');
  for(const [id,p] of Object.entries(fieldworkPriorities)){
-  el('caseStart-'+id).onclick=()=>intakeStart({...p,topics:[id],module:id,barriers:['unknown']});
+  el('caseStart-'+id).onclick=id==='pressure'?openWeekendExample:()=>intakeStart({...p,topics:[id],module:id,barriers:['unknown']});
  }
 }
 
@@ -879,30 +926,64 @@ function intakeShape(p,index){
 function showProposals(){
  const panel=el('intProposals');
  panel.hidden=!state.proposals.length;
- panel.innerHTML=panel.hidden?'':'<h2>Community priorities</h2>'+state.proposals.map((p,i)=>
-  '<article class="intRow"><div><small>'+esc(lookup(p.module).name)+' · '+(p.status==='approved'?'Approved':'Proposed')+'</small><h3>'+esc(p.goal)+'</h3></div><button class="secondary" id="intReview-'+i+'">'+(p.status==='approved'?'View decision':'Review proposal')+'</button></article>'
- ).join('');
+ const featured=scene==='veluwe'?weekendProposalIndex():-1;
+ const order=state.proposals.map((_,i)=>i);
+ if(featured>=0)order.unshift(...order.splice(featured,1));
+ panel.innerHTML=panel.hidden?'':'<h2>Community priorities</h2>'+order.map(i=>{
+  const p=state.proposals[i],weekend=i===featured;
+  const title=weekend?'Weekend arrivals':p.goal;
+  const followUp=weekend&&p.decisionReason?'<div class="caseFollowUp"><strong>Why this decision was made</strong><p>'+
+   esc(p.decisionReason)+'</p>'+(p.status==='approved'?'<strong>What to check next</strong><p>'+esc(p.checks||scenes.veluwe.next)+'</p>':'')+'</div>':'';
+  return '<article class="intRow"><div><small>'+esc(lookup(p.module).name)+' · '+proposalStatus(p)+'</small><h3>'+esc(title)+'</h3>'+
+   (weekend?'<p>'+esc(p.goal)+'</p>':'')+followUp+'</div><button class="'+(weekend?'primary':'secondary')+'" id="intReview-'+i+'">'+
+   (p.status==='approved'?'View decision':'Review proposal')+'</button></article>';
+ }).join('');
  state.proposals.forEach((p,i)=>el('intReview-'+i).onclick=()=>reviewIntake(i));
 }
 function reviewIntake(index){
- const p=state.proposals[index],pending=p.status==='pending',k=p.module;
+ const p=state.proposals[index],pending=p.status!=='approved',k=p.module,weekend=p.example==='weekend-arrivals';
  const info=(title,value)=>'<dt>'+esc(title)+'</dt><dd>'+esc(value||'Open for review')+'</dd>';
  const notes=info('Where and when',p.where)+info('Who is affected',p.affected)+info('Who can act or help decide',p.deciders)+
  info('Possible barriers',obstacles.filter(([key])=>p.barriers.includes(key)).map(([,s])=>s).join(', '))+info('Checks to make',p.checks);
- const body='<p class="hint">'+esc(lookup(k).name)+' · '+(pending?'Awaiting review':'Approved in this demo')+'</p><h3>Local goal</h3><p class="intGoal">'+esc(p.goal)+'</p><dl class="intNotes">'+notes+'</dl>'+
+ const context=weekend?'<p><strong>Who can act or help decide:</strong> '+esc(p.deciders||'Open for review')+'</p><details><summary>Location, affected groups and checks</summary><dl class="intNotes">'+notes+'</dl></details>':'<dl class="intNotes">'+notes+'</dl>';
+ const body='<p class="hint">'+esc(lookup(k).name)+' · '+proposalStatus(p)+'</p><h3>Local goal</h3><p class="intGoal">'+esc(p.goal)+'</p>'+context+
  '<div class="soft"><h3>Visitor advice</h3><p>'+esc(p.message||'No visitor action proposed yet.')+'</p></div>';
  const note=active(k)?'Approval replaces the current visitor advice for this module.':'Approval adds this module to the visitor guide.';
- modal('Community review',body+(pending?'<p class="hint">'+(p.message?note+' Only the visitor advice is published in this demo.':'Add visitor wording before approving. You can leave this proposal open.')+'</p><div class="formEnd"><button class="secondary" id="intRevise">Edit proposal</button><button class="primary" id="intApprove"'+(p.message?'':' disabled')+'>Approve visitor advice</button></div>':''));
+ const reason=weekend?pending?textField('intDecisionReason','Reason for the decision',p.decisionReason,500,false,2)+
+  '<p class="hint">For example, the advice protects home access while keeping shops reachable.</p>':
+  '<h3>Reason for the decision</h3><p>'+esc(p.decisionReason)+'</p>':'';
+ const actions=pending?'<p class="hint">'+(p.message?note:'Add visitor wording before approving.')+'</p><div class="formEnd">'+
+  '<button class="quiet" id="intRevise">Edit proposal</button>'+(weekend?'<button class="secondary" id="intHold">Hold for review</button>':'')+
+  '<button class="primary" id="intApprove"'+(p.message?'':' disabled')+'>'+(weekend?'Approve and open visitor guide':'Approve visitor advice')+'</button></div>':'';
+ modal(weekend?'Review weekend arrivals':'Community review',body+reason+actions);
  if(!pending)return;
  el('intRevise').onclick=()=>intakeStart({...p},index);
+ function recordReason(){
+  if(!weekend)return true;
+  const field=el('intDecisionReason');
+  field.value=field.value.trim();
+  field.required=true;
+  if(!field.reportValidity())return false;
+  p.decisionReason=field.value;
+  return true;
+ }
+ if(weekend)el('intHold').onclick=()=>{
+  if(!recordReason())return;
+  p.status='held';dismiss();apply('Proposal held for review.');activeTab('community');
+ };
  el('intApprove').onclick=()=>{
-  if(!p.message||p.status!=='pending')return;
+  if(!p.message||p.status==='approved'||!recordReason())return;
   const draft={...state.edits[k],text:p.message,reason:''};
+  if(weekend&&k==='pressure'){draft.title='Use designated parking';draft.reason=defaultReason(k);}
   if(k==='custom'&&!current(k).title)draft.title='Community guidance';
   state.edits[k]=draft;
   if(place().k===k&&state.decision==='trial')state.decision='hold';
   if(!active(k))state.chosen.push(k);
   p.status='approved';dismiss();apply('Advice approved for the demo visitor guide.');
+  if(weekend){
+   activeTab('visitor');
+   el('tip-'+k)?.focus();
+  }
  };
 }
 
@@ -913,9 +994,9 @@ const originalDraft=()=>({
  chosen:['nature','pressure','livelihoods'],edits:{},checks:{},
  reports:[
   {text:'We could hear people talking across the hide on Sunday afternoon.',topicKey:'nature',when:'Resident · sample',status:'Reviewing'},
-  {text:'A group waiting at the gate left little room to pass.',topicKey:'pressure',when:'Walker · sample',status:'New'},
+  {text:'Parked cars narrowed the village entrance on Saturday morning.',topicKey:'pressure',when:'Walker · sample',status:'New'},
   {text:'Could visitors check our workshop opening times before coming?',topicKey:'livelihoods',when:'Village maker · sample',status:'New'},
-  {text:'The entrance stayed clear when our group met away from the gate.',topicKey:'pressure',when:'Walking group · sample',status:'Addressed'},
+  {text:'A neighbour asked whether parking might shift to the next street.',topicKey:'pressure',when:'Neighbour · sample',status:'Reviewing'},
   {text:'The listening prompt helped our children enjoy the hide.',topicKey:'nature',when:'Family · sample',status:'Addressed'}
  ]
 });
@@ -928,7 +1009,7 @@ function loadLocal(){
   for(const name of ['name','region','intro','local'])if(typeof v[name]==='string')base[name]=v[name];
   base.proposals=restoreProposals(v.proposals);
   base.context=v.context!==false;
-  base.decision=['hold','trial'].includes(v.decision)?v.decision:'pending';
+  base.decision=scene!=='veluwe'&&['hold','trial'].includes(v.decision)?v.decision:'pending';
   if(typeof v.decisionNote==='string')base.decisionNote=v.decisionNote;
   if(typeof v.owner==='string'&&v.owner.trim())base.owner=v.owner;
   if(v.sourceId==='file'||v.sourceId==='hide'||Object.hasOwn(scenes,v.sourceId))base.sourceId=v.sourceId;
@@ -1003,7 +1084,7 @@ const visitorFields={
    ['By bike','Ride from the village','Agree on a meeting place before you arrive. Check the signs for cycling routes and leave the entrance clear when you stop.','If the racks are full, ask at the entrance about other cycle parking.'],
    ['With children','A walk for young explorers','Try a five-senses walk. Find three colours, two birdsongs and one footprint without leaving the path.','If the hide is full, play the listening game outside, away from the doorway.']
   ],
-  notes:{nature:'Sound carries in a small hide. A quiet opening gives other visitors a chance to hear birds and rustling leaves.',pressure:'The same entrance serves neighbours, walkers and cyclists. A group waiting in the gateway can block the whole path.',culture:'A shared location can lead many people to one resting place. A photo of a print can tell the story without revealing where it was found.'}
+  notes:{nature:'Sound carries in a small hide. A quiet opening gives other visitors a chance to hear birds and rustling leaves.',pressure:'Keeping entrances clear helps residents and businesses stay reachable on busy weekends.',culture:'A shared location can lead many people to one resting place. A photo of a print can tell the story without revealing where it was found.'}
  },
  reef:{
   prompt:'What brings you to the bay?',seed:'Along the waterfront',update:'Fishing crews and visitor boats share the landing in the morning. Wait away from the water’s edge until your guide calls you.',
@@ -1041,21 +1122,22 @@ function publicGuide(compact=false,standalone=false){
  const h=compact?'h2':'h1',t=compact?'h3':'h2',show=enabled(),full=!compact&&state.context&&show.length>0;
  const lead=state.region?'<p class="region">'+icon('pin')+'<span>'+esc(state.region)+'</span></p>':'';
  const items=show.map(m=>{
-  const trial=state.decision==='trial'&&m.id===place().k;
+  const trial=scene!=='veluwe'&&state.decision==='trial'&&m.id===place().k;
   const why=trial?defaultReason(m.id):reasonFor(m.id);
+  const official=!compact&&scene==='veluwe'&&m.id==='pressure'?
+   '<p><a class="officialAccess" href="'+veluweAccessUrl+'" target="_blank" rel="noopener noreferrer">Official Veluwezoom / Posbank access and parking '+icon('external')+'</a></p>':'';
   const reason=!compact&&why?'<details class="tipReason"><summary>Why we ask</summary><p>'+esc(why)+'</p></details>':'';
-  return '<article class="snippet"'+(compact?'':' id="tip-'+m.id+'" tabindex="-1"')+'>'+tile(m.id)+'<div><'+t+'>'+esc(m.title)+'</'+t+'><p>'+esc(trial?place().proposal:m.text)+'</p>'+reason+'</div></article>';
+  return '<article class="snippet"'+(compact?'':' id="tip-'+m.id+'" tabindex="-1"')+'>'+tile(m.id)+'<div><'+t+'>'+esc(m.title)+'</'+t+'><p>'+esc(trial?place().proposal:m.text)+'</p>'+official+reason+'</div></article>';
  }).join('');
  const empty=compact?'Switch on a module to add visitor advice.':'No visitor tips have been added yet.';
  const intro=state.intro?'<p class="intro">'+esc(state.intro)+'</p>':'';
  const cover='<div class="cover land-'+scene+(state.art?'':' plain')+'">'+lead+'<'+h+'>'+esc(state.name)+'</'+h+'>'+(compact?'':intro)+'</div>';
  if(compact)return cover+'<div class="guideContent">'+intro+'<div class="snippets">'+(items||'<p class="empty">'+empty+'</p>')+'</div>'+(state.art?photoCredit(scene):'')+'</div>';
  const c=visitorFields[scene];
- const note=full&&active('pressure')?'<div class="visitorNote">'+icon('info')+'<div><strong>'+esc(c.seed)+'</strong><p>'+esc(c.update)+'</p></div></div>':'';
- const accessLink=scene==='veluwe'&&full&&active('pressure')?'<p class="fieldAccess"><a href="'+veluweAccessUrl+'" target="_blank" rel="noopener noreferrer">Veluwezoom / Posbank access and parking · Natuurmonumenten '+icon('external')+'</a></p>':'';
+ const note=full&&scene!=='veluwe'&&active('pressure')?'<div class="visitorNote">'+icon('info')+'<div><strong>'+esc(c.seed)+'</strong><p>'+esc(c.update)+'</p></div></div>':'';
  const extra=full?localExtras():'';
  const links=items?'<div class="guideLinks"><a href="#visitorTips">Local tips</a>'+(full?'<a href="#visitIdeas">Plan a visit</a>':'')+(extra?'<a href="#localMap">Map &amp; story</a>':'')+'</div>':'';
- return '<div class="guideMast"><span class="guideTag">'+icon('compass')+'Community guide · Demo</span>'+links+'</div>'+cover+note+accessLink+
+ return '<div class="guideMast"><span class="guideTag">'+icon('compass')+'Community guide · Demo</span>'+links+'</div>'+cover+note+
   '<section id="visitorTips" class="guideContent">'+(items?'<div class="snippets">'+items+'</div>':'<p class="empty">'+empty+'</p>')+'</section>'+
   (full?visitIdeas():'')+extra+(state.art?photoCredit(scene):'');
 }
@@ -1078,6 +1160,9 @@ function draw(){
  }
  el('preview').innerHTML=publicGuide(true);
  el('visitorBody').innerHTML=publicGuide();
+ const weekend=scene==='veluwe'&&state.proposals[weekendProposalIndex()];
+ el('reviewWeekendFollowUp').hidden=!(weekend?.status==='approved'&&active(weekend.module)&&current(weekend.module).text===weekend.message);
+ el('startWeekend').textContent=weekend?'Continue Veluwe example':'Start Veluwe example';
  el('dashIntro').textContent=state.name+' · Track observations and checks for your selected modules.';
  el('download').disabled=!enabled().length;
  el('download').title=enabled().length?'Download a standalone HTML guide with public content only':'Choose at least one module first';
@@ -1164,7 +1249,7 @@ function settings(){
  };
 }
 function help(){
- modal('How it works','<h3>1. Choose your modules</h3><p>Use Set up your community to propose a local priority for review. Or choose modules yourself. Choose Module library to compare approaches, adapt a template or share a lesson by file. Open Explore demos to try a different place. Each example saves separately. Use the switches to pick what matters here. Research opens the evidence and its limits. Edit changes the wording and what you track.</p><h3>2. Check the visitor site</h3><p>Open the site to see the advice visitors would read. Download a standalone copy from the builder. Your private notes stay out of it.</p><h3>3. Review the dashboard</h3><p>Choose Review decision to try a resident proposal in the visitor site or put it on hold. Log observations, follow up and record a check for each topic. Turning a module off hides its data until you enable it again.</p><div class="soft"><p>This is a single-browser demo with fictional examples. Everyone using this copy can see all three views. Edits stay in your browser. Cover photos load from Wikimedia Commons.</p></div><div class="formEnd"><div><button class="primary" id="done">Got it</button></div></div>');
+ modal('How it works','<h3>Try the Veluwe example</h3><p>Read the concern, review the proposal in the dashboard and open the resulting visitor advice. Return to the dashboard to see what the community would check.</p><h3>Build your own guide</h3><p>Start with a local priority or choose modules directly. Use Research to see the evidence, and Edit to adapt the guidance and measures.</p><p class="hint">Examples are fictional and changes stay in this browser.</p><div class="formEnd"><button class="primary" id="done">Got it</button></div>');
  el('done').onclick=dismiss;
 }
 function lastCheck(k){
@@ -1193,7 +1278,7 @@ function renderReports(){
   return '<div class="track"><div class="moduleName">'+tile(k)+'<div>'+esc(label(k))+'<span class="reportTally">'+(m.theme?esc(m.theme)+' · ':'')+pending+' open · '+sum.length+' total</span></div></div><div class="trackBody"><span class="miniLabel">Indicator</span>'+esc(m.measure||'Choose an indicator in Dashboard settings.')+'</div><div class="reading"><span class="miniLabel">Latest reading</span><b>'+esc(read.value||'No reading yet')+'</b><small>'+esc(read.date)+'</small><button class="history" data-past="'+k+'" aria-label="History for '+esc(label(k))+'">History '+icon('arrow')+'</button></div><button class="secondary" data-check="'+k+'">'+(m.measure?'Record check':'Set indicator')+'</button></div>';
  }).join('');
  el('tracking').innerHTML=rows?'<div class="track trackHead"><span>Module</span><span>What to track</span><span>Latest reading</span><span aria-hidden="true"></span></div>'+rows:'<div class="empty"><p>Choose modules in the site builder to start tracking local priorities.</p><button class="secondary" id="startBuilder">Choose modules</button></div>';
- if(!rows)el('startBuilder').onclick=()=>activeTab('builder');
+ if(!rows)el('startBuilder').onclick=()=>{el('builderTools').open=true;activeTab('builder');el('listTitle').focus();};
  el('tracking').querySelectorAll('[data-past]').forEach(b=>b.onclick=()=>showHistory(b.dataset.past));
  el('tracking').querySelectorAll('[data-check]').forEach(b=>b.onclick=()=>recordCheck(b.dataset.check));
  const filter=el('topicFilter'),prev=filter.value;
@@ -1290,7 +1375,7 @@ function library(){
  exchangeView('Module library','<p>Compare what communities tried, then adapt a template for '+esc(state.name)+'. The examples are fictional. Each module links to its research separately.</p><button class="secondary" id="browseThemes">Browse modules by Triple Bottom Line theme</button><div class="libraryGrid">'+cards+'</div><details class="exchangeImport"><summary>Import a module or lesson from a file</summary><div class="field"><label for="importFile">Common Ground JSON file</label><input id="importFile" type="file" accept=".json,application/json"><p class="hint">Review the file before saving. Imports stay in this browser.</p><p id="fileStatus" class="warning" role="status"></p></div></details><div class="shelfFoot"><p class="hint">No shared server. You can exchange files by choice.</p><button class="primary" id="newLesson">'+icon('plus')+'Add a lesson</button></div>');
  el('pane').querySelectorAll('[data-compare]').forEach(b=>b.onclick=()=>compareLessons(b.dataset.compare));
  el('pane').querySelectorAll('[data-template]').forEach(b=>b.onclick=()=>useTemplate(entryModule(b.dataset.template),b.dataset.template));
- el('browseThemes').onclick=()=>{dismiss();activeTab('builder');el('listTitle').focus()};
+ el('browseThemes').onclick=()=>{dismiss();el('builderTools').open=true;activeTab('builder');el('listTitle').focus()};
  el('newLesson').onclick=()=>lessonEditor(({veluwe:'veluwe',reef:'reef',heritage:'heritage'})[scene]);
  const pick=el('importFile');
  pick.onchange=async()=>{
@@ -1373,11 +1458,15 @@ function attachWording(k){
 const statusText={pending:'Awaiting review',trial:'Trial in guide',hold:'On hold'};
 function decisionPanel(){
  const s=place(),panel=el('case');
- panel.hidden=!active(s.k);
+ panel.hidden=scene==='veluwe'?weekendProposalIndex()>=0:!active(s.k);
  if(panel.hidden){panel.innerHTML='';return}
- panel.innerHTML='<div class="caseText"><div class="caseTag">Community decision · fictional example</div><h2>'+esc(s.focus)+'</h2><p>'+esc(s.voice)+'</p>'+(scene==='veluwe'?'<button class="quiet" id="dashboardSurveyCase">Explore survey priorities</button>':'')+'<p class="caseMeta">'+esc(state.owner)+' · '+statusText[state.decision]+'</p></div><button class="secondary" id="reviewCase">Review decision '+icon('arrow')+'</button>';
+ if(scene==='veluwe'){
+  panel.innerHTML='<div class="caseText"><h2>Weekend arrivals</h2><p>Start the Veluwe example to review the parking proposal.</p></div><button class="secondary" id="dashboardWeekend">Start Veluwe example</button>';
+  el('dashboardWeekend').onclick=openWeekendExample;
+  return;
+ }
+ panel.innerHTML='<div class="caseText"><div class="caseTag">Community decision · fictional example</div><h2>'+esc(s.focus)+'</h2><p>'+esc(s.voice)+'</p>'+'<p class="caseMeta">'+esc(state.owner)+' · '+statusText[state.decision]+'</p></div><button class="secondary" id="reviewCase">Review decision '+icon('arrow')+'</button>';
  el('reviewCase').onclick=reviewCase;
- if(scene==='veluwe')el('dashboardSurveyCase').onclick=veluweCaseNotes;
 }
 function reviewCase(){
  const s=place();
@@ -1434,11 +1523,16 @@ function followUp(r){
 function boot(){
  el('surveyCase').onclick=veluweCaseNotes;
  el('startIntake').onclick=()=>intakeStart();
- el('manualModules').onclick=()=>el('listTitle').focus();
+ el('startWeekend').onclick=openWeekendExample;
+ el('reviewWeekendFollowUp').onclick=()=>{
+  activeTab('community');
+  el('intReview-'+weekendProposalIndex())?.focus();
+ };
+ el('builderTools').open=scene!=='veluwe';
  el('demos').onclick=demoChooser;el('library').onclick=library;
  for(const id of ['builder','visitor','community'])el('nav-'+id).onclick=()=>activeTab(id);
  el('openGuide').onclick=()=>activeTab('visitor');
- el('backBuilder').onclick=()=>activeTab('builder');
+ el('backBuilder').onclick=()=>{el('builderTools').open=true;activeTab('builder');el('listTitle').focus();};
  for(const k of ['details','siteSettings','placeButton'])el(k).onclick=settings;
  el('help').onclick=help;
  el('close').onclick=dismiss;
@@ -1459,7 +1553,7 @@ function boot(){
  // Links open the requested view without modifying the current local community.
  if(window.location?.search){
   const view=new URLSearchParams(window.location.search).get('view');
-  if(view==='veluwe'){if(scene!=='veluwe')switchScene('veluwe');veluweCaseNotes()}
+  if(view==='veluwe'&&scene!=='veluwe')switchScene('veluwe');
   if(view==='visitor')activeTab('visitor');
   if(view==='library')library();
   if(view==='intake')intakeStart();
