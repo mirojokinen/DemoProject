@@ -491,6 +491,11 @@ summary+*{margin-top:14px!important}
 .followUpLink{margin:16px clamp(16px,4vw,36px)}
 .caseFollowUp{margin:14px 0;max-width:70ch}
 .caseFollowUp p{margin:4px 0 10px}
+.proposalVotes{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
+.proposalVotes [aria-pressed="true"]{background:var(--deep);color:white}
+.proposalCard{padding:18px 0;border-top:1px solid var(--line)}
+.proposalCard h3{margin:8px 0}
+.proposalCard>p{max-width:65ch}
 .entryChoices{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin:32px 0}
 .entryCard{padding:32px}.entryCard h2{margin:0 0 12px}.entryCard p{margin-bottom:24px;color:var(--muted)}
 @media(max-width:680px){.entryChoices{grid-template-columns:1fr;gap:16px}.entryCard{padding:24px}}
@@ -530,7 +535,7 @@ summary+*{margin-top:14px!important}
   </section>
   <div class="intStart"><button class="secondary" id="startIntake" aria-haspopup="dialog"><svg class="i" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M5 12h14 M12 5v14"/></svg>Add a local priority</button><button class="quiet" id="surveyCase" aria-haspopup="dialog"><svg class="i" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 6C8.5 4 5 4 2 5v14c3-1 6.5-1 10 1 3.5-2 7-2 10-1V5c-3-1-6.5-1-10 1v14"/></svg>Survey findings</button></div>
   <details class="builderTools" id="builderTools"><summary>Choose modules and preview the guide</summary>
-  <p class="hint">A module is one topic for your guide. Select <strong>Use this template</strong> to adapt the example and choose who approves it. Use the switch to preview it in this browser.</p>
+  <p class="hint">A module is one topic for your guide. Select <strong>Use this template</strong> to adapt the example and share it for community feedback. Use the switch to preview it in this browser.</p>
   <div class="columns">
    <section aria-labelledby="listTitle" class="moduleColumn">
     <div class="sectionBar"><h2 id="listTitle" tabindex="-1">Modules by theme</h2><span id="enabledCount" aria-live="polite"></span><button class="quiet" id="library" aria-haspopup="dialog"><svg class="i" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 6C8.5 4 5 4 2 5v14c3-1 6.5-1 10 1 3.5-2 7-2 10-1V5c-3-1-6.5-1-10 1v14"/></svg>Module library</button></div>
@@ -782,7 +787,7 @@ function sceneDraft(){
  if(scene==='own')return {name:'Your community',region:'',intro:'',art:false,sharing:false,local:'',chosen:[],edits:{},checks:{},reports:[],proposals:[],history:{},decision:'pending',decisionNote:'',owner:'',context:false,sourceId:''};
  const s=place(),d=originalDraft();
  if(s.selected){
-  Object.assign(d,{name:s.name,region:s.region,intro:s.intro,chosen:[...s.selected],local:s.owner+' convenes a review with residents and local guides. Anyone can ask the group to revisit a decision.',reports:s.observations.map(([topicKey,text,by],i)=>({topicKey,text,when:by+' · sample',status:['Reviewing','New','Addressed'][i]}))});
+  Object.assign(d,{name:s.name,region:s.region,intro:s.intro,chosen:[...s.selected],local:'Community members discuss proposed advice and choose when to publish it. Anyone can ask for a proposal to be revisited.',reports:s.observations.map(([topicKey,text,by],i)=>({topicKey,text,when:by+' · sample',status:['Reviewing','New','Addressed'][i]}))});
  }
  return {...d,proposals:[],history:{},decision:'pending',decisionNote:'',owner:s.owner,context:true,sourceId:''};
 }
@@ -814,7 +819,7 @@ const obstacles = [
  ['motivation','Habits, preferences or reasons to act'],
  ['unknown','We don’t know yet']
 ];
-const intakeKeys = ['goal','where','affected','deciders','reviewer','message','messageReason','checks'];
+const intakeKeys = ['goal','where','affected','deciders','message','messageReason','checks'];
 function restoreProposals(records){
  if(!Array.isArray(records))return [];
  return records.filter(p=>p && modules.some(m=>m.id===p.module) && typeof p.goal==='string' && p.goal.trim()).map(p=>{
@@ -822,7 +827,9 @@ function restoreProposals(records){
   if(p.example==='weekend-arrivals')clean.example=p.example;
   clean.decisionReason=typeof p.decisionReason==='string'?p.decisionReason:'';
   for(const key of intakeKeys)clean[key]=typeof p[key]==='string'?p[key]:'';
-  if(clean.example&&clean.status==='pending'&&!clean.reviewer)clean.reviewer=fieldworkPriorities.pressure.reviewer;
+  if(['veluwe','reef','heritage'].includes(p.demoScene))clean.demoScene=p.demoScene;
+  clean.vote=[-1,1].includes(p.vote)?p.vote:0;
+  clean.voteNote=typeof p.voteNote==='string'?p.voteNote:'';
   clean.topics=concernTopics.filter(([k])=>p.topics?.includes?.(k)).map(([k])=>k);
   clean.barriers=obstacles.filter(([k])=>p.barriers?.includes?.(k)).map(([k])=>k);
   return clean;
@@ -840,7 +847,6 @@ const fieldworkPriorities={
   name:'Weekend arrivals',where:'A village entrance and the next residential street on busy weekends',
   goal:'Keep access to homes clear while keeping village businesses reachable.',
   affected:'Neighbours, visitors with different mobility needs and village businesses',
-  reviewer:'Community guide editors (example)',
   deciders:'Neighbours, village businesses and visitors with different access needs. Ask the land manager or municipality to confirm the rules they are responsible for.',
   messageReason:'Keeping entrances clear helps residents and businesses stay reachable on busy weekends.',
   message:scenes.veluwe.proposal,
@@ -850,7 +856,6 @@ const fieldworkPriorities={
   name:'Marked routes and habitat',where:'Where a marked path borders heathland or farmland',
   goal:'Help visitors stay on permitted routes near habitats and working land.',
   affected:'Walkers, farmers, nearby residents and nature volunteers',
-  reviewer:'Community guide editors (example)',
   deciders:'Landowners, the land manager and people who use the route',
   message:'Follow marked paths and signs at gates. If your navigation app suggests a closed path or a route across private land, return to the marked route.',
   checks:'Check the access boundary with the manager and landowner. Agree who can request a correction to an inaccurate route without publicising sensitive sites.'
@@ -859,7 +864,6 @@ const fieldworkPriorities={
   name:'Village livelihoods',where:'Village centres during quieter and busier periods',
   goal:'Help visits support the local services that residents use throughout the year.',
   affected:'Residents, young workers and independent village businesses',
-  reviewer:'Community guide editors (example)',
   deciders:'Workers, independent providers and resident representatives',
   message:'Planning a lunch stop or a bike repair? Check a village provider’s own opening times before travelling and ask whether you can book directly.',
   checks:'Ask providers whether they want to be listed and who might be left out. Review local benefits with workers as well as business owners.'
@@ -880,7 +884,7 @@ function openWeekendExample(){
  modal('Weekend arrivals','<p class="hint">Veluwe · Example informed by the survey</p>'+
   '<h3>What residents raised</h3><p>'+esc(scenes.veluwe.voice)+'</p>'+
   '<h3>What the community needs to weigh</h3><p>'+esc(scenes.veluwe.concern)+'</p>'+
-  '<h3>Who decides?</h3><p>In this example, the community guide editors decide what the guide says. They ask residents, businesses and visitors about access needs and check official parking rules with the land manager or municipality.</p>'+
+  '<h3>Community discussion</h3><p>Members can support or oppose the proposal and explain their views. The community chooses when to publish the advice after considering the feedback and checking current parking rules.</p>'+
   '<div class="formEnd"><button class="quiet" id="editWeekendSetup">Edit proposal details</button><button class="primary" id="reviewWeekend">Review the proposal</button></div>');
  el('editWeekendSetup').onclick=()=>intakeStart(p);
  el('reviewWeekend').onclick=()=>{
@@ -889,7 +893,7 @@ function openWeekendExample(){
  };
 }
 function proposalStatus(p){
- return p.status==='approved'?'Approved in this demo':p.status==='held'?'On hold':'Awaiting review';
+ return p.status==='approved'?'In visitor guide':p.status==='held'?'Discussion paused':'Open for community feedback';
 }
 function veluweCaseNotes(){
  const actions=Object.entries(fieldworkPriorities).map(([id,p])=>'<button class="secondary" id="caseStart-'+id+'">'+esc(p.name)+'</button>').join('');
@@ -920,14 +924,12 @@ function setUpModule(k){
  intakeStart({module:k,topics:k==='custom'?[]:[k],barriers:[]});
 }
 function intakeStart(p={topics:[],barriers:[]},index=-1){
- p={reviewer:scene==='own'?state.reviewer||'':'',...p};
  const topic=p.module?'<p class="intGoal">'+esc(lookup(p.module).name)+'</p>':'';
  const selected='<fieldset class="intChoices"><legend>Which topics fit? Select any.</legend>'+intakeThemes(p.topics)+'</fieldset>';
  const body='<p class="hint">Step 1 of 2 · Use group or role names in this demo.</p>'+topic+
   textField('intGoal','What do you want to improve?',p.goal,180,true,2)+
   '<p class="hint">For example, keep village driveways clear on busy weekends.</p>'+
-  textField('intReviewer','Who has the final say on this visitor advice?',p.reviewer,120)+
-  '<p class="hint">For example, your village guide editors. You can save a draft before choosing who will approve it.</p>'+
+
   (p.module?'<details><summary>Change topic</summary>'+selected+'</details>':selected)+
   '<details'+(p.where||p.affected||p.deciders?' open':'')+'><summary>Add a location and people to ask</summary>'+
   textField('intWhere','Where and when does this matter?',p.where,220)+
@@ -936,7 +938,7 @@ function intakeStart(p={topics:[],barriers:[]},index=-1){
   '<p class="hint">If your advice refers to access or closures, check the current rules with the organisation that manages them.</p></details>';
  const edit=p.module&&index<0&&!p.example?'<button class="quiet" type="button" id="editModulePreview">Adjust preview only</button>':'';
  formDialog('Set up visitor advice',body,'Write visitor advice',()=>{
-  intakeShape({...p,goal:el('intGoal').value.trim(),reviewer:el('intReviewer').value.trim(),where:el('intWhere').value.trim(),affected:el('intAffected').value.trim(),deciders:el('intDeciders').value.trim(),topics:checkedKeys(concernTopics,'topic-')},index);
+  intakeShape({...p,goal:el('intGoal').value.trim(),where:el('intWhere').value.trim(),affected:el('intAffected').value.trim(),deciders:el('intDeciders').value.trim(),topics:checkedKeys(concernTopics,'topic-')},index);
  },edit);
  if(edit)el('editModulePreview').onclick=()=>editModule(p.module);
 }
@@ -957,10 +959,11 @@ function intakeShape(p,index){
   textField('intChecks','What will you check to see if it helps? (optional)',p.checks,500,false,2)+
   '<details><summary>See an example of a check</summary><p id="intCheckExample"></p></details>'+
   '<details><summary>What might get in the way?</summary><fieldset class="intChoices"><legend class="sr">Possible barriers</legend>'+checksMarkup(obstacles,'barrier-',p.barriers)+'</fieldset></details>';
- formDialog('Write visitor advice',body,'Save for review',()=>{
+ formDialog('Write visitor advice',body,'Share for community feedback',()=>{
   const result={...readFields(),status:'pending'};
+  if(index>=0&&state.proposals[index].message!==result.message){result.vote=0;result.voteNote='';}
   if(index<0)state.proposals.push(result);else state.proposals[index]=result;
-  dismiss();apply('Proposal saved. Review it in the dashboard.');activeTab('community');
+  dismiss();apply('Proposal shared for feedback in this browser.');activeTab('community');
  },'<button class="quiet" type="button" id="intBack">Back</button>');
  const select=el('intModule');
  select.value=p.module||suggestions[0];
@@ -984,79 +987,104 @@ function intakeShape(p,index){
  el('intBack').onclick=()=>intakeStart(readFields(),index);
 }
 
+let demoMember=false;
+function voteButtons(p,index){
+ return '<div class="proposalVotes" aria-label="Votes on '+esc(p.goal)+'">'+
+  '<button class="secondary" data-vote-up="'+index+'" aria-pressed="'+(p.vote===1)+'"'+(demoMember?'':' disabled')+'>Upvote · '+(p.vote===1?1:0)+'</button>'+
+  '<button class="secondary" data-vote-down="'+index+'" aria-pressed="'+(p.vote===-1)+'"'+(demoMember?'':' disabled')+'>Downvote · '+(p.vote===-1?1:0)+'</button></div>';
+}
+function attachVotes(container,afterVote=()=>{}){
+ for(const [attribute,direction] of [['data-vote-up',1],['data-vote-down',-1]]){
+  container.querySelectorAll('['+attribute+']').forEach(button=>button.onclick=()=>{
+   if(!demoMember)return;
+   const proposal=state.proposals[Number(button.getAttribute(attribute))];
+   if(container===el('pane')){
+    proposal.voteNote=el('voteNote').value.trim();
+    proposal.decisionReason=el('publicationNote').value.trim();
+   }
+   proposal.vote=proposal.vote===direction?0:direction;
+   apply();
+   afterVote();
+  });
+ }
+}
 function showProposals(){
  const panel=el('intProposals');
  panel.hidden=!state.proposals.length;
  const featured=scene==='veluwe'?weekendProposalIndex():-1;
  const order=state.proposals.map((_,i)=>i);
  if(featured>=0)order.unshift(...order.splice(featured,1));
- panel.innerHTML=panel.hidden?'':'<h2>Community priorities</h2>'+order.map(i=>{
-  const p=state.proposals[i],weekend=i===featured;
-  const title=weekend?'Weekend arrivals':p.goal;
-  const followUp=p.decisionReason&&p.status!=='pending'?'<div class="caseFollowUp"><strong>Why this decision was made</strong><p>'+
-   esc(p.decisionReason)+'</p>'+(p.status==='approved'?'<strong>What to check next</strong><p>'+esc(p.checks||scenes.veluwe.next)+'</p>':'')+'</div>':'';
-  return '<article class="intRow"><div><small>'+esc(lookup(p.module).name)+' · '+proposalStatus(p)+'</small><h3>'+esc(title)+'</h3>'+
-   (weekend?'<p>'+esc(p.goal)+'</p>':'')+
-   '<p><strong>'+(p.status==='pending'?'Proposed reviewer':'Decision by')+':</strong> '+esc(p.reviewer||(p.status==='pending'?'To be agreed':'Role was not recorded'))+'</p>'+followUp+'</div><button class="'+(weekend?'primary':'secondary')+'" id="intReview-'+i+'">'+
-   (p.status==='approved'?'View decision':'Review proposal')+'</button></article>';
- }).join('');
+ panel.innerHTML=panel.hidden?'':'<h2>Community proposals</h2>'+
+  '<label class="tick"><input id="demoMember" type="checkbox"'+(demoMember?' checked':'')+'>Try voting as a community member</label>'+
+  '<p class="hint">Local demo of one registered member. Votes and comments stay in this browser. Select a vote again to remove it.</p>'+
+  order.map(i=>{
+   const p=state.proposals[i],weekend=i===featured;
+   const followUp=p.status==='approved'?'<div class="caseFollowUp">'+
+    (p.decisionReason?'<strong>Publication note</strong><p>'+esc(p.decisionReason)+'</p>':'')+
+    (p.checks?'<strong>What to check next</strong><p>'+esc(p.checks)+'</p>':'')+'</div>':'';
+   return '<article class="proposalCard"><small>'+esc(lookup(p.module).name)+' · '+proposalStatus(p)+'</small>'+
+    '<h3>'+esc(weekend?'Weekend arrivals':p.goal)+'</h3>'+voteButtons(p,i)+
+    (p.voteNote?'<p><strong>Member comment (demo)</strong></p><p>'+esc(p.voteNote)+'</p>':'')+
+    followUp+'<button class="secondary" id="intReview-'+i+'">Discuss proposal</button></article>';
+  }).join('');
+ if(panel.hidden)return;
+ el('demoMember').onchange=()=>{
+  demoMember=el('demoMember').checked;
+  showProposals();
+ };
+ attachVotes(panel);
  state.proposals.forEach((p,i)=>el('intReview-'+i).onclick=()=>reviewIntake(i));
 }
 function reviewIntake(index){
- const p=state.proposals[index],pending=p.status!=='approved',k=p.module,weekend=p.example==='weekend-arrivals';
+ const p=state.proposals[index],k=p.module,weekend=p.example==='weekend-arrivals';
  const notes=[['Where and when',p.where],['People affected',p.affected],['People to ask',p.deciders],
   ['Possible barriers',obstacles.filter(([key])=>p.barriers.includes(key)).map(([,label])=>label).join(', ')],
   ['What to check',p.checks]].filter(([,value])=>value).map(([title,value])=>'<dt>'+esc(title)+'</dt><dd>'+esc(value)+'</dd>').join('');
- const who=pending?textField('intDecisionReviewer','Who is making this decision for the guide?',p.reviewer,120,true)+
-  '<p class="hint">Use the role or group the community has agreed can approve the wording. Official rules stay with the organisation that sets them.</p>':
-  '<p><strong>Decision by:</strong> '+esc(p.reviewer||'Role was not recorded')+'</p>';
- const body='<p class="hint">'+esc(lookup(k).name)+' · '+proposalStatus(p)+'</p><h3>Local goal</h3><p class="intGoal">'+esc(p.goal)+'</p>'+
+ const body='<p class="hint">'+esc(lookup(k).name)+' · '+proposalStatus(p)+'</p>'+
+  '<h3>Local goal</h3><p>'+esc(p.goal)+'</p>'+
   (notes?'<details><summary>People, location and checks</summary><dl class="intNotes">'+notes+'</dl></details>':'')+
-  '<div class="soft"><h3>Visitor advice</h3><p>'+esc(p.message||'No visitor action proposed yet.')+'</p>'+
-  (p.messageReason?'<p>'+esc(p.messageReason)+'</p>':'')+'</div>'+who;
- const note=p.message?'Approval puts this wording in the visitor guide in this browser.':'Add visitor wording before approving.';
- const reason=pending?textField('intDecisionReason','Reason for the decision',p.decisionReason,500,true,2):
-  '<h3>Reason for the decision</h3><p>'+esc(p.decisionReason||'No reason was recorded.')+'</p>';
- const actions=pending?'<p class="hint">'+note+'</p><div class="formEnd">'+
-  '<button class="quiet" id="intRevise">Edit proposal</button><button class="secondary" id="intHold">Hold for review</button>'+
-  '<button class="primary" id="intApprove"'+(p.message?'':' disabled')+'>'+(weekend?'Approve and open visitor guide':'Approve visitor advice')+'</button></div>':'';
- modal(weekend?'Review weekend arrivals':'Review visitor advice',body+reason+actions);
- if(!pending)return;
- el('intRevise').onclick=()=>intakeStart({...p},index);
- function recordDecision(){
-  const reviewer=el('intDecisionReviewer'),reason=el('intDecisionReason');
-  reviewer.value=reviewer.value.trim();
-  reason.value=reason.value.trim();
-  if(!reviewer.reportValidity()||!reason.reportValidity())return false;
-  p.reviewer=reviewer.value;
-  if(scene==='own')state.reviewer=reviewer.value;
-  p.decisionReason=reason.value;
-  return true;
- }
- el('intHold').onclick=()=>{
-  if(!recordDecision())return;
-  p.status='held';dismiss();apply('Proposal held for review.');activeTab('community');
+  '<div class="soft"><h3>Proposed visitor advice</h3><p>'+esc(p.message||'Add visitor wording before publishing.')+'</p>'+
+  (p.messageReason?'<p>'+esc(p.messageReason)+'</p>':'')+'</div>'+
+  voteButtons(p,index)+'<p class="hint">'+(demoMember?'You are trying one community member’s vote.':'Turn on member voting in the dashboard to try a vote.')+'</p>'+
+  textField('voteNote','Your comment (optional)',p.voteNote,500,false,2)+
+  '<button class="secondary" id="saveVoteNote"'+(demoMember?'':' disabled')+'>Save member comment</button>'+
+  '<details><summary>Publishing in this demo</summary><p>Votes show support and disagreement. Agree as a community when the advice is ready to share. This button updates the visitor guide in this browser.</p>'+
+  textField('publicationNote','Community publication note (optional)',p.decisionReason,500,false,2)+
+  '<div class="formEnd"><button class="quiet" id="intRevise">Edit proposal</button>'+
+  '<button class="secondary" id="intPause"'+(p.status==='approved'?' hidden':'')+'>Pause discussion</button>'+
+  '<button class="primary" id="intPublish"'+(!p.message||p.status==='approved'?' disabled':'')+'>Publish to visitor guide</button></div></details>';
+ modal(weekend?'Discuss weekend arrivals':'Discuss visitor advice',body);
+ attachVotes(el('pane'),()=>reviewIntake(index));
+ el('saveVoteNote').onclick=()=>{
+  if(!demoMember)return;
+  p.voteNote=el('voteNote').value.trim();
+  apply('Member comment saved in this browser.');
  };
- el('intApprove').onclick=()=>{
-  if(!p.message||p.status==='approved'||!recordDecision())return;
+ el('intRevise').onclick=()=>intakeStart({...p},index);
+ el('intPause').onclick=()=>{
+  p.status='held';dismiss();apply('Discussion paused.');
+ };
+ el('intPublish').onclick=()=>{
+  if(!p.message||p.status==='approved')return;
+  p.decisionReason=el('publicationNote').value.trim();
   const draft={...state.edits[k],text:p.message,reason:p.messageReason||''};
-  if(weekend&&k==='pressure'&&p.message===fieldworkPriorities.pressure.message){draft.title='Use designated parking';draft.reason=p.messageReason||defaultReason(k);}
+  if(weekend&&k==='pressure'&&p.message===fieldworkPriorities.pressure.message){
+   draft.title='Use designated parking';draft.reason=p.messageReason||defaultReason(k);
+  }
   if(k==='custom'&&!current(k).title)draft.title='Community guidance';
   state.edits[k]=draft;
   if(place().k===k&&state.decision==='trial')state.decision='hold';
   if(!active(k))state.chosen.push(k);
-  p.status='approved';dismiss();apply('Advice approved for the demo visitor guide.');
-  if(weekend){
-   activeTab('visitor');
-   el('tip-'+k)?.focus();
-  }
+  p.status='approved';dismiss();apply('Advice added to the visitor guide.');
+  activeTab('visitor');
+  el('tip-'+k)?.focus();
  };
 }
 
 const originalDraft=()=>({
  name:'The Veluwe',region:'Gelderland, Netherlands',
  intro:'Plan your arrival, explore the heath and visit village businesses with these example local tips.',
- art:true,sharing:false,local:'Resident editors agree on visitor advice with input from walkers, families and local guides. The site manager checks official rules. Anyone can ask the editors to reconsider a suggestion.',
+ art:true,sharing:false,local:'Community members discuss proposed advice and choose when to publish it. The site manager confirms official rules. Anyone can ask for advice to be reconsidered.',
  chosen:['nature','pressure','livelihoods'],edits:{},checks:{},
  reports:[
   {text:'We could hear people talking across the hide on Sunday afternoon.',topicKey:'nature',when:'Resident · sample',status:'Reviewing'},
@@ -1072,7 +1100,7 @@ function loadLocal(){
  try{
   const v=JSON.parse(localStorage.getItem(key));
   if(!v||!Array.isArray(v.chosen)||!Array.isArray(v.reports)||!v.edits||!v.checks)return base;
-  for(const name of ['name','region','intro','local','reviewer'])if(typeof v[name]==='string')base[name]=v[name];
+  for(const name of ['name','region','intro','local'])if(typeof v[name]==='string')base[name]=v[name];
   base.proposals=restoreProposals(v.proposals);
   base.context=scene!=='own'&&v.context!==false;
   base.decision=scene!=='own'&&scene!=='veluwe'&&['hold','trial'].includes(v.decision)?v.decision:'pending';
@@ -1315,9 +1343,8 @@ function editModule(k,add=false,incoming=null){
 function settings(){
  const fields=textField('localName','Community or place name',state.name,48,true)+textField('location','Region or country',state.region,75)+textField('welcome','Welcome message',state.intro,330,false,3);
  const media=scene==='own'?' hidden':'';
- formDialog('Guide settings',fields+'<div class="field"'+media+'><label class="tick"><input type="checkbox" id="art" '+(state.art?'checked':'')+'>Use the '+esc(place().name)+' cover photo (loads from Wikimedia Commons)</label><label class="tick"><input type="checkbox" id="context" '+(state.context?'checked':'')+'>Show sample visit ideas, map and seasonal story</label></div><details><summary>Community decisions and sharing</summary>'+textField('group','Who can approve, challenge and revise advice?',state.local,880,false,4)+(scene==='own'?textField('defaultReviewer','Default group that approves advice',state.reviewer,120):'')+'<label class="tick"><input type="checkbox" id="sharing" '+(state.sharing?'checked':'')+'>Allow reusable module downloads</label><p class="hint">Adds an export button to each module editor. Private notes and observations stay here.</p></details><details'+(scene==='own'?' hidden':'')+'><summary>Demo settings</summary><p class="hint">Restore this demo’s modules and observations. Library lessons remain available until removed from the library.</p><button class="quiet danger" id="reset" type="button">Reset demo</button></details>','Save changes',()=>{
+ formDialog('Guide settings',fields+'<div class="field"'+media+'><label class="tick"><input type="checkbox" id="art" '+(state.art?'checked':'')+'>Use the '+esc(place().name)+' cover photo (loads from Wikimedia Commons)</label><label class="tick"><input type="checkbox" id="context" '+(state.context?'checked':'')+'>Show sample visit ideas, map and seasonal story</label></div><details><summary>Community decisions and sharing</summary>'+textField('group','How will your community discuss and publish advice?',state.local,880,false,4)+'<label class="tick"><input type="checkbox" id="sharing" '+(state.sharing?'checked':'')+'>Allow reusable module downloads</label><p class="hint">Adds an export button to each module editor. Private notes and observations stay here.</p></details><details'+(scene==='own'?' hidden':'')+'><summary>Demo settings</summary><p class="hint">Restore this demo’s modules and observations. Library lessons remain available until removed from the library.</p><button class="quiet danger" id="reset" type="button">Reset demo</button></details>','Save changes',()=>{
   state.name=el('localName').value.trim();state.region=el('location').value.trim();state.intro=el('welcome').value.trim();state.art=scene!=='own'&&el('art').checked;state.context=scene!=='own'&&el('context').checked;state.local=el('group').value.trim();state.sharing=el('sharing').checked;
-  if(scene==='own')state.reviewer=el('defaultReviewer').value.trim();
   dismiss();apply('Site details updated.');if(page==='visitor')document.title=state.name+' · Common Ground';
  });
  el('reset').onclick=()=>{
@@ -1328,9 +1355,9 @@ function settings(){
 }
 function help(){
  modal('How it works','<h3>1. Choose one local concern</h3><p>Start with something concrete, such as cars blocking driveways. Pick a topic to get an example you can adapt.</p>'+
-  '<h3>2. Agree who has the final say</h3><p>Your community chooses who approves the guide wording and who they should ask first. The organisation responsible for a place confirms its official access rules.</p>'+
-  '<h3>3. Write one action and choose what to check</h3><p>Tell visitors what to do and why. Save it for review. In the dashboard, enter who made the decision and why, then approve the advice or put it on hold.</p>'+
-  '<p class="hint">This demo lets you try each role in one browser. Try the Veluwe example to see a proposal already filled in.</p><div class="formEnd"><button class="primary" id="done">Got it</button></div>');
+  '<h3>2. Discuss it together</h3><p>Community members can upvote or downvote a proposal and explain their views. Check official access rules with the organisation that manages the place.</p>'+
+  '<h3>3. Choose when to publish</h3><p>Consider the votes and comments together, then agree as a community when the advice is ready for the visitor guide. Choose what to check afterwards.</p>'+
+  '<p class="hint">Voting is a local simulation of one registered community member. A shared version would require accounts and a server.</p><div class="formEnd"><button class="primary" id="done">Got it</button></div>');
  el('done').onclick=dismiss;
 }
 function lastCheck(k){
@@ -1546,20 +1573,22 @@ function decisionPanel(){
   el('dashboardWeekend').onclick=openWeekendExample;
   return;
  }
- panel.innerHTML='<div class="caseText"><div class="caseTag">Community decision · fictional example</div><h2>'+esc(s.focus)+'</h2><p>'+esc(s.voice)+'</p>'+'<p class="caseMeta">'+esc(state.owner)+' · '+statusText[state.decision]+'</p></div><button class="secondary" id="reviewCase">Review decision '+icon('arrow')+'</button>';
+ panel.innerHTML='<div class="caseText"><div class="caseTag">Community decision · fictional example</div><h2>'+esc(s.focus)+'</h2><p>'+esc(s.voice)+'</p>'+'<p class="caseMeta">Example for community discussion</p></div><button class="secondary" id="reviewCase">Review decision '+icon('arrow')+'</button>';
  el('reviewCase').onclick=reviewCase;
 }
 function reviewCase(){
- const s=place();
- modal(s.focus,'<p class="hint">'+esc(s.where)+' · '+esc(s.when)+' · Fictional example</p><h3>What residents raised</h3><p>'+esc(s.voice)+'</p><h3>Another perspective</h3><p>'+esc(s.concern)+'</p><div class="soft"><h3>Proposed visitor message</h3><p>'+esc(s.proposal)+'</p></div><p class="hint">A trial temporarily replaces the public wording for '+esc(label(s.k))+'. Holding the proposal restores your saved wording.</p><h3>How to evaluate the trial</h3><p>'+esc(s.next)+'</p><div class="caseFields">'+textField('who','Responsible group',state.owner,95,true)+textField('why','Reason for the decision or unresolved concerns',state.decisionNote,500,false,3)+'</div><p class="hint">The discussion stays in this browser. Only the proposed advice can appear in the guide.</p><div class="formEnd"><button id="hold" class="secondary">Hold for review</button><button class="primary" id="tryAdvice">Try in visitor site</button></div>');
- function choose(mode){
-  if(!el('who').value.trim()){el('who').value='';el('who').reportValidity();return}
-  state.owner=el('who').value.trim();state.decisionNote=el('why').value.trim();
-  state.decision=mode;dismiss();apply(mode==='trial'?'Trial advice is shown in this guide.':'Saved advice restored. The trial is on hold.');
-  if(mode==='trial')activeTab('visitor');
+ let index=state.proposals.findIndex(p=>p.demoScene===scene);
+ if(index<0){
+  const scenario=place();
+  state.proposals.push({demoScene:scene,module:scenario.k,goal:scenario.focus,where:scenario.where+' · '+scenario.when,
+   affected:scenario.voice,deciders:scenario.concern,message:scenario.proposal,checks:scenario.next,
+   topics:[scenario.k],barriers:['unknown'],status:'pending',vote:0,voteNote:''});
+  index=state.proposals.length-1;
+  apply();
  }
- el('hold').onclick=()=>choose('hold');el('tryAdvice').onclick=()=>choose('trial');
+ reviewIntake(index);
 }
+
 function sampleSeries(k){
  const vals=place().samples[k],m=lookup(k);
  if(!vals||!m.reading)return [];
