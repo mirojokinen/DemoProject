@@ -491,6 +491,9 @@ summary+*{margin-top:14px!important}
 .followUpLink{margin:16px clamp(16px,4vw,36px)}
 .caseFollowUp{margin:14px 0;max-width:70ch}
 .caseFollowUp p{margin:4px 0 10px}
+.entryChoices{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin:32px 0}
+.entryCard{padding:32px}.entryCard h2{margin:0 0 12px}.entryCard p{margin-bottom:24px;color:var(--muted)}
+@media(max-width:680px){.entryChoices{grid-template-columns:1fr;gap:16px}.entryCard{padding:24px}}
 </style>
 </head>
 <body>
@@ -498,7 +501,7 @@ summary+*{margin-top:14px!important}
 <header class="mast">
  <div class="wrap bar">
   <div class="wordmark"><svg width="37" height="37" aria-hidden="true" viewBox="0 0 42 42" fill="none"><circle cx="23" cy="12" r="7" fill="#df9855"/><path d="M3 19Q13 10 24 20L40 30Q36 35 33 36Q21 20 3 23Z" fill="#286047"/><path d="M4 26Q19 23 30 38Q26 40 22 40Q15 31 6 31Z" fill="#59845e"/><path d="M9 34Q14 34 19 40Q13 39 9 34M26 18Q34 13 40 17V26Z" fill="#123d31"/></svg>Common Ground</div>
-  <nav aria-label="Workspace">
+  <button class="quiet" id="homeButton">Home</button><nav id="workspaceNav" aria-label="Workspace">
    <button id="nav-builder" aria-current="page" data-page="builder"><svg class="i" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M3 4h18v16H3z M3 9h18 M10 9v11"/></svg>Site builder</button>
    <button id="nav-visitor" data-page="visitor"><svg class="i" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 1 0 20 10 10 0 0 1 0-20Z M16.5 7.5l-3 6-6 3 3-6z"/></svg>Visitor site</button>
    <button id="nav-community" data-page="community"><svg class="i" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M4 20V10h3v10z M10.5 20V4h3v16z M17 20v-7h3v7z"/></svg>Dashboard</button>
@@ -507,20 +510,27 @@ summary+*{margin-top:14px!important}
  </div>
 </header>
 <main id="content" class="wrap" tabindex="-1">
- <section id="builder" aria-labelledby="builderTitle">
+ <section id="home" aria-labelledby="homeTitle">
+ <div class="pageHead"><div><h1 id="homeTitle">Your place. Your visitor guide.</h1><p>Create a website with local advice, shaped by the people who live there.</p></div></div>
+ <div class="entryChoices">
+ <article class="paper entryCard"><h2>Create your community website</h2><p>Start with your place, choose what matters and adapt a template together.</p><button class="primary" id="createCommunity">Create your community website</button><button class="primary" id="continueCommunity" hidden>Continue your website</button></article>
+ <article class="paper entryCard"><h2>Explore the demos</h2><p>Try the Veluwe or a fictional community to see the guide and dashboard in use.</p><button class="secondary" id="homeDemos">Explore the demos</button></article>
+ </div><p class="hint">Your work is saved in this browser. You can download your visitor website when it is ready.</p>
+ </section>
+ <section id="builder" aria-labelledby="builderTitle" hidden>
   <div class="pageHead">
    <div><h1 id="builderTitle">Build your visitor site</h1>
    <p>Turn a local priority into visitor advice and decide what to check afterwards.</p></div>
    <div class="demoButtons"><button class="quiet" id="help"><svg class="i" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0Z M9 9a3 3 0 1 1 4.7 2.45Q12 12.5 12 14 M12 17h.01"/></svg>How it works</button><button class="secondary" id="demos"><svg class="i" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 1 0 20 10 10 0 0 1 0-20Z M16.5 7.5l-3 6-6 3 3-6z"/></svg>Explore demos</button></div>
   </div>
-  <section class="caseBox guidedStart" aria-labelledby="guidedTitle">
+  <section id="guidedStart" class="caseBox guidedStart" aria-labelledby="guidedTitle">
    <div><h2 id="guidedTitle">Try weekend arrivals in the Veluwe</h2>
    <p>Follow a local parking concern from community review to visitor advice and follow-up.</p></div>
    <button class="primary" id="startWeekend" aria-haspopup="dialog">Start Veluwe example</button>
   </section>
-  <div class="intStart"><button class="secondary" id="startIntake" aria-haspopup="dialog"><svg class="i" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M5 12h14 M12 5v14"/></svg>Set up your community</button><button class="quiet" id="surveyCase" aria-haspopup="dialog"><svg class="i" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 6C8.5 4 5 4 2 5v14c3-1 6.5-1 10 1 3.5-2 7-2 10-1V5c-3-1-6.5-1-10 1v14"/></svg>Survey findings</button></div>
+  <div class="intStart"><button class="secondary" id="startIntake" aria-haspopup="dialog"><svg class="i" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M5 12h14 M12 5v14"/></svg>Add a local priority</button><button class="quiet" id="surveyCase" aria-haspopup="dialog"><svg class="i" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 6C8.5 4 5 4 2 5v14c3-1 6.5-1 10 1 3.5-2 7-2 10-1V5c-3-1-6.5-1-10 1v14"/></svg>Survey findings</button></div>
   <details class="builderTools" id="builderTools"><summary>Choose modules and preview the guide</summary>
-  <p class="hint">A module is one topic for your guide. Select <strong>Set up</strong> to adapt the example and choose who approves it. Use the switch to preview it in this browser.</p>
+  <p class="hint">A module is one topic for your guide. Select <strong>Use this template</strong> to adapt the example and choose who approves it. Use the switch to preview it in this browser.</p>
   <div class="columns">
    <section aria-labelledby="listTitle" class="moduleColumn">
     <div class="sectionBar"><h2 id="listTitle" tabindex="-1">Modules by theme</h2><span id="enabledCount" aria-live="polite"></span><button class="quiet" id="library" aria-haspopup="dialog"><svg class="i" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 6C8.5 4 5 4 2 5v14c3-1 6.5-1 10 1 3.5-2 7-2 10-1V5c-3-1-6.5-1-10 1v14"/></svg>Module library</button></div>
@@ -528,109 +538,109 @@ summary+*{margin-top:14px!important}
  <span class="tile t-biodiversity"><svg class="i" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M9 2 4 10h2.5L2 17h14l-4.5-7H14Z M9 17v5 M16 6l4 6h-2l4 6h-4 M18 18v3"/></svg></span>
  <div class="modCopy"><h3 id="title-biodiversity">Biodiversity</h3><p id="hint-biodiversity">Plants, animals and the variety of local species</p></div>
  <div class="modBtns"><button class="textAction" id="research-biodiversity" aria-label="Research for Biodiversity" aria-haspopup="dialog"><svg class="i" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 6C8.5 4 5 4 2 5v14c3-1 6.5-1 10 1 3.5-2 7-2 10-1V5c-3-1-6.5-1-10 1v14"/></svg>Research</button>
- <button class="textAction" id="edit-biodiversity" aria-label="Edit Biodiversity" aria-haspopup="dialog"><svg class="i" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M14.5 5.5l4 4 M4 16L16.75 3.25a2.83 2.83 0 0 1 4 4L8 20l-5 1Z"/></svg>Set up</button></div>
+ <button class="textAction" id="edit-biodiversity" aria-label="Edit Biodiversity" aria-haspopup="dialog"><svg class="i" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M14.5 5.5l4 4 M4 16L16.75 3.25a2.83 2.83 0 0 1 4 4L8 20l-5 1Z"/></svg>Use this template</button></div>
  <button role="switch" aria-checked="false" class="switch" aria-label="Biodiversity" id="on-biodiversity"></button>
 </article><article class="mod">
  <span class="tile t-emissions"><svg class="i" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M9 2 4 10h2.5L2 17h14l-4.5-7H14Z M9 17v5 M16 6l4 6h-2l4 6h-4 M18 18v3"/></svg></span>
  <div class="modCopy"><h3 id="title-emissions">Emissions</h3><p id="hint-emissions">Travel choices and greenhouse gas emissions</p></div>
  <div class="modBtns"><button class="textAction" id="research-emissions" aria-label="Research for Emissions" aria-haspopup="dialog"><svg class="i" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 6C8.5 4 5 4 2 5v14c3-1 6.5-1 10 1 3.5-2 7-2 10-1V5c-3-1-6.5-1-10 1v14"/></svg>Research</button>
- <button class="textAction" id="edit-emissions" aria-label="Edit Emissions" aria-haspopup="dialog"><svg class="i" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M14.5 5.5l4 4 M4 16L16.75 3.25a2.83 2.83 0 0 1 4 4L8 20l-5 1Z"/></svg>Set up</button></div>
+ <button class="textAction" id="edit-emissions" aria-label="Edit Emissions" aria-haspopup="dialog"><svg class="i" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M14.5 5.5l4 4 M4 16L16.75 3.25a2.83 2.83 0 0 1 4 4L8 20l-5 1Z"/></svg>Use this template</button></div>
  <button role="switch" aria-checked="false" class="switch" aria-label="Emissions" id="on-emissions"></button>
 </article><article class="mod">
  <span class="tile t-waste"><svg class="i" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M9 2 4 10h2.5L2 17h14l-4.5-7H14Z M9 17v5 M16 6l4 6h-2l4 6h-4 M18 18v3"/></svg></span>
  <div class="modCopy"><h3 id="title-waste">Waste</h3><p id="hint-waste">Packaging, litter and disposal</p></div>
  <div class="modBtns"><button class="textAction" id="research-waste" aria-label="Research for Waste" aria-haspopup="dialog"><svg class="i" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 6C8.5 4 5 4 2 5v14c3-1 6.5-1 10 1 3.5-2 7-2 10-1V5c-3-1-6.5-1-10 1v14"/></svg>Research</button>
- <button class="textAction" id="edit-waste" aria-label="Edit Waste" aria-haspopup="dialog"><svg class="i" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M14.5 5.5l4 4 M4 16L16.75 3.25a2.83 2.83 0 0 1 4 4L8 20l-5 1Z"/></svg>Set up</button></div>
+ <button class="textAction" id="edit-waste" aria-label="Edit Waste" aria-haspopup="dialog"><svg class="i" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M14.5 5.5l4 4 M4 16L16.75 3.25a2.83 2.83 0 0 1 4 4L8 20l-5 1Z"/></svg>Use this template</button></div>
  <button role="switch" aria-checked="false" class="switch" aria-label="Waste" id="on-waste"></button>
 </article><article class="mod">
  <span class="tile t-water"><svg class="i" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M9 2 4 10h2.5L2 17h14l-4.5-7H14Z M9 17v5 M16 6l4 6h-2l4 6h-4 M18 18v3"/></svg></span>
  <div class="modCopy"><h3 id="title-water">Water</h3><p id="hint-water">Water use and refill facilities</p></div>
  <div class="modBtns"><button class="textAction" id="research-water" aria-label="Research for Water" aria-haspopup="dialog"><svg class="i" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 6C8.5 4 5 4 2 5v14c3-1 6.5-1 10 1 3.5-2 7-2 10-1V5c-3-1-6.5-1-10 1v14"/></svg>Research</button>
- <button class="textAction" id="edit-water" aria-label="Edit Water" aria-haspopup="dialog"><svg class="i" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M14.5 5.5l4 4 M4 16L16.75 3.25a2.83 2.83 0 0 1 4 4L8 20l-5 1Z"/></svg>Set up</button></div>
+ <button class="textAction" id="edit-water" aria-label="Edit Water" aria-haspopup="dialog"><svg class="i" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M14.5 5.5l4 4 M4 16L16.75 3.25a2.83 2.83 0 0 1 4 4L8 20l-5 1Z"/></svg>Use this template</button></div>
  <button role="switch" aria-checked="false" class="switch" aria-label="Water" id="on-water"></button>
 </article><article class="mod">
  <span class="tile t-habitat"><svg class="i" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M9 2 4 10h2.5L2 17h14l-4.5-7H14Z M9 17v5 M16 6l4 6h-2l4 6h-4 M18 18v3"/></svg></span>
  <div class="modCopy"><h3 id="title-habitat">Habitat protection</h3><p id="hint-habitat">Sensitive areas, routes and seasonal closures</p></div>
  <div class="modBtns"><button class="textAction" id="research-habitat" aria-label="Research for Habitat protection" aria-haspopup="dialog"><svg class="i" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 6C8.5 4 5 4 2 5v14c3-1 6.5-1 10 1 3.5-2 7-2 10-1V5c-3-1-6.5-1-10 1v14"/></svg>Research</button>
- <button class="textAction" id="edit-habitat" aria-label="Edit Habitat protection" aria-haspopup="dialog"><svg class="i" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M14.5 5.5l4 4 M4 16L16.75 3.25a2.83 2.83 0 0 1 4 4L8 20l-5 1Z"/></svg>Set up</button></div>
+ <button class="textAction" id="edit-habitat" aria-label="Edit Habitat protection" aria-haspopup="dialog"><svg class="i" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M14.5 5.5l4 4 M4 16L16.75 3.25a2.83 2.83 0 0 1 4 4L8 20l-5 1Z"/></svg>Use this template</button></div>
  <button role="switch" aria-checked="false" class="switch" aria-label="Habitat protection" id="on-habitat"></button>
 </article><article class="mod">
  <span class="tile t-nature"><svg class="i" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M9 2 4 10h2.5L2 17h14l-4.5-7H14Z M9 17v5 M16 6l4 6h-2l4 6h-4 M18 18v3"/></svg></span>
  <div class="modCopy"><h3 id="title-nature">Nature &amp; seasons</h3><p id="hint-nature">Wildlife and quiet spaces</p></div>
  <div class="modBtns"><button class="textAction" id="research-nature" aria-label="Research for Nature &amp; seasons" aria-haspopup="dialog"><svg class="i" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 6C8.5 4 5 4 2 5v14c3-1 6.5-1 10 1 3.5-2 7-2 10-1V5c-3-1-6.5-1-10 1v14"/></svg>Research</button>
- <button class="textAction" id="edit-nature" aria-label="Edit Nature &amp; seasons" aria-haspopup="dialog"><svg class="i" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M14.5 5.5l4 4 M4 16L16.75 3.25a2.83 2.83 0 0 1 4 4L8 20l-5 1Z"/></svg>Set up</button></div>
+ <button class="textAction" id="edit-nature" aria-label="Edit Nature &amp; seasons" aria-haspopup="dialog"><svg class="i" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M14.5 5.5l4 4 M4 16L16.75 3.25a2.83 2.83 0 0 1 4 4L8 20l-5 1Z"/></svg>Use this template</button></div>
  <button role="switch" aria-checked="false" class="switch" aria-label="Nature &amp; seasons" id="on-nature"></button>
 </article></details><details class="themeGroup"><summary><span><strong>Social</strong><small>Resident well-being, Cultural heritage, Accessibility, Equity, Participation</small></span></summary><article class="mod">
  <span class="tile t-wellbeing"><svg class="i" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M13.75 4.25a1.75 1.75 0 1 1-3.5 0 1.75 1.75 0 0 1 3.5 0Z M3 8q9 3 18 0 M10 9.5V14L7 22 M14 9.5V14l3 8"/></svg></span>
  <div class="modCopy"><h3 id="title-wellbeing">Resident well-being</h3><p id="hint-wellbeing">Everyday access, quiet and quality of life</p></div>
  <div class="modBtns"><button class="textAction" id="research-wellbeing" aria-label="Research for Resident well-being" aria-haspopup="dialog"><svg class="i" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 6C8.5 4 5 4 2 5v14c3-1 6.5-1 10 1 3.5-2 7-2 10-1V5c-3-1-6.5-1-10 1v14"/></svg>Research</button>
- <button class="textAction" id="edit-wellbeing" aria-label="Edit Resident well-being" aria-haspopup="dialog"><svg class="i" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M14.5 5.5l4 4 M4 16L16.75 3.25a2.83 2.83 0 0 1 4 4L8 20l-5 1Z"/></svg>Set up</button></div>
+ <button class="textAction" id="edit-wellbeing" aria-label="Edit Resident well-being" aria-haspopup="dialog"><svg class="i" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M14.5 5.5l4 4 M4 16L16.75 3.25a2.83 2.83 0 0 1 4 4L8 20l-5 1Z"/></svg>Use this template</button></div>
  <button role="switch" aria-checked="false" class="switch" aria-label="Resident well-being" id="on-wellbeing"></button>
 </article><article class="mod">
  <span class="tile t-heritage"><svg class="i" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M13.75 4.25a1.75 1.75 0 1 1-3.5 0 1.75 1.75 0 0 1 3.5 0Z M3 8q9 3 18 0 M10 9.5V14L7 22 M14 9.5V14l3 8"/></svg></span>
  <div class="modCopy"><h3 id="title-heritage">Cultural heritage</h3><p id="hint-heritage">Living traditions, heritage sites and local stories</p></div>
  <div class="modBtns"><button class="textAction" id="research-heritage" aria-label="Research for Cultural heritage" aria-haspopup="dialog"><svg class="i" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 6C8.5 4 5 4 2 5v14c3-1 6.5-1 10 1 3.5-2 7-2 10-1V5c-3-1-6.5-1-10 1v14"/></svg>Research</button>
- <button class="textAction" id="edit-heritage" aria-label="Edit Cultural heritage" aria-haspopup="dialog"><svg class="i" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M14.5 5.5l4 4 M4 16L16.75 3.25a2.83 2.83 0 0 1 4 4L8 20l-5 1Z"/></svg>Set up</button></div>
+ <button class="textAction" id="edit-heritage" aria-label="Edit Cultural heritage" aria-haspopup="dialog"><svg class="i" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M14.5 5.5l4 4 M4 16L16.75 3.25a2.83 2.83 0 0 1 4 4L8 20l-5 1Z"/></svg>Use this template</button></div>
  <button role="switch" aria-checked="false" class="switch" aria-label="Cultural heritage" id="on-heritage"></button>
 </article><article class="mod">
  <span class="tile t-access"><svg class="i" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M13.75 4.25a1.75 1.75 0 1 1-3.5 0 1.75 1.75 0 0 1 3.5 0Z M3 8q9 3 18 0 M10 9.5V14L7 22 M14 9.5V14l3 8"/></svg></span>
  <div class="modCopy"><h3 id="title-access">Accessibility</h3><p id="hint-access">Route surfaces, resting points and facilities</p></div>
  <div class="modBtns"><button class="textAction" id="research-access" aria-label="Research for Accessibility" aria-haspopup="dialog"><svg class="i" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 6C8.5 4 5 4 2 5v14c3-1 6.5-1 10 1 3.5-2 7-2 10-1V5c-3-1-6.5-1-10 1v14"/></svg>Research</button>
- <button class="textAction" id="edit-access" aria-label="Edit Accessibility" aria-haspopup="dialog"><svg class="i" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M14.5 5.5l4 4 M4 16L16.75 3.25a2.83 2.83 0 0 1 4 4L8 20l-5 1Z"/></svg>Set up</button></div>
+ <button class="textAction" id="edit-access" aria-label="Edit Accessibility" aria-haspopup="dialog"><svg class="i" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M14.5 5.5l4 4 M4 16L16.75 3.25a2.83 2.83 0 0 1 4 4L8 20l-5 1Z"/></svg>Use this template</button></div>
  <button role="switch" aria-checked="false" class="switch" aria-label="Accessibility" id="on-access"></button>
 </article><article class="mod">
  <span class="tile t-equity"><svg class="i" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M13.75 4.25a1.75 1.75 0 1 1-3.5 0 1.75 1.75 0 0 1 3.5 0Z M3 8q9 3 18 0 M10 9.5V14L7 22 M14 9.5V14l3 8"/></svg></span>
  <div class="modCopy"><h3 id="title-equity">Equity</h3><p id="hint-equity">Who benefits and who bears the costs</p></div>
  <div class="modBtns"><button class="textAction" id="research-equity" aria-label="Research for Equity" aria-haspopup="dialog"><svg class="i" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 6C8.5 4 5 4 2 5v14c3-1 6.5-1 10 1 3.5-2 7-2 10-1V5c-3-1-6.5-1-10 1v14"/></svg>Research</button>
- <button class="textAction" id="edit-equity" aria-label="Edit Equity" aria-haspopup="dialog"><svg class="i" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M14.5 5.5l4 4 M4 16L16.75 3.25a2.83 2.83 0 0 1 4 4L8 20l-5 1Z"/></svg>Set up</button></div>
+ <button class="textAction" id="edit-equity" aria-label="Edit Equity" aria-haspopup="dialog"><svg class="i" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M14.5 5.5l4 4 M4 16L16.75 3.25a2.83 2.83 0 0 1 4 4L8 20l-5 1Z"/></svg>Use this template</button></div>
  <button role="switch" aria-checked="false" class="switch" aria-label="Equity" id="on-equity"></button>
 </article><article class="mod">
  <span class="tile t-participation"><svg class="i" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M13.75 4.25a1.75 1.75 0 1 1-3.5 0 1.75 1.75 0 0 1 3.5 0Z M3 8q9 3 18 0 M10 9.5V14L7 22 M14 9.5V14l3 8"/></svg></span>
  <div class="modCopy"><h3 id="title-participation">Participation</h3><p id="hint-participation">Whose views influence tourism decisions</p></div>
  <div class="modBtns"><button class="textAction" id="research-participation" aria-label="Research for Participation" aria-haspopup="dialog"><svg class="i" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 6C8.5 4 5 4 2 5v14c3-1 6.5-1 10 1 3.5-2 7-2 10-1V5c-3-1-6.5-1-10 1v14"/></svg>Research</button>
- <button class="textAction" id="edit-participation" aria-label="Edit Participation" aria-haspopup="dialog"><svg class="i" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M14.5 5.5l4 4 M4 16L16.75 3.25a2.83 2.83 0 0 1 4 4L8 20l-5 1Z"/></svg>Set up</button></div>
+ <button class="textAction" id="edit-participation" aria-label="Edit Participation" aria-haspopup="dialog"><svg class="i" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M14.5 5.5l4 4 M4 16L16.75 3.25a2.83 2.83 0 0 1 4 4L8 20l-5 1Z"/></svg>Use this template</button></div>
  <button role="switch" aria-checked="false" class="switch" aria-label="Participation" id="on-participation"></button>
 </article><article class="mod">
  <span class="tile t-pressure"><svg class="i" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 2v2m0 5v2m0 5v6M4 4h14l3 2.5L18 9H4z M20 11H6l-3 2.5L6 16h14z M8 22h8"/></svg></span>
  <div class="modCopy"><h3 id="title-pressure">Visitor pressure</h3><p id="hint-pressure">Crowding at paths and entrances</p></div>
  <div class="modBtns"><button class="textAction" id="research-pressure" aria-label="Research for Visitor pressure" aria-haspopup="dialog"><svg class="i" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 6C8.5 4 5 4 2 5v14c3-1 6.5-1 10 1 3.5-2 7-2 10-1V5c-3-1-6.5-1-10 1v14"/></svg>Research</button>
- <button class="textAction" id="edit-pressure" aria-label="Edit Visitor pressure" aria-haspopup="dialog"><svg class="i" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M14.5 5.5l4 4 M4 16L16.75 3.25a2.83 2.83 0 0 1 4 4L8 20l-5 1Z"/></svg>Set up</button></div>
+ <button class="textAction" id="edit-pressure" aria-label="Edit Visitor pressure" aria-haspopup="dialog"><svg class="i" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M14.5 5.5l4 4 M4 16L16.75 3.25a2.83 2.83 0 0 1 4 4L8 20l-5 1Z"/></svg>Use this template</button></div>
  <button role="switch" aria-checked="false" class="switch" aria-label="Visitor pressure" id="on-pressure"></button>
 </article><article class="mod">
  <span class="tile t-culture"><svg class="i" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M4 7h3l2-3h6l2 3h3a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2Z M16 13a4 4 0 1 1-8 0 4 4 0 1 1 8 0Z"/></svg></span>
  <div class="modCopy"><h3 id="title-culture">Culture &amp; local protocols</h3><p id="hint-culture">Local customs and sharing photos</p></div>
  <div class="modBtns"><button class="textAction" id="research-culture" aria-label="Research for Culture &amp; local protocols" aria-haspopup="dialog"><svg class="i" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 6C8.5 4 5 4 2 5v14c3-1 6.5-1 10 1 3.5-2 7-2 10-1V5c-3-1-6.5-1-10 1v14"/></svg>Research</button>
- <button class="textAction" id="edit-culture" aria-label="Edit Culture &amp; local protocols" aria-haspopup="dialog"><svg class="i" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M14.5 5.5l4 4 M4 16L16.75 3.25a2.83 2.83 0 0 1 4 4L8 20l-5 1Z"/></svg>Set up</button></div>
+ <button class="textAction" id="edit-culture" aria-label="Edit Culture &amp; local protocols" aria-haspopup="dialog"><svg class="i" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M14.5 5.5l4 4 M4 16L16.75 3.25a2.83 2.83 0 0 1 4 4L8 20l-5 1Z"/></svg>Use this template</button></div>
  <button role="switch" aria-checked="false" class="switch" aria-label="Culture &amp; local protocols" id="on-culture"></button>
 </article></details><details class="themeGroup"><summary><span><strong>Economic</strong><small>Local employment, Economic leakage, Local livelihoods, Long-term viability</small></span></summary><article class="mod">
  <span class="tile t-employment"><svg class="i" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M4 11v10h16V11M2 9l3-6h14l3 6M2 9a2.5 2.5 0 0 0 5 0 2.5 2.5 0 0 0 5 0 2.5 2.5 0 0 0 5 0 2.5 2.5 0 0 0 5 0M7 9l1-6m4 6V3m5 6-1-6 M10 21v-6h4v6"/></svg></span>
  <div class="modCopy"><h3 id="title-employment">Local employment</h3><p id="hint-employment">Local jobs and working conditions</p></div>
  <div class="modBtns"><button class="textAction" id="research-employment" aria-label="Research for Local employment" aria-haspopup="dialog"><svg class="i" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 6C8.5 4 5 4 2 5v14c3-1 6.5-1 10 1 3.5-2 7-2 10-1V5c-3-1-6.5-1-10 1v14"/></svg>Research</button>
- <button class="textAction" id="edit-employment" aria-label="Edit Local employment" aria-haspopup="dialog"><svg class="i" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M14.5 5.5l4 4 M4 16L16.75 3.25a2.83 2.83 0 0 1 4 4L8 20l-5 1Z"/></svg>Set up</button></div>
+ <button class="textAction" id="edit-employment" aria-label="Edit Local employment" aria-haspopup="dialog"><svg class="i" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M14.5 5.5l4 4 M4 16L16.75 3.25a2.83 2.83 0 0 1 4 4L8 20l-5 1Z"/></svg>Use this template</button></div>
  <button role="switch" aria-checked="false" class="switch" aria-label="Local employment" id="on-employment"></button>
 </article><article class="mod">
  <span class="tile t-leakage"><svg class="i" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M4 11v10h16V11M2 9l3-6h14l3 6M2 9a2.5 2.5 0 0 0 5 0 2.5 2.5 0 0 0 5 0 2.5 2.5 0 0 0 5 0 2.5 2.5 0 0 0 5 0M7 9l1-6m4 6V3m5 6-1-6 M10 21v-6h4v6"/></svg></span>
  <div class="modCopy"><h3 id="title-leakage">Economic leakage</h3><p id="hint-leakage">How much visitor spending leaves the area</p></div>
  <div class="modBtns"><button class="textAction" id="research-leakage" aria-label="Research for Economic leakage" aria-haspopup="dialog"><svg class="i" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 6C8.5 4 5 4 2 5v14c3-1 6.5-1 10 1 3.5-2 7-2 10-1V5c-3-1-6.5-1-10 1v14"/></svg>Research</button>
- <button class="textAction" id="edit-leakage" aria-label="Edit Economic leakage" aria-haspopup="dialog"><svg class="i" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M14.5 5.5l4 4 M4 16L16.75 3.25a2.83 2.83 0 0 1 4 4L8 20l-5 1Z"/></svg>Set up</button></div>
+ <button class="textAction" id="edit-leakage" aria-label="Edit Economic leakage" aria-haspopup="dialog"><svg class="i" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M14.5 5.5l4 4 M4 16L16.75 3.25a2.83 2.83 0 0 1 4 4L8 20l-5 1Z"/></svg>Use this template</button></div>
  <button role="switch" aria-checked="false" class="switch" aria-label="Economic leakage" id="on-leakage"></button>
 </article><article class="mod">
  <span class="tile t-livelihoods"><svg class="i" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M4 11v10h16V11M2 9l3-6h14l3 6M2 9a2.5 2.5 0 0 0 5 0 2.5 2.5 0 0 0 5 0 2.5 2.5 0 0 0 5 0 2.5 2.5 0 0 0 5 0M7 9l1-6m4 6V3m5 6-1-6 M10 21v-6h4v6"/></svg></span>
  <div class="modCopy"><h3 id="title-livelihoods">Local livelihoods</h3><p id="hint-livelihoods">Local guides, makers and businesses</p></div>
  <div class="modBtns"><button class="textAction" id="research-livelihoods" aria-label="Research for Local livelihoods" aria-haspopup="dialog"><svg class="i" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 6C8.5 4 5 4 2 5v14c3-1 6.5-1 10 1 3.5-2 7-2 10-1V5c-3-1-6.5-1-10 1v14"/></svg>Research</button>
- <button class="textAction" id="edit-livelihoods" aria-label="Edit Local livelihoods" aria-haspopup="dialog"><svg class="i" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M14.5 5.5l4 4 M4 16L16.75 3.25a2.83 2.83 0 0 1 4 4L8 20l-5 1Z"/></svg>Set up</button></div>
+ <button class="textAction" id="edit-livelihoods" aria-label="Edit Local livelihoods" aria-haspopup="dialog"><svg class="i" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M14.5 5.5l4 4 M4 16L16.75 3.25a2.83 2.83 0 0 1 4 4L8 20l-5 1Z"/></svg>Use this template</button></div>
  <button role="switch" aria-checked="false" class="switch" aria-label="Local livelihoods" id="on-livelihoods"></button>
 </article><article class="mod">
  <span class="tile t-viability"><svg class="i" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M4 11v10h16V11M2 9l3-6h14l3 6M2 9a2.5 2.5 0 0 0 5 0 2.5 2.5 0 0 0 5 0 2.5 2.5 0 0 0 5 0 2.5 2.5 0 0 0 5 0M7 9l1-6m4 6V3m5 6-1-6 M10 21v-6h4v6"/></svg></span>
  <div class="modCopy"><h3 id="title-viability">Long-term viability</h3><p id="hint-viability">Keeping local services viable across seasons</p></div>
  <div class="modBtns"><button class="textAction" id="research-viability" aria-label="Research for Long-term viability" aria-haspopup="dialog"><svg class="i" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 6C8.5 4 5 4 2 5v14c3-1 6.5-1 10 1 3.5-2 7-2 10-1V5c-3-1-6.5-1-10 1v14"/></svg>Research</button>
- <button class="textAction" id="edit-viability" aria-label="Edit Long-term viability" aria-haspopup="dialog"><svg class="i" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M14.5 5.5l4 4 M4 16L16.75 3.25a2.83 2.83 0 0 1 4 4L8 20l-5 1Z"/></svg>Set up</button></div>
+ <button class="textAction" id="edit-viability" aria-label="Edit Long-term viability" aria-haspopup="dialog"><svg class="i" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M14.5 5.5l4 4 M4 16L16.75 3.25a2.83 2.83 0 0 1 4 4L8 20l-5 1Z"/></svg>Use this template</button></div>
  <button role="switch" aria-checked="false" class="switch" aria-label="Long-term viability" id="on-viability"></button>
 </article></details><article class="mod">
  <span class="tile t-custom"><svg class="i" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M5 12h14 M12 5v14"/></svg></span>
  <div class="modCopy"><h3 id="title-custom">Community priority</h3><p id="hint-custom">Create your own module</p></div>
  <div class="modBtns"><button class="textAction" id="research-custom" aria-label="Research for Community priority" aria-haspopup="dialog"><svg class="i" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 6C8.5 4 5 4 2 5v14c3-1 6.5-1 10 1 3.5-2 7-2 10-1V5c-3-1-6.5-1-10 1v14"/></svg>Research</button>
- <button class="textAction" id="edit-custom" aria-label="Edit Community priority" aria-haspopup="dialog"><svg class="i" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M14.5 5.5l4 4 M4 16L16.75 3.25a2.83 2.83 0 0 1 4 4L8 20l-5 1Z"/></svg>Set up</button></div>
+ <button class="textAction" id="edit-custom" aria-label="Edit Community priority" aria-haspopup="dialog"><svg class="i" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M14.5 5.5l4 4 M4 16L16.75 3.25a2.83 2.83 0 0 1 4 4L8 20l-5 1Z"/></svg>Use this template</button></div>
  <button role="switch" aria-checked="false" class="switch" aria-label="Community priority" id="on-custom"></button>
 </article></div>
     <div class="metaRow"><span id="saveState" role="status">Saved on this device</span><button class="quiet" id="siteSettings"><svg class="i" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M4 6h6m4 0h6M4 12h9m4 0h3M4 18h3m4 0h9M10 6a2 2 0 1 0 4 0 2 2 0 1 0-4 0 M13 12a2 2 0 1 0 4 0 2 2 0 1 0-4 0M7 18a2 2 0 1 0 4 0 2 2 0 1 0-4 0"/></svg>Site settings</button></div>
@@ -651,7 +661,7 @@ summary+*{margin-top:14px!important}
     <div><h2>Something changed?</h2><p>Leave a note for the community to review. Demo notes stay on this device.</p></div>
     <button class="primary" id="toReport"><svg class="i" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M5 12h14 M12 5v14"/></svg>Share an observation</button>
    </div>
-   <p class="footnote">Sample guide with illustrative visit ideas. Check local signs and current access rules before you go.</p>
+   <p class="footnote" id="guideFootnote">Check local signs and current access rules before you go.</p>
   </div>
  </section>
  <section id="community" hidden aria-labelledby="dashTitle">
@@ -678,7 +688,7 @@ summary+*{margin-top:14px!important}
   </div>
   <div class="paper" id="reportsList" aria-live="polite"></div>
   <div id="inactive"></div>
-  <p class="footnote">The starting observations and readings are fictional. Report counts describe what people logged. They cannot establish an impact.</p>
+  <p class="footnote" id="dashboardFootnote"></p>
  </section>
 </main>
 <footer class="wrap appFooter"><span>Common Ground</span><span>Working demo &nbsp;·&nbsp; Local changes only</span></footer>
@@ -756,16 +766,20 @@ const scenes={
   observations:[['culture','A group photographed inside a private doorway.','Resident'],['pressure','Meeting in the square left the lane clear.','Tour guide'],['livelihoods','The open studio signs helped us find a potter.','Visitor']]
  }
 };
+scenes.own={name:'Your community',tag:'Your website',samples:{},patches:{}};
+const demoIds=['veluwe','reef','heritage'];
+const ownStorageKey='common-ground-own-website-1';
 let scene='veluwe';
 try{const remembered=localStorage.getItem(settingsKey);if(Object.hasOwn(scenes,remembered))scene=remembered}catch{}
 const place=()=>scenes[scene];
-const storeFor=id=>id==='veluwe'?'common-ground-veluwe-builder-v3':'common-ground-example-'+id+'-1';
+const storeFor=id=>id==='own'?ownStorageKey:id==='veluwe'?'common-ground-veluwe-builder-v3':'common-ground-example-'+id+'-1';
 let key=storeFor(scene);
 function baseModule(k,id=scene){
  const m=modules.find(x=>x.id===k);
- return m?{...m,...scenes[id].patches?.[k]}:undefined;
+ return m?{...m,...scenes[id].patches?.[k],...(id==='own'?{reading:''}:{})}:undefined;
 }
 function sceneDraft(){
+ if(scene==='own')return {name:'Your community',region:'',intro:'',art:false,sharing:false,local:'',chosen:[],edits:{},checks:{},reports:[],proposals:[],history:{},decision:'pending',decisionNote:'',owner:'',context:false,sourceId:''};
  const s=place(),d=originalDraft();
  if(s.selected){
   Object.assign(d,{name:s.name,region:s.region,intro:s.intro,chosen:[...s.selected],local:s.owner+' convenes a review with residents and local guides. Anyone can ask the group to revisit a decision.',reports:s.observations.map(([topicKey,text,by],i)=>({topicKey,text,when:by+' · sample',status:['Reviewing','New','Addressed'][i]}))});
@@ -782,7 +796,7 @@ function switchScene(id){
   try{localStorage.setItem(settingsKey,id)}catch{}
  }
  el('statusFilter').value='all';el('topicFilter').value='all';
- draw();activeTab('builder');toast(state.name+' demo opened.');
+ draw();activeTab('builder');toast(state.name+(scene==='own'?' website opened.':' demo opened.'));
 }
 
 
@@ -888,10 +902,25 @@ function veluweCaseNotes(){
  }
 }
 
+function hasOwnWebsite(){
+ if(scene==='own'&&state.name!=='Your community')return true;
+ if(memory.has('own'))return true;
+ try{return !!localStorage.getItem(ownStorageKey);}catch{return false;}
+}
+function createOwnWebsite(){
+ if(hasOwnWebsite()){switchScene('own');return;}
+ formDialog('Create your community website',textField('newCommunityName','What is your community or place called?','',48,true),'Create website',()=>{
+  const name=el('newCommunityName').value.trim();
+  switchScene('own');state.name=name;
+  apply('Your website is ready to build.');
+  el('builderTools').open=true;intakeStart();
+ });
+}
 function setUpModule(k){
  intakeStart({module:k,topics:k==='custom'?[]:[k],barriers:[]});
 }
 function intakeStart(p={topics:[],barriers:[]},index=-1){
+ p={reviewer:scene==='own'?state.reviewer||'':'',...p};
  const topic=p.module?'<p class="intGoal">'+esc(lookup(p.module).name)+'</p>':'';
  const selected='<fieldset class="intChoices"><legend>Which topics fit? Select any.</legend>'+intakeThemes(p.topics)+'</fieldset>';
  const body='<p class="hint">Step 1 of 2 · Use group or role names in this demo.</p>'+topic+
@@ -1000,6 +1029,7 @@ function reviewIntake(index){
   reason.value=reason.value.trim();
   if(!reviewer.reportValidity()||!reason.reportValidity())return false;
   p.reviewer=reviewer.value;
+  if(scene==='own')state.reviewer=reviewer.value;
   p.decisionReason=reason.value;
   return true;
  }
@@ -1042,14 +1072,14 @@ function loadLocal(){
  try{
   const v=JSON.parse(localStorage.getItem(key));
   if(!v||!Array.isArray(v.chosen)||!Array.isArray(v.reports)||!v.edits||!v.checks)return base;
-  for(const name of ['name','region','intro','local'])if(typeof v[name]==='string')base[name]=v[name];
+  for(const name of ['name','region','intro','local','reviewer'])if(typeof v[name]==='string')base[name]=v[name];
   base.proposals=restoreProposals(v.proposals);
-  base.context=v.context!==false;
-  base.decision=scene!=='veluwe'&&['hold','trial'].includes(v.decision)?v.decision:'pending';
+  base.context=scene!=='own'&&v.context!==false;
+  base.decision=scene!=='own'&&scene!=='veluwe'&&['hold','trial'].includes(v.decision)?v.decision:'pending';
   if(typeof v.decisionNote==='string')base.decisionNote=v.decisionNote;
   if(typeof v.owner==='string'&&v.owner.trim())base.owner=v.owner;
-  if(v.sourceId==='file'||v.sourceId==='hide'||Object.hasOwn(scenes,v.sourceId))base.sourceId=v.sourceId;
-  base.art=v.art!==false;base.sharing=v.sharing===true;
+  if(v.sourceId==='file'||v.sourceId==='hide'||demoIds.includes(v.sourceId))base.sourceId=v.sourceId;
+  base.art=scene!=='own'&&v.art!==false;base.sharing=v.sharing===true;
   for(const m of modules){
    if(Array.isArray(v.history?.[m.id]))base.history[m.id]=v.history[m.id].filter(o=>o&&typeof o.value==='string'&&typeof o.date==='string'&&typeof o.measure==='string').map(o=>({value:o.value,date:o.date,measure:o.measure}));
    const f=v.edits[m.id]||{},record=v.checks[m.id];base.edits[m.id]={};
@@ -1064,7 +1094,7 @@ function loadLocal(){
 let state=loadLocal(),reports=state.reports,page='builder',saved=true,toastTimer,focusBack;
 function current(k){
  const m={...lookup(k),...state.edits[k]};
- if(k==='custom'&&(state.sourceId==='hide'||Object.hasOwn(scenes,state.sourceId))){
+ if(k==='custom'&&(state.sourceId==='hide'||demoIds.includes(state.sourceId))){
   const source=state.sourceId==='hide'?baseModule('nature','veluwe'):baseModule(scenes[state.sourceId].k,state.sourceId);
   m.research=source.research;m.use=source.use;m.sources=source.sources;
  }else if(k==='custom'&&state.sourceId==='file'){
@@ -1090,12 +1120,15 @@ function toast(message){
 }
 function activeTab(next){
  page=next;
- for(const id of ['builder','visitor','community']){
+ for(const id of ['home','builder','visitor','community']){
   el(id).hidden=id!==page;
+  if(id==='home')continue;
   if(id===page)el('nav-'+id).setAttribute('aria-current','page');
   else el('nav-'+id).removeAttribute('aria-current');
  }
- document.title=({builder:'Site builder',visitor:state.name,community:'Dashboard'})[page]+' · Common Ground';
+ el('workspaceNav').hidden=next==='home';
+ el('placeButton').hidden=next==='home';
+ document.title=({home:'Welcome',builder:'Site builder',visitor:state.name,community:'Dashboard'})[page]+' · Common Ground';
  if(next==='community')renderReports();
  el('noticeBox').hidden=next!=='community';
  el('addForm').classList.remove('open');
@@ -1142,7 +1175,7 @@ const visitorFields={
  }
 };
 function defaultReason(k){
- const notes=visitorFields[scene].notes;
+ const notes=visitorFields[scene]?.notes||{};
  return notes[k]||({access:'Specific details about surfaces and facilities help people decide whether a place meets their own needs.',culture:'People who live here should be able to decide which parts of local life are shared.',livelihoods:'Talking to makers can help you understand where the work is done and who benefits.',pressure:'Keeping a busy passage clear makes it easier for everyone to move around.',nature:'A little distance gives wildlife room to move.'})[k]||'';
 }
 function reasonFor(k){
@@ -1155,7 +1188,7 @@ function visitIdeas(){
  return '<section class="plans" id="visitIdeas"><div class="planLine"><h2>'+esc(c.prompt)+'</h2><span class="sampleLabel">Sample itineraries</span></div><fieldset><legend class="sr">Choose a visit</legend>'+plan+'</fieldset></section>';
 }
 function publicGuide(compact=false,standalone=false){
- const h=compact?'h2':'h1',t=compact?'h3':'h2',show=enabled(),full=!compact&&state.context&&show.length>0;
+ const h=compact?'h2':'h1',t=compact?'h3':'h2',show=enabled(),full=scene!=='own'&&!compact&&state.context&&show.length>0;
  const lead=state.region?'<p class="region">'+icon('pin')+'<span>'+esc(state.region)+'</span></p>':'';
  const items=show.map(m=>{
   const trial=scene!=='veluwe'&&state.decision==='trial'&&m.id===place().k;
@@ -1165,7 +1198,7 @@ function publicGuide(compact=false,standalone=false){
   const reason=!compact&&why?'<details class="tipReason"><summary>Why we ask</summary><p>'+esc(why)+'</p></details>':'';
   return '<article class="snippet"'+(compact?'':' id="tip-'+m.id+'" tabindex="-1"')+'>'+tile(m.id)+'<div><'+t+'>'+esc(m.title)+'</'+t+'><p>'+esc(trial?place().proposal:m.text)+'</p>'+official+reason+'</div></article>';
  }).join('');
- const empty=compact?'Switch on a module to add visitor advice.':'No visitor tips have been added yet.';
+ const empty=compact?'Choose a template or add a local priority to write your first advice.':'Your visitor advice will appear here after you add a topic.';
  const intro=state.intro?'<p class="intro">'+esc(state.intro)+'</p>':'';
  const cover='<div class="cover land-'+scene+(state.art?'':' plain')+'">'+lead+'<'+h+'>'+esc(state.name)+'</'+h+'>'+(compact?'':intro)+'</div>';
  if(compact)return cover+'<div class="guideContent">'+intro+'<div class="snippets">'+(items||'<p class="empty">'+empty+'</p>')+'</div>'+(state.art?photoCredit(scene):'')+'</div>';
@@ -1173,7 +1206,7 @@ function publicGuide(compact=false,standalone=false){
  const note=full&&scene!=='veluwe'&&active('pressure')?'<div class="visitorNote">'+icon('info')+'<div><strong>'+esc(c.seed)+'</strong><p>'+esc(c.update)+'</p></div></div>':'';
  const extra=full?localExtras():'';
  const links=items?'<div class="guideLinks"><a href="#visitorTips">Local tips</a>'+(full?'<a href="#visitIdeas">Plan a visit</a>':'')+(extra?'<a href="#localMap">Map &amp; story</a>':'')+'</div>':'';
- return '<div class="guideMast"><span class="guideTag">'+icon('compass')+'Community guide · Demo</span>'+links+'</div>'+cover+note+
+ return '<div class="guideMast"><span class="guideTag">'+icon('compass')+'Community guide'+(scene==='own'?'':' · Demo')+'</span>'+links+'</div>'+cover+note+
   '<section id="visitorTips" class="guideContent">'+(items?'<div class="snippets">'+items+'</div>':'<p class="empty">'+empty+'</p>')+'</section>'+
   (full?visitIdeas():'')+extra+(state.art?photoCredit(scene):'');
 }
@@ -1181,8 +1214,12 @@ function publicGuide(compact=false,standalone=false){
 
 function draw(){
  el('placeLabel').textContent=state.name;
- el('placeButton').setAttribute('aria-label','Site details for '+state.name);
+ el('placeButton').setAttribute('aria-label','Guide settings for '+state.name);
  el('surveyCase').hidden=scene!=='veluwe';
+ el('guidedStart').hidden=scene!=='veluwe';
+ el('builderTitle').textContent=scene==='own'?state.name+' website':'Build your visitor site';
+ el('continueCommunity').hidden=!hasOwnWebsite();
+ el('createCommunity').hidden=hasOwnWebsite();
  el('enabledCount').textContent=enabled().length+' of '+modules.length+' selected';
  for(const m of modules){
   const k=m.id;
@@ -1191,11 +1228,14 @@ function draw(){
   el('hint-'+k).textContent=k==='custom'&&current(k).title?'Community priority':lookup(k).hint;
   el('on-'+k).setAttribute('aria-label',label(k));
   el('on-'+k).title=(active(k)?'Turn off ':'Turn on ')+label(k);
-  el('edit-'+k).setAttribute('aria-label','Set up '+label(k));
+  el('edit-'+k).setAttribute('aria-label','Use '+label(k)+' template');
   el('research-'+k).setAttribute('aria-label','Research for '+label(k));
  }
  el('preview').innerHTML=publicGuide(true);
  el('visitorBody').innerHTML=publicGuide();
+ el('guideFootnote').textContent=scene==='own'?'Check local signs and current access rules before you go.':'Sample guide with illustrative visit ideas. Check local signs and current access rules before you go.';
+ el('dashboardFootnote').textContent=(scene==='own'?'':'The starting observations and readings are fictional. ')+'Report counts describe what people logged.';
+ el('toReport').closest('.shareObservation').hidden=scene==='own'&&!enabled().length;
  const weekend=scene==='veluwe'&&state.proposals[weekendProposalIndex()];
  el('reviewWeekendFollowUp').hidden=!(weekend?.status==='approved'&&active(weekend.module)&&current(weekend.module).text===weekend.message);
  el('startWeekend').textContent=weekend?'Continue Veluwe example':'Start Veluwe example';
@@ -1220,7 +1260,7 @@ function saveFile(filename,mime,contents){
 function exportGuide(){
  if(!enabled().length)return;
  const styles=el('styles').textContent.split('\n').filter(line=>!line.includes('thumb.wikimedia.org')||(state.art&&line.startsWith('.land-'+scene+'{'))).join('\n');
- const html='<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width, initial-scale=1"><title>'+esc(state.name)+' · Visitor guide</title><style>'+styles+'.visitorPage .snippet h2{font:400 25px/1.16 var(--serif);letter-spacing:-.03em;color:var(--deep);margin:20px 0 12px}.visitorPage{padding-bottom:36px}</style></head><body><main class="wrap visitorPage">'+publicGuide(false,true)+'<p class="footnote">Sample visitor guide. Please follow local signs and the land manager’s current rules.</p></main></body></html>';
+ const html='<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width, initial-scale=1"><title>'+esc(state.name)+' · Visitor guide</title><style>'+styles+'.visitorPage .snippet h2{font:400 25px/1.16 var(--serif);letter-spacing:-.03em;color:var(--deep);margin:20px 0 12px}.visitorPage{padding-bottom:36px}</style></head><body><main class="wrap visitorPage">'+publicGuide(false,true)+'<p class="footnote">Please follow local signs and the land manager’s current rules.</p></main></body></html>';
  saveFile('Visitor-guide.html','text/html;charset=utf-8',html);toast('Visitor guide downloaded. No private notes or reports included.');
 }
 const textField=(id,name,value,max=100,required=false,rows=0)=>'<div class="field"><label for="'+id+'">'+esc(name)+'</label>'+(rows?'<textarea rows="'+rows+'"':'<input type="text"')+' id="'+id+'" maxlength="'+max+'"'+(required?' required':'')+(rows?'>'+esc(value)+'</textarea>':' value="'+esc(value)+'">')+'</div>';
@@ -1274,8 +1314,10 @@ function editModule(k,add=false,incoming=null){
 }
 function settings(){
  const fields=textField('localName','Community or place name',state.name,48,true)+textField('location','Region or country',state.region,75)+textField('welcome','Welcome message',state.intro,330,false,3);
- formDialog('Site details',fields+'<div class="field"><label class="tick"><input type="checkbox" id="art" '+(state.art?'checked':'')+'>Use the '+esc(place().name)+' cover photo (loads from Wikimedia Commons)</label><label class="tick"><input type="checkbox" id="context" '+(state.context?'checked':'')+'>Show sample visit ideas, map and seasonal story</label></div><details><summary>Community decisions and sharing</summary>'+textField('group','Who can approve, challenge and revise advice?',state.local,880,false,4)+'<label class="tick"><input type="checkbox" id="sharing" '+(state.sharing?'checked':'')+'>Allow reusable module downloads</label><p class="hint">Adds an export button to each module editor. Private notes and observations stay here.</p></details><details><summary>Demo settings</summary><p class="hint">Restore this demo’s modules and observations. Library lessons remain available until removed from the library.</p><button class="quiet danger" id="reset" type="button">Reset demo</button></details>','Save changes',()=>{
-  state.name=el('localName').value.trim();state.region=el('location').value.trim();state.intro=el('welcome').value.trim();state.art=el('art').checked;state.context=el('context').checked;state.local=el('group').value.trim();state.sharing=el('sharing').checked;
+ const media=scene==='own'?' hidden':'';
+ formDialog('Guide settings',fields+'<div class="field"'+media+'><label class="tick"><input type="checkbox" id="art" '+(state.art?'checked':'')+'>Use the '+esc(place().name)+' cover photo (loads from Wikimedia Commons)</label><label class="tick"><input type="checkbox" id="context" '+(state.context?'checked':'')+'>Show sample visit ideas, map and seasonal story</label></div><details><summary>Community decisions and sharing</summary>'+textField('group','Who can approve, challenge and revise advice?',state.local,880,false,4)+(scene==='own'?textField('defaultReviewer','Default group that approves advice',state.reviewer,120):'')+'<label class="tick"><input type="checkbox" id="sharing" '+(state.sharing?'checked':'')+'>Allow reusable module downloads</label><p class="hint">Adds an export button to each module editor. Private notes and observations stay here.</p></details><details'+(scene==='own'?' hidden':'')+'><summary>Demo settings</summary><p class="hint">Restore this demo’s modules and observations. Library lessons remain available until removed from the library.</p><button class="quiet danger" id="reset" type="button">Reset demo</button></details>','Save changes',()=>{
+  state.name=el('localName').value.trim();state.region=el('location').value.trim();state.intro=el('welcome').value.trim();state.art=scene!=='own'&&el('art').checked;state.context=scene!=='own'&&el('context').checked;state.local=el('group').value.trim();state.sharing=el('sharing').checked;
+  if(scene==='own')state.reviewer=el('defaultReviewer').value.trim();
   dismiss();apply('Site details updated.');if(page==='visitor')document.title=state.name+' · Common Ground';
  });
  el('reset').onclick=()=>{
@@ -1360,8 +1402,8 @@ function localExtras(){
 }
 
 function demoChooser(){
- const list=Object.entries(scenes).map(([id,s])=>'<button class="demoTile" data-scene="'+id+'" '+(scene===id?'aria-current="true"':'')+'><span class="land land-'+id+'"></span><span class="demoCopy"><strong>'+s.name+'</strong><span>'+s.tag+'</span><span class="topic">'+s.focus+'</span></span>'+icon(scene===id?'check':'arrow')+'</button>').join('');
- modal('Explore demos','<p>Open a working example. Each community keeps its own changes in this browser.</p><div class="examples">'+list+'</div><p class="hint">The Veluwe is a real region. The scenarios, readings and community decisions are fictional.</p><div class="formEnd"><button class="quiet" id="browseModules">'+icon('book')+'Browse shared modules</button></div><details class="galleryCredit"><summary>Photo credits</summary><div class="photoCredits">'+Object.keys(scenes).map(photoCredit).join('')+'</div></details>');
+ const list=demoIds.map(id=>{const s=scenes[id];return '<button class="demoTile" data-scene="'+id+'" '+(scene===id?'aria-current="true"':'')+'><span class="land land-'+id+'"></span><span class="demoCopy"><strong>'+s.name+'</strong><span>'+s.tag+'</span><span class="topic">'+s.focus+'</span></span>'+icon(scene===id?'check':'arrow')+'</button>'}).join('');
+ modal('Explore demos','<p>Open a working example. Each community keeps its own changes in this browser.</p><div class="examples">'+list+'</div><p class="hint">The Veluwe is a real region. The scenarios, readings and community decisions are fictional.</p><div class="formEnd"><button class="quiet" id="browseModules">'+icon('book')+'Browse shared modules</button></div><details class="galleryCredit"><summary>Photo credits</summary><div class="photoCredits">'+demoIds.map(photoCredit).join('')+'</div></details>');
  el('pane').querySelectorAll('[data-scene]').forEach(b=>b.onclick=()=>switchScene(b.dataset.scene));
  el('browseModules').onclick=library;
 }
@@ -1497,7 +1539,7 @@ function attachWording(k){
 const statusText={pending:'Awaiting review',trial:'Trial in guide',hold:'On hold'};
 function decisionPanel(){
  const s=place(),panel=el('case');
- panel.hidden=scene==='veluwe'?weekendProposalIndex()>=0:!active(s.k);
+ panel.hidden=scene==='own'||(scene==='veluwe'?weekendProposalIndex()>=0:!active(s.k));
  if(panel.hidden){panel.innerHTML='';return}
  if(scene==='veluwe'){
   panel.innerHTML='<div class="caseText"><h2>Weekend arrivals</h2><p>Start the Veluwe example to review the parking proposal.</p></div><button class="secondary" id="dashboardWeekend">Start Veluwe example</button>';
@@ -1560,6 +1602,10 @@ function followUp(r){
 
 
 function boot(){
+ el('homeButton').onclick=()=>{dismiss();activeTab('home');};
+ el('homeDemos').onclick=demoChooser;
+ el('createCommunity').onclick=createOwnWebsite;
+ el('continueCommunity').onclick=()=>switchScene('own');
  el('surveyCase').onclick=veluweCaseNotes;
  el('startIntake').onclick=()=>intakeStart();
  el('startWeekend').onclick=openWeekendExample;
@@ -1589,13 +1635,15 @@ function boot(){
   localStorage.setItem(key+'-test','1');localStorage.removeItem(key+'-test');
  }catch{saved=false}
  draw();
+ activeTab('home');
  // Links open the requested view without modifying the current local community.
  if(window.location?.search){
   const view=new URLSearchParams(window.location.search).get('view');
-  if(view==='veluwe'&&scene!=='veluwe')switchScene('veluwe');
+  if(view==='veluwe')switchScene('veluwe');
+  if(view==='setup'){if(hasOwnWebsite())switchScene('own');else createOwnWebsite();}
   if(view==='visitor')activeTab('visitor');
-  if(view==='library')library();
-  if(view==='intake')intakeStart();
+  if(view==='library'){activeTab('builder');library();}
+  if(view==='intake'){activeTab('builder');intakeStart();}
  }
 }
 
