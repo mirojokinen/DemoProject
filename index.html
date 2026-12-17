@@ -90,19 +90,105 @@ legend{font-weight:650;font-size:14px;padding:0 4px}
 #toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#193d32;color:#fff;padding:11px 18px;border-radius:12px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none;max-width:calc(100% - 30px)}
 #toast.show{opacity:1}
 footer{border-top:1px solid var(--line);margin-top:40px;padding:18px 0 30px;font-size:13px;color:var(--muted)}
+@media(max-width:389px){
+ .bar .placeTag{max-width:100%;margin-left:0;text-align:left;flex-basis:100%}
+ .placeTag:empty{display:none}
+}
 @media print{.mast,footer,.noprint{display:none}}
+.brand,.theme summary,.jump strong{display:flex;align-items:center;gap:10px}
+.mark{width:34px;height:34px;flex:none}
+.symbol{width:21px;height:21px;flex:none}
+.btn,nav button,summary,.jump{transition:background-color .15s,color .15s,border-color .15s}
+@media (hover:hover){
+ .btn:not(.alt,.link):enabled:hover{background:#0d3429}
+ .btn.alt:enabled:hover,.jump:hover,nav button:hover{background:#e8f2ea;border-color:#739d87}
+ .btn.link:hover,a:hover{text-decoration-thickness:2px}
+ .theme summary:hover{filter:brightness(.97)}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.entry{display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:clamp(20px,3vw,32px)}
+.entry h2{font:400 27px/1.2 var(--serif)}
+.entry .btn{margin-top:auto}
+.entry.pilot{background:#eaf2e9;border-color:#cfdfcc}
+.entry .meta{color:#41584d;margin-bottom:8px;font-size:15px;max-width:49ch}
+.steps{padding:24px 0;border-block:1px solid var(--line);gap:22px}
+.step b{font-size:20px}
+.step{font-size:14px;color:#42594f}
+.why{background:transparent;padding:0;max-width:76ch}
+.themes{display:grid;gap:12px}
+.theme,.theme:first-child{--accent:#256147;--wash:#edf5ed;background:white;border:1px solid var(--line);border-radius:15px}
+.theme.Social{--accent:#365588;--wash:#edf2fa}
+.theme.Economic{--accent:#88501f;--wash:#fcf3e5}
+.theme>summary{padding:17px 20px;list-style:none;border-radius:14px;background:var(--wash);color:var(--accent);font-size:17px}
+.theme>summary::-webkit-details-marker{display:none}
+.theme>summary:after{content:'';width:8px;height:8px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);margin:0 3px 4px auto;flex:none}
+.theme[open]>summary:after{transform:rotate(225deg);margin-bottom:-4px}
+.theme[open]>summary{border-radius:14px 14px 0 0}
+.theme>summary .meta{font-weight:500;display:block;color:inherit}
+.theme .mod{margin:0 20px}
+.jump{display:flex;flex-direction:column;align-items:flex-start;gap:5px;text-align:left;color:var(--deep);padding:16px 20px;cursor:pointer}
+.jump strong{font-size:17px;width:100%}
+.jump strong:after{content:'↓';margin-left:auto;font-weight:400}
+.jump span{font-size:14px}
+.jump b{font:400 29px var(--serif);margin-right:5px}
+.dashboard .section{scroll-margin:20px}
+.author{grid-template-columns:2fr 1fr;gap:12px}
+.author details{grid-column:1/-1;border-top:1px solid var(--line);padding-top:10px}
+.author p{margin-top:8px;font-size:14px;max-width:75ch}
+footer.wrap{display:flex;gap:8px 18px;align-items:center;flex-wrap:wrap}
+footer .danger{margin-left:auto}
+footer .btn.link{font-size:13px;min-height:36px}
+.btn.destructive{background:#8c3323;border-color:#8c3323}
+.btn.destructive:enabled:hover{background:#712918}
+.card,.row>*,.between>*,.bar>*,.mod>*,.author>*,.tip,dialog,dd,.cover,.head{min-width:0;overflow-wrap:anywhere}
+input[type=file]{max-width:100%}
+@media(max-width:860px){
+ .bar{gap:4px 12px}
+ .placeTag{max-width:30%}
+ .dashboard .grid3{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+ .jump{padding:14px}
+}
+@media(max-width:700px){
+ .bar{padding-top:12px}
+ .bar:has(nav[hidden]){padding-bottom:12px}
+ .placeTag{max-width:42%;text-align:right;font-size:12px}
+ nav{order:3;flex:1 0 100%;gap:0;justify-content:space-between}
+ nav button{padding:12px 4px 10px;font-size:14px}
+ .wrap{width:calc(100% - 32px)}
+ .brand{font-size:19px;gap:6px}
+ .mark{width:28px;height:28px}
+ .head{margin:24px 0 16px}
+ .section{margin:22px 0}
+ .grid2,.steps,.author,.dashboard .grid3{grid-template-columns:minmax(0,1fr)}
+ .card{padding:16px}
+ .jump{flex-direction:row;align-items:center;justify-content:space-between;padding:10px 14px}
+ .jump strong{width:auto;font-size:15px;gap:7px}
+ .jump strong:after{display:none}
+ .jump span{font-size:13px;text-align:right}
+ .jump b{font-size:21px}
+ .theme>summary{padding:14px;font-size:16px}
+ .theme .mod{margin:0 14px;gap:6px}
+ .btn.link{min-height:38px}
+ .badge{white-space:normal}
+ .dlgHead,#pane{padding:16px}
+ .dlgHead h2{font-size:18px}
+ .cover{min-height:240px}
+ .cover:after{background:linear-gradient(15deg,rgba(8,28,21,.88),rgba(8,28,21,.5) 76%,rgba(8,28,21,.25))}
+ .themes{margin-top:12px}
+ footer .danger{margin-left:0}
+}
 </style>
 </head>
 <body>
 <header class="mast"><div class="wrap bar">
- <button class="brand" data-go="home">Common Ground</button>
+ <button class="brand" data-go="home" aria-label="Common Ground home"><svg class="mark" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="12" fill="#164b39"/><circle cx="23" cy="11" r="4" fill="#f3cb7e"/><path d="M5 17Q17 17 26 30M10 28Q19 18 31 18" fill="none" stroke="#f4f8ef" stroke-width="2.4" stroke-linecap="round"/></svg>Common Ground</button>
  <nav id="nav" aria-label="Workspace" hidden>
   <button data-go="setup">Set up</button><button data-go="community">Community</button><button data-go="guide">Visitor guide</button>
  </nav>
  <span class="placeTag" id="placeTag"></span>
 </div></header>
 <main id="main" class="wrap" tabindex="-1"></main>
-<footer class="wrap">Common Ground · Free and open source (MIT licence) · <a href="https://github.com/mirojokinen/DemoProject" target="_blank" rel="noopener noreferrer">Source on GitHub</a> · Working demo: everything is saved in this browser only. <button type="button" class="btn link danger" data-act="reset">Reset Veluwe demo</button></footer>
+<footer class="wrap"><span>Common Ground · Free and open source (MIT licence)</span><a href="https://github.com/mirojokinen/DemoProject" target="_blank" rel="noopener noreferrer">Source on GitHub</a><button type="button" class="btn link" data-act="background">Research behind Common Ground</button><button type="button" class="btn link danger" data-act="reset">Reset everything</button></footer>
 <dialog id="dlg" aria-labelledby="dlgTitle"><div class="dlgHead"><h2 id="dlgTitle"></h2><button type="button" class="btn link" data-act="close">Close</button></div><div id="pane"></div></dialog>
 <div id="toast" role="status" aria-live="polite"></div>
 <script>
@@ -202,7 +288,33 @@ const blank=name=>({v:2,name,region:'',intro:'',author:name+' community',process
 
 // ---------- Storage ----------
 const KEY={veluwe:'cg2-veluwe',own:'cg2-own'},SHARED='cg2-shared',mem={};
-let warned=false;
+let warned=false,resetEpoch=0;
+const resetKeys=[KEY.own,KEY.veluwe,SHARED,'cg2-scene',
+ 'cg-demo-selection-1','common-ground-own-website-1','common-ground-veluwe-builder-v3',
+ 'common-ground-example-reef-1','common-ground-example-heritage-1','cg-local-lessons-1'];
+function restoreDefaults(){
+ resetEpoch++;
+ delete mem.own;delete mem.veluwe;imported=[];
+ scene='veluwe';state=mem.veluwe=seedVeluwe();
+ warned=false;asMember=false;obsFilter='all';openPid=null;
+ go('home');
+}
+function reset(){
+ modal('Reset everything?',`<p>This permanently deletes your own guide, imported modules, saved lessons and all edits to the Veluwe pilot in this browser, including earlier demo versions.</p>
+ <p class="warn">This cannot be undone. Download any guide or modules you want to keep first.</p>
+ <div class="foot"><button type="button" class="btn alt" data-act="close" autofocus>Cancel</button><button type="button" class="btn destructive" data-act="confirmReset">Delete and reset everything</button></div>`);
+}
+function confirmReset(){
+ if(!$('dlg').open)return;
+ let failed=false;
+ for(const key of resetKeys){try{localStorage.removeItem(key)}catch{failed=true}}
+ restoreDefaults();
+ if(failed)modal('Reset incomplete','<p>The demo was restored for this session, but the browser blocked clearing some saved data. It may reappear on reload.</p>');
+ else toast('All Common Ground data cleared. Demo restored.');
+}
+window.addEventListener('storage',e=>{
+ if((e.key==='cg2-scene'||e.key===SHARED)&&e.newValue===null){restoreDefaults();toast('Common Ground was reset in another tab.')}
+});
 function load(sc){
  if(mem[sc])return mem[sc];
  let v=null;try{v=JSON.parse(localStorage.getItem(KEY[sc]))}catch{}
@@ -266,40 +378,49 @@ function render(){
 }
 function go(p){page=p;close();render();$('main').focus({preventScroll:true});scrollTo(0,0)}
 
+const ICONS={
+ Environmental:'M20 3C18 6 6 3 4 12a7 7 0 0 0 12 6C20 14 20 8 20 3ZM3 21l11-11',
+ Social:'M15 21v-2a6 6 0 0 0-12 0v2M13 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0ZM17 4a4 4 0 0 1 0 7M21 21v-2a6 6 0 0 0-4-5',
+ Economic:'M3 10v10h18V10M2 10l2-7h16l2 7q-2 4-5 0-2 4-5 0-2 4-5 0-3 4-5 0ZM8 20v-6h5v6',
+ Listen:'M4 3h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H9l-6 4V4a1 1 0 0 1 1-1ZM7 8h10M7 12h6',
+ Decide:'M4 12l5 5L20 6',
+ Track:'M3 3v18h18M7 15l5-6 4 3 5-7'
+};
+const icon=k=>`<svg class="symbol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${ICONS[k]}"/></svg>`;
 function viewHome(){
- const own=hasOwn();
+ const own=hasOwn()&&load('own');
  return `<section class="head"><h1>Your place, told by the people who live there.</h1>
- <p>Common Ground is a free, open-source tool that helps a community decide together what visitors should know, publish it as a visitor guide and check whether it helps.</p></section>
- <div class="why"><strong>Why?</strong> Large platforms and organisations usually decide how a place is presented to visitors. Common Ground gives that choice to the community, with research-based modules so no consultant or developer is needed.</div>
- <div class="grid3 section">
-  <div class="card step"><b>1 · Choose</b>Pick research-based modules on environmental, social and economic topics.</div>
-  <div class="card step"><b>2 · Decide</b>Anyone shares observations. The community turns them into proposals, discusses them and publishes advice.</div>
-  <div class="card step"><b>3 · Track and share</b>Check one indicator per topic and share what worked with other communities.</div>
- </div>
+ <p>Create a visitor guide together. Choose local priorities, agree on advice and see what changes.</p></section>
  <div class="grid2 section">
-  <article class="card"><span class="badge b-survey">Based on our survey</span><h2 style="margin:10px 0 6px">See the Veluwe pilot</h2><p class="meta">Fifteen people from 15 Veluwe localities answered our survey. Their concerns shape this example. Wording, votes, decisions and readings are illustrative.</p><div class="row" style="margin-top:14px"><button type="button" class="btn" data-act="openScene" data-id="veluwe">Open the Veluwe pilot</button></div></article>
-  <article class="card"><span class="badge">Your place</span><h2 style="margin:10px 0 6px">${own?'Continue your guide':'Create your own'}</h2><p class="meta">Name your place, pick a topic and write a first proposal. It takes a few minutes.</p><div class="row" style="margin-top:14px"><button type="button" class="btn alt" data-act="${own?'openScene':'createOwn'}" data-id="own">${own?'Continue':'Create your own guide'}</button></div></article>
+  <article class="card entry pilot"><h2>Explore the Veluwe pilot</h2><p class="meta">Try a working example based on concerns raised by 15 survey respondents. The proposals, votes and results are illustrative.</p><button type="button" class="btn" data-act="openScene" data-id="veluwe">Open the Veluwe pilot</button></article>
+  <article class="card entry"><h2>${own?'Continue your guide':'Create your own guide'}</h2><p class="meta">${own?'Pick up where you left off in '+esc(own.name)+'.':'Start with the name of your place. Choose a topic or add a priority of your own.'}</p><button type="button" class="btn alt" data-act="${own?'openScene':'createOwn'}" data-id="own">${own?'Continue':'Create your own guide'}</button></article>
  </div>
- <p class="hint">No accounts or server: everything you do here stays in this browser.</p>`;
+ <p class="why">Large platforms and organisations often decide how a place is presented. Common Ground gives local communities that choice.</p>
+ <div class="grid3 steps section">
+  <div class="step"><b>1 · Choose</b>Pick research-based modules that fit your community’s priorities.</div>
+  <div class="step"><b>2 · Decide together</b>Discuss observations and proposals, then publish the advice you agree on.</div>
+  <div class="step"><b>3 · Track and share</b>Check what changes over time and share lessons with other communities.</div>
+ </div>
+ <p class="hint">This demo saves your work in this browser only. No account is needed.</p>`;
 }
 
 function checklist(){
  const s=state,steps=[
   ['Name your place',true,''],
   ['Write a first proposal',s.proposals.length>0,'<button type="button" class="btn" data-act="newProposal">Write a proposal</button>'],
-  ['Discuss and publish it',s.proposals.some(p=>p.status==='published'),'<button type="button" class="btn alt" data-go="community">Go to Community</button>'],
-  ['Set an indicator',Object.values(s.indicators).some(i=>i.measure),'<button type="button" class="btn alt" data-go="community">Community → Track</button>']];
+  ['Discuss and publish it',s.proposals.some(p=>p.status==='published'),'<button type="button" class="btn alt" data-act="toDecide">Go to Community</button>'],
+  ['Set an indicator',Object.values(s.indicators).some(i=>i.measure),'<button type="button" class="btn alt" data-act="toTrack">Community → Track</button>']];
  const next=steps.find(x=>!x[1]);
  return `<div class="card section"><h2>Getting started</h2><ol>${steps.map(([t,d])=>`<li>${d?'✓ ':''}${esc(t)}</li>`).join('')}</ol>${next?`<div class="row">${next[2]}</div>`:'<p class="meta">Your guide is live in this browser. Download it when you are ready.</p>'}<p class="hint">No consultant or developer needed: each module includes research, example advice and an indicator to adapt.</p></div>`;
 }
 function viewSetup(){
- const act=activeMods();
+ const act=activeMods(),expanded=new Set(Array.from(document.querySelectorAll('details[data-theme][open]'),el=>el.dataset.theme));
  const top=scene==='veluwe'?`<div class="card section"><div class="between"><div><span class="badge b-survey">Based on our survey</span><h2 style="margin:8px 0 4px">The Veluwe pilot</h2><p class="meta">Concerns raised in our survey of 15 locals. Proposals, votes, decisions and readings in this demo are illustrative.</p></div><div class="row"><button type="button" class="btn alt" data-act="survey">Survey findings</button><button type="button" class="btn" data-act="openProposal" data-id="p-weekend">Weekend arrivals case</button></div></div></div>`:checklist();
- const themes=THEMES.map(t=>{const ms=allMods().filter(m=>m.theme===t);return `<details class="theme" open><summary>${t} <span class="meta">· ${ms.map(m=>esc(m.name)).join(', ')}</span></summary>${ms.map(m=>`<div class="mod"><div><h3>${esc(m.name)} ${act.has(m.id)?'<span class="badge b-pub">In use</span>':''}${m.local?' <span class="badge">Local priority</span>':''}</h3><p>${esc(m.hint)}</p></div><div class="row"><button type="button" class="btn link" data-act="research" data-id="${m.id}">Research</button><button type="button" class="btn alt" data-act="newProposal" data-id="${m.id}">Propose advice</button></div></div>`).join('')}</details>`}).join('');
+ const themes=THEMES.map(t=>{const ms=allMods().filter(m=>m.theme===t);return `<details class="theme ${t}"${expanded.has(t)?' open':''} data-theme="${t}"><summary>${icon(t)}<span>${t}<span class="meta">${ms.length} modules · ${ms.filter(m=>act.has(m.id)).length} in use</span></span></summary>${ms.map(m=>`<div class="mod"><div><h3>${esc(m.name)} ${act.has(m.id)?'<span class="badge b-pub">In use</span>':''}${m.local?' <span class="badge">Local priority</span>':''}</h3><p>${esc(m.hint)}</p></div><div class="row"><button type="button" class="btn link" data-act="research" data-id="${m.id}">Research</button><button type="button" class="btn alt" data-act="newProposal" data-id="${m.id}">Propose advice</button></div></div>`).join('')}</details>`}).join('');
  const shared=[...BUILTIN,...imported].map(t=>`<article class="card"><div class="row"><span class="badge">${esc(t.moduleName||M(t.module).name)}</span>${t.label==='survey'?'<span class="badge b-survey">Concern from our survey</span>':t.label==='imported'?'<span class="badge b-muted">Imported</span>':''}</div><h3 style="margin:10px 0 4px">${esc(t.title||t.goal)}</h3><p class="meta">Shared by ${esc(t.from)}</p>${t.advice?`<p style="margin-top:8px">${esc(t.advice)}</p>`:''}${t.request?`<p class="meta">Includes a request to ${esc(t.request.to)}.</p>`:''}<div class="row" style="margin-top:12px"><button type="button" class="btn alt" data-act="adapt" data-id="${esc(t.key)}">Adapt for ${esc(state.name)}</button>${t.label==='imported'?`<button type="button" class="btn link danger" data-act="removeShared" data-id="${esc(t.key)}">Remove</button>`:''}</div></article>`).join('');
- return `<section class="head"><h1>Set up ${esc(state.name)}</h1><p>Choose topics that matter here. Each module comes with research, example advice and an indicator. Proposals go to the community before anything reaches visitors.</p></section>
+ return `<section class="head"><h1>Set up · ${esc(state.name)}</h1><p>Choose topics that matter here. Each module comes with research, example advice and an indicator. Proposals go to the community before anything reaches visitors.</p></section>
  ${top}
- <section class="section"><div class="between"><div><h2>Modules</h2><p class="intro">Grouped by the Triple Bottom Line: environmental, social and economic.</p></div><button type="button" class="btn alt" data-act="addPriority">Add a local priority</button></div><div class="card" style="padding-top:6px;padding-bottom:6px">${themes}</div></section>
+ <section class="section"><div class="between"><div><h2>Modules</h2><p class="intro">Explore the three Triple Bottom Line themes. Choose “Propose advice” to start a discussion.</p></div><button type="button" class="btn alt" data-act="addPriority">Add a local priority</button></div><div class="themes">${themes}</div></section>
  <section class="section"><h2>Shared by other communities</h2><p class="intro">Adapt what another community tried. Adapting creates a new proposal here, so your community still decides.</p><div class="grid2">${shared}</div><div class="field" style="margin-top:16px"><label for="importFile">Import a shared module (JSON file)</label><input type="file" id="importFile" accept=".json,application/json"><p class="hint">Files stay in this browser. You can export any proposal as a module from its detail view.</p></div></section>
  <section class="section"><h2>Visitor guide</h2><div class="card"><dl><dt class="lbl">Name</dt><dd>${esc(state.name)}${state.region?' · '+esc(state.region):''}</dd><dt class="lbl">Written by</dt><dd>${esc(state.author)}</dd><dt class="lbl">How we decide</dt><dd>${esc(state.process)}</dd></dl><div class="row"><button type="button" class="btn alt" data-act="settings">Edit guide details</button><button type="button" class="btn" data-go="guide">Open visitor guide</button><button type="button" class="btn link" data-act="download">Download visitor guide</button></div><p class="hint">The download is a single HTML file with public content only. You can publish it on a free static host, for example by uploading it to a GitHub Pages repository.</p></div></section>`;
 }
@@ -331,12 +452,26 @@ function viewCommunity(){
   return `<article class="item"><div class="between"><div style="flex:1 1 240px"><h3>${esc(m.name)}</h3><p class="meta">${i?.measure?esc(i.measure):'No indicator yet'}</p></div><div style="min-width:150px"><strong>${last?esc(last.value):'No reading yet'}</strong><div class="meta">${last?fmt(last.date)+(last.sample?' · Illustrative':''):''}</div></div><div class="row">${i?.measure?`<button type="button" class="btn alt" data-act="reading" data-id="${id}">Record reading</button>`:''}<button type="button" class="btn link" data-act="indicator" data-id="${id}">${i?.measure?'Edit indicator':'Set indicator'}</button></div></div>${r.length>1?`<details style="margin-top:8px"><summary>History (${r.length})</summary>${r.slice().reverse().map(x=>`<p class="meta">${fmt(x.date)} · ${esc(x.value)}${x.sample?' · Illustrative':''}</p>`).join('')}</details>`:''}</article>`}).join('');
  const F={all:'All observations',open:'Waiting for a response',answered:'Answered',proposal:'Became proposal',declined:'Not taken forward'};
  const list=state.obs.slice().sort((a,b)=>b.date.localeCompare(a.date)).filter(o=>obsFilter==='all'||(obsFilter==='open'?['new','review'].includes(o.status):o.status===obsFilter)).map(oRow).join('');
- return `<section class="head"><h1>Community</h1><p>Anyone can share an observation. The community reviews it, turns it into a proposal if action is needed, decides together and publishes advice to the visitor guide. Indicators show whether it helped.</p><p class="hint">This demo simulates all roles in one browser.</p></section>
- <section class="section"><div class="between"><div><h2>Decide</h2><p class="intro">Proposals can contain visitor advice, which the community decides, and requests to organisations that hold the land or rules, which they decide.</p></div><div class="row"><label class="tick"><input type="checkbox" data-member${asMember?' checked':''}> Try as a community member</label><button type="button" class="btn" data-act="newProposal">New proposal</button></div></div><div class="card">${props||'<p class="empty">No proposals yet.</p>'}</div></section>
- <section class="section"><h2>Track</h2><p class="intro">One indicator per topic in use. Keep the same method between readings so they can be compared.</p><div class="card">${track||'<p class="empty">Topics appear here once the community has a proposal or an indicator for them.</p>'}</div></section>
- <section class="section"><div class="between"><div><h2>Listen</h2><p class="intro">Observations from visitors, residents and businesses. Each gets a recorded outcome: answered, turned into a proposal, or not taken forward with a reason.</p></div><div class="row"><select id="obsFilter" aria-label="Filter observations">${Object.entries(F).map(([k,t])=>`<option value="${k}"${k===obsFilter?' selected':''}>${t}</option>`).join('')}</select><button type="button" class="btn alt" data-act="share">Log an observation</button></div></div><div class="card">${list||'<p class="empty">No observations match.</p>'}</div></section>`;
+ const waiting=state.obs.filter(o=>['new','review'].includes(o.status)).length;
+ const open=state.proposals.filter(p=>p.status==='open').length;
+ const published=guideTips().length;
+ const summary=[['Listen',waiting,'awaiting a response'],['Decide',open,open===1?'open proposal':'open proposals'],['Track',published,published===1?'published tip':'published tips']];
+ return `<div class="dashboard"><section class="head" id="panel-Overview"><h1 tabindex="-1">Community</h1><p>Review observations, decide what to publish and track what changes.</p><p class="hint">This demo simulates all roles in one browser.</p></section>
+ <div class="grid3">${summary.map(([id,n,label])=>`<button class="card jump" type="button" data-act="jump" data-id="${id}"><strong>${icon(id)}${id}</strong><span><b>${n}</b> ${label}</span></button>`).join('')}</div>
+ <section class="section" id="panel-Listen"><div class="between"><div><h2 tabindex="-1">Listen</h2><p class="intro">Respond to observations from visitors, residents and businesses. Record what you decided and why.</p></div><div class="row"><select id="obsFilter" aria-label="Filter observations">${Object.entries(F).map(([k,t])=>`<option value="${k}"${k===obsFilter?' selected':''}>${t}</option>`).join('')}</select><button type="button" class="btn alt" data-act="share">Log an observation</button></div></div><div class="card">${list||'<p class="empty">No observations match.</p>'}</div><button type="button" class="btn link" data-act="jump" data-id="Overview">Back to overview ↑</button></section>
+ <section class="section" id="panel-Decide"><div class="between"><div><h2 tabindex="-1">Decide</h2><p class="intro">The community decides what advice to publish. Land managers, municipalities and platforms decide how to respond to requests.</p></div><div class="row"><label class="tick"><input type="checkbox" data-member${asMember?' checked':''}> Try as a community member</label><button type="button" class="btn" data-act="newProposal">New proposal</button></div></div><div class="card">${props||'<p class="empty">No proposals yet.</p>'}</div><button type="button" class="btn link" data-act="jump" data-id="Overview">Back to overview ↑</button></section>
+ <section class="section" id="panel-Track"><h2 tabindex="-1">Track</h2><p class="intro">Track each topic before and after advice is published. Use the same method each time.</p><button type="button" class="btn link" data-go="guide">View published advice</button><div class="card">${track||'<p class="empty">Topics appear here once the community has a proposal or an indicator for them.</p>'}</div><button type="button" class="btn link" data-act="jump" data-id="Overview">Back to overview ↑</button></section>
+ </div>`;
+
 }
 
+function jump(id){
+ const panel=$('panel-'+id);
+ if(!panel)return;
+ panel.querySelector('h1,h2').focus({preventScroll:true});
+ if(id==='Overview')scrollTo(0,0);
+ else panel.scrollIntoView({block:'start'});
+}
 function guideTips(){
  const best={};
  for(const p of state.proposals)if(p.status==='published'&&p.advice?.text){const c=best[p.module];if(!c||p.publishedAt>=c.publishedAt)best[p.module]=p}
@@ -347,8 +482,8 @@ function guideHTML(pub){
  const cards=tips.map(p=>`<article class="card tip" id="tip-${p.module}"><span class="meta">${esc(M(p.module).name)}</span><h3>${esc(p.advice.title)}</h3><p>${esc(p.advice.text)}</p>${p.advice.reason?`<details><summary>Why we ask</summary><p>${esc(p.advice.reason)}</p></details>`:''}<p class="meta">Agreed by ${esc(p.publishedBy)} · ${fmt(p.publishedAt)}${p.label?' · Illustrative':''}</p>${pub?'':`<div><button type="button" class="btn link" data-act="reconsider" data-id="${p.id}">Ask to reconsider</button></div>`}</article>`).join('');
  const off=OFFICIAL[scene]?`<div class="card links">${OFFICIAL[scene].map(([w,t,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(w)} · ${esc(t)}</a>`).join('')}<p class="hint">Different areas of the Veluwe have different managers and rules.</p></div>`:'<div class="card"><p>Follow signs and instructions from the local site manager.</p></div>';
  return `<div class="cover${state.art?' photo':''}">${state.region?`<p>${esc(state.region)}</p>`:''}<h1>${esc(state.name)}</h1>${state.intro?`<p>${esc(state.intro)}</p>`:''}</div>
- <section class="card author"><div><strong>Written by</strong>${esc(state.author)}</div><div><strong>How we decide</strong>${esc(state.process)}</div><div><strong>Last updated</strong>${last?fmt(last):'Nothing published yet'}</div></section>
  <section class="section"><h2>Community advice</h2><p class="intro">Suggestions agreed by the community. They do not replace official rules.</p><div class="grid2">${cards||'<p class="empty">No advice has been published yet. Advice appears here once the community publishes a proposal.</p>'}</div></section>
+ <section class="card author"><div><strong>Written by</strong>${esc(state.author)}</div><div><strong>Last updated</strong>${last?fmt(last):'Nothing published yet'}</div><details><summary>How we decide</summary><p>${esc(state.process)}</p></details></section>
  <section class="section"><h2>Official rules</h2><p class="intro">Set by the organisations that manage the land. Always follow local signs.</p>${off}</section>
  ${pub?'':`<section class="card section between"><div><h2>Something changed?</h2><p class="meta">Anyone can share an observation. The community reviews every one and records what happened.</p></div><button type="button" class="btn" data-act="share">Share an observation</button></section>`}
  ${scene==='veluwe'?'<p class="hint">Demo: this pilot builds on concerns from our survey. The published advice, decisions and readings are illustrative.</p>':''}
@@ -384,7 +519,7 @@ function proposalForm(seed={},editId=null){
   else{p={id:'p-'+uid(),status:'open',vote:0,comments:[],origin:seed.origin||'',from:seed.from||'',label:'',sourceObs:seed.sourceObs||[],replaces:seed.replaces||'',...data};state.proposals.push(p)}
   for(const o of state.obs)if(p.sourceObs.includes(o.id)){o.status='proposal';o.proposalId=p.id}
   if(seed.measure&&!state.indicators[mod]?.measure)state.indicators[mod]={measure:seed.measure,how:seed.how||'',readings:[]};
-  save();close();page='community';render();scrollTo(0,0);toast(editId?'Proposal updated.':'Proposal shared for community discussion.');
+  save();go('community');jump('Decide');toast(editId?'Proposal updated.':'Proposal shared for community discussion.');
  });
  const upd=()=>{const m=M($('fMod').value),f=FRAMES[m.id];$('useEx').hidden=!m.text;
   $('framesBox').innerHTML=f?`<p class="lbl" style="margin-top:10px">Try a different framing</p><div class="row">${Object.keys(f).map(k=>`<button type="button" class="btn alt" data-frame="${esc(k)}">${esc(k)}</button>`).join('')}</div><p class="hint">Inspired by Jacobs & Harms (2014), who measured whale watchers’ intentions, not behaviour. Test locally.</p>`:''};
@@ -437,6 +572,18 @@ function respond(id){
 function indicatorForm(id){const m=M(id),i=state.indicators[id]||{};form('Indicator · '+m.name,fld('iM','What to track',i.measure||m.measure,{req:true,max:110})+fld('iH','How to check it',i.how||m.how,{rows:3,max:600})+'<p class="hint">Keep the same method between readings so they can be compared.</p>','Save',()=>{state.indicators[id]={measure:val('iM'),how:val('iH'),readings:i.readings||[]};save();close();render();toast('Indicator saved.')})}
 function readingForm(id){const i=state.indicators[id];if(!i?.measure)return indicatorForm(id);form('Record reading · '+M(id).name,`<p><strong>${esc(i.measure)}</strong></p>${i.how?`<p class="meta" style="margin-bottom:12px">${esc(i.how)}</p>`:''}`+fld('rV','New reading','',{req:true,max:85,hint:'Include units. Leave out personal details.'}),'Save reading',()=>{i.readings.push({value:val('rV'),date:today()});save();close();render();toast('Reading saved.')})}
 function settings(){form('Guide details',fld('sName','Place or community name',state.name,{req:true,max:48})+fld('sRegion','Region',state.region,{max:80})+fld('sIntro','Welcome message',state.intro,{rows:2,max:300})+fld('sAuthor','Who writes this guide?',state.author,{max:200})+fld('sProc','How does your community decide what is published?',state.process,{rows:4,max:700,hint:'Shown on the visitor guide and when publishing.'})+(scene==='veluwe'?`<label class="tick"><input type="checkbox" id="sArt"${state.art?' checked':''}> Use the Posbank cover photo (loads from Wikimedia Commons)</label>`:''),'Save',()=>{Object.assign(state,{name:val('sName'),region:val('sRegion'),intro:val('sIntro'),author:val('sAuthor'),process:val('sProc')});if($('sArt'))state.art=$('sArt').checked;save();close();render();toast('Guide details saved.')})}
+function background(){
+ const cite=(ref,name)=>`<a href="${esc(ref[2])}" target="_blank" rel="noopener noreferrer">${esc(name)}</a>`;
+ modal('Research behind Common Ground',`
+ <p>The Veluwe pilot starts with concerns from 15 survey respondents. The examples show how a community could respond. Their effects have yet to be tested.</p>
+ <h3>Psychology · What helps visitors act?</h3>
+ <p>Whale tourism research explored how different messages shape intentions (${cite(JH,'Jacobs & Harms, 2014')}). Try the alternative wordings in a proposal. If visitors lack a practical option, such as a designated parking space, the COM-B questions prompt a request to the organisation that can provide it (${cite(MICHIE,'Michie et al., 2011')}).</p>
+ <h3>Sociology · Whose views count?</h3>
+ <p>Seven respondents rarely or never felt heard. Drawing on the Policy Arrangement Approach (${cite(ARTS,'Arts et al., 2006')}), proposals ask who is affected and who should be consulted. The community can record objections and explain what happened to an observation.</p>
+ <h3>Geography · Where do visitors go?</h3>
+ <p>A route suggested by an app can send people across farmland. Drawing on the politics of artefacts (${cite(WINNER,'Winner, 1980')}), the pilot pairs advice to follow marked paths with a request to correct the route. Tracking helps communities check whether pressure shifts elsewhere.</p>
+ <div class="foot"><button type="button" class="btn alt" data-act="survey">Survey findings</button></div>`);
+}
 function survey(){modal('Survey findings · the Veluwe',`<p>Fifteen people from 15 Veluwe localities answered our survey: five each from tourism and hospitality, residents and village council, and nature and rural interests.</p>
  <h3>Representation</h3><p>Four respondents felt official visitor information did not really reflect local wishes. They described the promotion of busy places and routes across private farmland. Seven rated communication from parks and tourism bodies as unclear; four rated it clear.</p>
  <h3>Feeling heard</h3><p>Seven rarely or never felt heard (five rarely, two not at all). Seven chose neutral or sometimes, one had no opinion and nobody chose often or fully.</p>
@@ -457,9 +604,10 @@ function exportTpl(id){
  download('Common Ground module.json','application/json',JSON.stringify({schema:'cg2-template',from:state.name,module:p.module,moduleName:m.name,theme:m.theme,goal:p.goal,title:p.advice?.title||'',advice:p.advice?.text||'',reason:p.advice?.reason||'',request:p.request?{to:p.request.to,ask:p.request.ask}:null,measure:i.measure||'',how:i.how||''},null,2));
 }
 async function importFile(input){
- const f=input.files?.[0];if(!f)return;
+ const f=input.files?.[0],epoch=resetEpoch;if(!f)return;
  try{
   if(f.size>100000)throw 0;const d=JSON.parse(await f.text());const s=(v,n)=>typeof v==='string'&&v.length<=n?v.trim():'';
+  if(epoch!==resetEpoch)return;
   if(d.schema!=='cg2-template')throw 0;
   const t={key:'i-'+uid(),label:'imported',from:s(d.from,60)||'Another community',module:s(d.module,40),moduleName:s(d.moduleName,60),theme:s(d.theme,20),goal:s(d.goal,240),title:s(d.title,88),advice:s(d.advice,520),reason:s(d.reason,400),measure:s(d.measure,110),how:s(d.how,600),request:d.request&&s(d.request.ask,400)?{to:s(d.request.to,100)||'Responsible party',ask:s(d.request.ask,400)}:null};
   if(!t.goal||!(t.advice||t.request))throw 0;
@@ -478,12 +626,14 @@ function createOwn(){form('Create your guide',fld('ownName','What is your place 
 
 // ---------- Actions ----------
 const ACT={
- close,
+ close,jump,
+ toDecide:()=>{go('community');jump('Decide')},
+ toTrack:()=>{go('community');jump('Track')},
  openScene:id=>{if(switchScene(id))go('setup')},
  createOwn,survey,research,settings,addPriority,adapt,exportTpl,
  removeShared:id=>{imported=imported.filter(t=>t.key!==id);saveShared();render()},
  download:exportGuide,
- reset:()=>{if(!confirm('Restore the Veluwe demo? This clears your changes to the Veluwe pilot only. Your own guide and imported modules are kept.'))return;scene='veluwe';state=mem.veluwe=seedVeluwe();asMember=false;obsFilter='all';save();go('home');toast('Veluwe demo restored.')},
+ reset,confirmReset,background,
  newProposal:id=>proposalForm(id?{module:id,origin:'template',advice:{}}:{advice:{}}),
  openProposal,respond,share:()=>obsForm({}),
  reading:readingForm,indicator:indicatorForm,
