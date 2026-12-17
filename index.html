@@ -114,7 +114,6 @@ footer{border-top:1px solid var(--line);margin-top:40px;padding:18px 0 30px;font
 .steps{padding:24px 0;border-block:1px solid var(--line);gap:22px}
 .step b{font-size:20px}
 .step{font-size:14px;color:#42594f}
-.why{background:transparent;padding:0;max-width:76ch}
 .themes{display:grid;gap:12px}
 .theme,.theme:first-child{--accent:#256147;--wash:#edf5ed;background:white;border:1px solid var(--line);border-radius:15px}
 .theme.Social{--accent:#365588;--wash:#edf2fa}
@@ -392,10 +391,10 @@ function viewHome(){
  return `<section class="head"><h1>Your place, told by the people who live there.</h1>
  <p>Create a visitor guide together. Choose local priorities, agree on advice and see what changes.</p></section>
  <div class="grid2 section">
-  <article class="card entry pilot"><h2>Explore the Veluwe pilot</h2><p class="meta">Try a working example based on concerns raised by 15 survey respondents. The proposals, votes and results are illustrative.</p><button type="button" class="btn" data-act="openScene" data-id="veluwe">Open the Veluwe pilot</button></article>
+  <article class="card entry pilot"><h2>Explore the Veluwe pilot</h2><p class="meta"><strong>0% of the 15 people we surveyed</strong> felt often or fully heard in tourism decisions. See how a local concern can become visitor advice in this demo.</p><button type="button" class="btn" data-act="openScene" data-id="veluwe">Open the Veluwe pilot</button></article>
   <article class="card entry"><h2>${own?'Continue your guide':'Create your own guide'}</h2><p class="meta">${own?'Pick up where you left off in '+esc(own.name)+'.':'Start with the name of your place. Choose a topic or add a priority of your own.'}</p><button type="button" class="btn alt" data-act="${own?'openScene':'createOwn'}" data-id="own">${own?'Continue':'Create your own guide'}</button></article>
  </div>
- <p class="why">Large platforms and organisations often decide how a place is presented. Common Ground gives local communities that choice.</p>
+ <div class="why"><strong>Why?</strong> Large platforms and organisations often decide how a place is presented to visitors. Common Ground gives that choice to the community, with research-based modules you can adapt without a consultant or developer.</div>
  <div class="grid3 steps section">
   <div class="step"><b>1 · Choose</b>Pick research-based modules that fit your community’s priorities.</div>
   <div class="step"><b>2 · Decide together</b>Discuss observations and proposals, then publish the advice you agree on.</div>
@@ -415,7 +414,7 @@ function checklist(){
 }
 function viewSetup(){
  const act=activeMods(),expanded=new Set(Array.from(document.querySelectorAll('details[data-theme][open]'),el=>el.dataset.theme));
- const top=scene==='veluwe'?`<div class="card section"><div class="between"><div><span class="badge b-survey">Based on our survey</span><h2 style="margin:8px 0 4px">The Veluwe pilot</h2><p class="meta">Concerns raised in our survey of 15 locals. Proposals, votes, decisions and readings in this demo are illustrative.</p></div><div class="row"><button type="button" class="btn alt" data-act="survey">Survey findings</button><button type="button" class="btn" data-act="openProposal" data-id="p-weekend">Weekend arrivals case</button></div></div></div>`:checklist();
+ const top=scene==='veluwe'?`<div class="card section"><div class="between"><div><span class="badge b-survey">From our survey</span><h2 style="margin:8px 0 4px">The Veluwe pilot</h2><p class="meta">None of the 15 respondents felt often or fully heard. Follow the weekend parking example from a local concern to a proposal. The wording, votes and outcomes are illustrative.</p></div><div class="row"><button type="button" class="btn alt" data-act="survey">Survey findings</button><button type="button" class="btn" data-act="openProposal" data-id="p-weekend">Weekend arrivals case</button></div></div></div>`:checklist();
  const themes=THEMES.map(t=>{const ms=allMods().filter(m=>m.theme===t);return `<details class="theme ${t}"${expanded.has(t)?' open':''} data-theme="${t}"><summary>${icon(t)}<span>${t}<span class="meta">${ms.length} modules · ${ms.filter(m=>act.has(m.id)).length} in use</span></span></summary>${ms.map(m=>`<div class="mod"><div><h3>${esc(m.name)} ${act.has(m.id)?'<span class="badge b-pub">In use</span>':''}${m.local?' <span class="badge">Local priority</span>':''}</h3><p>${esc(m.hint)}</p></div><div class="row"><button type="button" class="btn link" data-act="research" data-id="${m.id}">Research</button><button type="button" class="btn alt" data-act="newProposal" data-id="${m.id}">Propose advice</button></div></div>`).join('')}</details>`}).join('');
  const shared=[...BUILTIN,...imported].map(t=>`<article class="card"><div class="row"><span class="badge">${esc(t.moduleName||M(t.module).name)}</span>${t.label==='survey'?'<span class="badge b-survey">Concern from our survey</span>':t.label==='imported'?'<span class="badge b-muted">Imported</span>':''}</div><h3 style="margin:10px 0 4px">${esc(t.title||t.goal)}</h3><p class="meta">Shared by ${esc(t.from)}</p>${t.advice?`<p style="margin-top:8px">${esc(t.advice)}</p>`:''}${t.request?`<p class="meta">Includes a request to ${esc(t.request.to)}.</p>`:''}<div class="row" style="margin-top:12px"><button type="button" class="btn alt" data-act="adapt" data-id="${esc(t.key)}">Adapt for ${esc(state.name)}</button>${t.label==='imported'?`<button type="button" class="btn link danger" data-act="removeShared" data-id="${esc(t.key)}">Remove</button>`:''}</div></article>`).join('');
  return `<section class="head"><h1>Set up · ${esc(state.name)}</h1><p>Choose topics that matter here. Each module comes with research, example advice and an indicator. Proposals go to the community before anything reaches visitors.</p></section>
@@ -479,13 +478,13 @@ function guideTips(){
 }
 function guideHTML(pub){
  const tips=guideTips(),last=tips.map(t=>t.publishedAt).sort().pop();
- const cards=tips.map(p=>`<article class="card tip" id="tip-${p.module}"><span class="meta">${esc(M(p.module).name)}</span><h3>${esc(p.advice.title)}</h3><p>${esc(p.advice.text)}</p>${p.advice.reason?`<details><summary>Why we ask</summary><p>${esc(p.advice.reason)}</p></details>`:''}<p class="meta">Agreed by ${esc(p.publishedBy)} · ${fmt(p.publishedAt)}${p.label?' · Illustrative':''}</p>${pub?'':`<div><button type="button" class="btn link" data-act="reconsider" data-id="${p.id}">Ask to reconsider</button></div>`}</article>`).join('');
+ const cards=tips.map(p=>`<article class="card tip" id="tip-${p.module}"><span class="meta">${esc(M(p.module).name)}</span><h3>${esc(p.advice.title)}</h3><p>${esc(p.advice.text)}</p>${p.advice.reason?`<details><summary>Why we ask</summary><p>${esc(p.advice.reason)}</p></details>`:''}<p class="meta">Agreed by ${esc(p.publishedBy)} · ${fmt(p.publishedAt)}${p.label?' · Illustrative':''}</p></article>`).join('');
  const off=OFFICIAL[scene]?`<div class="card links">${OFFICIAL[scene].map(([w,t,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(w)} · ${esc(t)}</a>`).join('')}<p class="hint">Different areas of the Veluwe have different managers and rules.</p></div>`:'<div class="card"><p>Follow signs and instructions from the local site manager.</p></div>';
  return `<div class="cover${state.art?' photo':''}">${state.region?`<p>${esc(state.region)}</p>`:''}<h1>${esc(state.name)}</h1>${state.intro?`<p>${esc(state.intro)}</p>`:''}</div>
  <section class="section"><h2>Community advice</h2><p class="intro">Suggestions agreed by the community. They do not replace official rules.</p><div class="grid2">${cards||'<p class="empty">No advice has been published yet. Advice appears here once the community publishes a proposal.</p>'}</div></section>
  <section class="card author"><div><strong>Written by</strong>${esc(state.author)}</div><div><strong>Last updated</strong>${last?fmt(last):'Nothing published yet'}</div><details><summary>How we decide</summary><p>${esc(state.process)}</p></details></section>
  <section class="section"><h2>Official rules</h2><p class="intro">Set by the organisations that manage the land. Always follow local signs.</p>${off}</section>
- ${pub?'':`<section class="card section between"><div><h2>Something changed?</h2><p class="meta">Anyone can share an observation. The community reviews every one and records what happened.</p></div><button type="button" class="btn" data-act="share">Share an observation</button></section>`}
+ ${pub?'':`<section class="card section between"><div><h2>How was your visit?</h2><p class="meta">Tell the community what helped, what was unclear or what has changed.</p></div><button type="button" class="btn" data-act="feedback">Share feedback</button></section>`}
  ${scene==='veluwe'?'<p class="hint">Demo: this pilot builds on concerns from our survey. The published advice, decisions and readings are illustrative.</p>':''}
  ${state.art?`<p class="credit">${CREDIT}</p>`:''}`;
 }
@@ -550,10 +549,15 @@ function openProposal(id){
 }
 
 // ---------- Observations ----------
-function obsForm(seed={}){
- form(seed.about?'Ask to reconsider':'Share an observation',(seed.about?`<p class="meta" style="margin-bottom:10px">About the tip “${esc(seed.about)}”</p>`:'')+fld('oText',seed.about?'What should the community reconsider, and why?':'What did you notice?','',{req:true,rows:3,max:300})+`<div class="field"><label for="oMod">Topic</label>${modSelect('oMod',seed.module||'',true)}</div><div class="field"><label for="oBy">You are a…</label><select id="oBy">${['Visitor','Resident','Local business','Farmer or landowner','Other'].map(x=>`<option>${x}</option>`).join('')}</select></div><p class="hint">Anyone can share. Leave out personal details and sensitive locations. Saved in this browser only.</p>`,'Share',()=>{
-  state.obs.push({id:'o-'+uid(),text:val('oText'),module:$('oMod').value,by:$('oBy').value,date:today(),status:'new',about:seed.about||''});
-  save();close();render();toast('Thanks. The community will review it and record what happens.');
+function obsForm(visitor=false){
+ const tips=visitor?guideTips():[];
+ const topic=visitor
+  ?(tips.length?`<div class="field"><label for="oTip">Is this about a particular tip? (optional)</label><select id="oTip"><option value="">General feedback</option>${tips.map(p=>`<option value="${esc(p.id)}">${esc(p.advice.title)}</option>`).join('')}</select></div>`:'')
+  :`<div class="field"><label for="oMod">Topic</label>${modSelect('oMod','',true)}</div>`;
+ form(visitor?'Share feedback':'Share an observation',fld('oText',visitor?'What would you like the community to know?':'What did you notice?','',{req:true,rows:3,max:300})+topic+`<div class="field"><label for="oBy">You are a…</label><select id="oBy">${['Visitor','Resident','Local business','Farmer or landowner','Other'].map(x=>`<option>${x}</option>`).join('')}</select></div><p class="hint">Leave out personal details and sensitive locations. This demo saves your response in this browser only.</p>`,'Share',()=>{
+  const tip=tips.find(p=>p.id===val('oTip'));
+  state.obs.push({id:'o-'+uid(),text:val('oText'),module:visitor?(tip?.module||''):val('oMod'),by:val('oBy'),date:today(),status:'new',about:tip?.advice.title||''});
+  save();close();render();toast('Saved in this demo. You can see it under Community → Listen.');
  });
 }
 function respond(id){
@@ -586,7 +590,7 @@ function background(){
 }
 function survey(){modal('Survey findings · the Veluwe',`<p>Fifteen people from 15 Veluwe localities answered our survey: five each from tourism and hospitality, residents and village council, and nature and rural interests.</p>
  <h3>Representation</h3><p>Four respondents felt official visitor information did not really reflect local wishes. They described the promotion of busy places and routes across private farmland. Seven rated communication from parks and tourism bodies as unclear; four rated it clear.</p>
- <h3>Feeling heard</h3><p>Seven rarely or never felt heard (five rarely, two not at all). Seven chose neutral or sometimes, one had no opinion and nobody chose often or fully.</p>
+ <h3>Feeling heard</h3><p><strong>0 of 15 respondents (0%)</strong> felt often or fully heard in tourism decision-making. Five felt rarely heard and two felt they were never heard. Seven chose neutral or sometimes and one had no opinion.</p>
  <h3>Visitor pressure</h3><p>Six found the area slightly too busy, three much too busy and six balanced. All three “much too busy” answers came from the nature and rural group; four of five hospitality respondents chose balanced.</p>
  <h3>A shared platform?</h3><p>Eight said definitely, five maybe and two no. Objections included a preference for enforcement or an existing reporting channel.</p>
  <h3>Limits</h3><p>These are 15 people’s perceptions, so they cannot show how common the views are across the region. Recruitment and response rate were not documented.</p>
@@ -635,9 +639,8 @@ const ACT={
  download:exportGuide,
  reset,confirmReset,background,
  newProposal:id=>proposalForm(id?{module:id,origin:'template',advice:{}}:{advice:{}}),
- openProposal,respond,share:()=>obsForm({}),
+ openProposal,respond,share:()=>obsForm(),feedback:()=>obsForm(true),
  reading:readingForm,indicator:indicatorForm,
- reconsider:id=>{const p=P(id);obsForm({module:p.module,about:p.advice.title})},
  vote:(id,b)=>{if(!asMember)return;const p=P(id),v=+b.dataset.v;p.vote=p.vote===v?0:v;save();render();if(openPid===id)openProposal(id)},
  comment:id=>{if(!asMember)return;const t=val('cText');if(!t)return need('cText','Write a comment first.');P(id).comments.push({text:t,date:today()});save();render();openProposal(id)},
  saveReq:id=>{const p=P(id);p.request.status=$('rqStatus').value;p.request.response=val('rqResp');save();render();openProposal(id);toast('Request status saved.')},
