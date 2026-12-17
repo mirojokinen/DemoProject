@@ -102,7 +102,7 @@ footer{border-top:1px solid var(--line);margin-top:40px;padding:18px 0 30px;font
  <span class="placeTag" id="placeTag"></span>
 </div></header>
 <main id="main" class="wrap" tabindex="-1"></main>
-<footer class="wrap">Common Ground · Free and open source (MIT licence) · <a href="https://github.com/mirojokinen/DemoProject" target="_blank" rel="noopener noreferrer">Source on GitHub</a> · Working demo: everything is saved in this browser only.</footer>
+<footer class="wrap">Common Ground · Free and open source (MIT licence) · <a href="https://github.com/mirojokinen/DemoProject" target="_blank" rel="noopener noreferrer">Source on GitHub</a> · Working demo: everything is saved in this browser only. <button type="button" class="btn link danger" data-act="reset">Reset Veluwe demo</button></footer>
 <dialog id="dlg" aria-labelledby="dlgTitle"><div class="dlgHead"><h2 id="dlgTitle"></h2><button type="button" class="btn link" data-act="close">Close</button></div><div id="pane"></div></dialog>
 <div id="toast" role="status" aria-live="polite"></div>
 <script>
@@ -301,7 +301,7 @@ function viewSetup(){
  ${top}
  <section class="section"><div class="between"><div><h2>Modules</h2><p class="intro">Grouped by the Triple Bottom Line: environmental, social and economic.</p></div><button type="button" class="btn alt" data-act="addPriority">Add a local priority</button></div><div class="card" style="padding-top:6px;padding-bottom:6px">${themes}</div></section>
  <section class="section"><h2>Shared by other communities</h2><p class="intro">Adapt what another community tried. Adapting creates a new proposal here, so your community still decides.</p><div class="grid2">${shared}</div><div class="field" style="margin-top:16px"><label for="importFile">Import a shared module (JSON file)</label><input type="file" id="importFile" accept=".json,application/json"><p class="hint">Files stay in this browser. You can export any proposal as a module from its detail view.</p></div></section>
- <section class="section"><h2>Visitor guide</h2><div class="card"><dl><dt class="lbl">Name</dt><dd>${esc(state.name)}${state.region?' · '+esc(state.region):''}</dd><dt class="lbl">Written by</dt><dd>${esc(state.author)}</dd><dt class="lbl">How we decide</dt><dd>${esc(state.process)}</dd></dl><div class="row"><button type="button" class="btn alt" data-act="settings">Edit guide details</button><button type="button" class="btn" data-go="guide">Open visitor guide</button><button type="button" class="btn link" data-act="download">Download visitor guide</button>${scene==='veluwe'?'<button type="button" class="btn link danger" data-act="reset">Reset demo</button>':''}</div><p class="hint">The download is a single HTML file with public content only. You can publish it on a free static host, for example by uploading it to a GitHub Pages repository.</p></div></section>`;
+ <section class="section"><h2>Visitor guide</h2><div class="card"><dl><dt class="lbl">Name</dt><dd>${esc(state.name)}${state.region?' · '+esc(state.region):''}</dd><dt class="lbl">Written by</dt><dd>${esc(state.author)}</dd><dt class="lbl">How we decide</dt><dd>${esc(state.process)}</dd></dl><div class="row"><button type="button" class="btn alt" data-act="settings">Edit guide details</button><button type="button" class="btn" data-go="guide">Open visitor guide</button><button type="button" class="btn link" data-act="download">Download visitor guide</button></div><p class="hint">The download is a single HTML file with public content only. You can publish it on a free static host, for example by uploading it to a GitHub Pages repository.</p></div></section>`;
 }
 
 function votes(p){
@@ -483,7 +483,7 @@ const ACT={
  createOwn,survey,research,settings,addPriority,adapt,exportTpl,
  removeShared:id=>{imported=imported.filter(t=>t.key!==id);saveShared();render()},
  download:exportGuide,
- reset:()=>{if(!confirm('Restore the Veluwe demo? This clears your changes to it.'))return;state=mem.veluwe=seedVeluwe();save();render();toast('Demo restored.')},
+ reset:()=>{if(!confirm('Restore the Veluwe demo? This clears your changes to the Veluwe pilot only. Your own guide and imported modules are kept.'))return;scene='veluwe';state=mem.veluwe=seedVeluwe();asMember=false;obsFilter='all';save();go('home');toast('Veluwe demo restored.')},
  newProposal:id=>proposalForm(id?{module:id,origin:'template',advice:{}}:{advice:{}}),
  openProposal,respond,share:()=>obsForm({}),
  reading:readingForm,indicator:indicatorForm,
